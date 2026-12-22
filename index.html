@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,8 +19,9 @@
         <h1 class="text-base md:text-xl font-bold tracking-tight">SMP Pangeran Diponegoro</h1>
         <p class="text-[11px] md:text-xs text-emerald-200">Yayasan Nurul Huda • Karanggayam, Kebumen</p>
       </div>
-      <nav class="flex items-center gap-4 md:gap-6 text-sm font-medium">
+      <nav class="flex items-center gap-4 md:gap-5 text-sm font-medium">
         <a href="#beranda" class="hidden md:inline hover:text-emerald-200 transition">Beranda</a>
+        <a href="#profil" class="hidden md:inline hover:text-emerald-200 transition">Profil</a>
         <a href="#pengumuman" class="hidden md:inline hover:text-emerald-200 transition">Pengumuman</a>
         <a href="#kontak" class="hidden md:inline hover:text-emerald-200 transition">Kontak</a>
         <button id="btn-nav-admin" onclick="bukaModalLogin()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm">
@@ -38,11 +39,16 @@
       </span>
       <h2 class="text-3xl md:text-4xl font-bold mb-4">Selamat Datang di Portal Resmi Sekolah</h2>
       <p class="text-emerald-100 max-w-2xl mx-auto text-sm md:text-base mb-8">
-        Menghadirkan layanan informasi akademik, pengumuman sekolah, dan komunikasi digital yang cepat dan transparan bagi siswa, orang tua, dan masyarakat.
+        Menghadirkan layanan informasi akademik, profil sekolah, pengumuman, dan komunikasi digital bagi siswa, orang tua, dan masyarakat.
       </p>
-      <a href="#pengumuman" class="inline-block bg-white text-emerald-800 font-semibold px-6 py-2.5 rounded-lg shadow hover:bg-emerald-50 transition text-sm">
-        Lihat Pengumuman Terbaru
-      </a>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#profil" class="bg-white text-emerald-800 font-semibold px-5 py-2.5 rounded-lg shadow hover:bg-emerald-50 transition text-sm">
+          Profil Sekolah
+        </a>
+        <a href="#pengumuman" class="bg-emerald-600/60 border border-emerald-300/40 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-emerald-600 transition text-sm">
+          Lihat Pengumuman
+        </a>
+      </div>
     </div>
   </section>
 
@@ -52,14 +58,14 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-amber-200">
         <div>
           <h3 class="text-lg font-bold text-amber-900">Panel Admin Sekolah</h3>
-          <p class="text-xs text-amber-700">Tambah pengumuman, kelola konten, dan cek pesan masuk.</p>
+          <p class="text-xs text-amber-700">Kelola pengumuman, profil sekolah, dan pesan masuk.</p>
         </div>
         <button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
           Logout Admin
         </button>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
         <!-- Form Tambah Pengumuman -->
         <form id="form-tambah-pengumuman" class="space-y-3 bg-white p-4 rounded-lg border border-amber-200">
           <h4 class="text-sm font-bold text-slate-800">+ Tambah Pengumuman Baru</h4>
@@ -81,6 +87,82 @@
             Klik Refresh untuk melihat pesan masuk.
           </div>
         </div>
+      </div>
+
+      <!-- Form Edit Profil (Sejarah, Visi, Misi, Struktur) -->
+      <form id="form-edit-profil" class="bg-white p-4 rounded-lg border border-amber-200 space-y-4">
+        <h4 class="text-sm font-bold text-slate-800">Edit Profil Sekolah (Sejarah, Visi, Misi & Struktur Organisasi)</h4>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Sejarah Singkat</label>
+            <textarea id="input-sejarah" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none" placeholder="Tulis sejarah berdirinya sekolah..."></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Visi Sekolah</label>
+            <textarea id="input-visi" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none" placeholder="Tulis visi sekolah..."></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Misi Sekolah (pisahkan per baris)</label>
+            <textarea id="input-misi" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none" placeholder="Baris 1: Misi pertama&#10;Baris 2: Misi kedua"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Struktur Organisasi (format: Jabatan | Nama per baris)</label>
+            <textarea id="input-struktur" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none" placeholder="Kepala Sekolah | Nama Kepala Sekolah&#10;Waka Kurikulum | Nama Waka&#10;Operator Sekolah | Lusmono, S.Kom., Gr."></textarea>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="submit" id="btn-simpan-profil" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-5 py-2 rounded-lg transition">
+            Simpan Perubahan Profil
+          </button>
+          <span id="status-profil" class="text-xs font-medium hidden"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SECTION PROFIL: SEJARAH, VISI MISI, STRUKTUR ORGANISASI -->
+  <section id="profil" class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+    <div class="text-center mb-8">
+      <h3 class="text-2xl font-bold text-slate-900">Profil Sekolah</h3>
+      <p class="text-sm text-slate-500">Mengenal lebih dekat SMP Pangeran Diponegoro Karanggayam</p>
+    </div>
+
+    <!-- Navigasi Tab Profil -->
+    <div class="flex justify-center gap-2 mb-6 flex-wrap">
+      <button onclick="gantiTabProfil('sejarah')" id="tab-sejarah" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-700 text-white transition">Sejarah</button>
+      <button onclick="gantiTabProfil('visimisi')" id="tab-visimisi" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Visi & Misi</button>
+      <button onclick="gantiTabProfil('struktur')" id="tab-struktur" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Struktur Organisasi</button>
+    </div>
+
+    <!-- Konten Tab Sejarah -->
+    <div id="konten-sejarah" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+      <h4 class="text-lg font-bold text-emerald-800 mb-3">Sejarah Sekolah</h4>
+      <p id="teks-sejarah" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+        Memuat sejarah sekolah...
+      </p>
+    </div>
+
+    <!-- Konten Tab Visi & Misi -->
+    <div id="konten-visimisi" class="hidden grid md:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h4 class="text-lg font-bold text-emerald-800 mb-3">Visi</h4>
+        <blockquote id="teks-visi" class="text-sm md:text-base font-medium text-slate-800 italic border-l-4 border-emerald-600 pl-4 py-1 leading-relaxed">
+          Memuat visi sekolah...
+        </blockquote>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h4 class="text-lg font-bold text-emerald-800 mb-3">Misi</h4>
+        <ul id="list-misi" class="list-disc list-inside space-y-2 text-sm text-slate-700 leading-relaxed">
+          <li>Memuat misi sekolah...</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Konten Tab Struktur Organisasi -->
+    <div id="konten-struktur" class="hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+      <h4 class="text-lg font-bold text-emerald-800 mb-4 text-center">Struktur Organisasi</h4>
+      <div id="grid-struktur" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="col-span-full text-center text-sm text-slate-500">Memuat struktur organisasi...</div>
       </div>
     </div>
   </section>
@@ -138,7 +220,7 @@
     <div class="bg-white rounded-xl shadow-xl w-full max-w-sm p-6 relative">
       <button onclick="tutupModalLogin()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
       <h3 class="text-lg font-bold text-slate-900 mb-1">Login Admin</h3>
-      <p class="text-xs text-slate-500 mb-4">Masuk untuk mengelola pengumuman dan pesan.</p>
+      <p class="text-xs text-slate-500 mb-4">Masuk untuk mengelola pengumuman, profil, dan pesan.</p>
 
       <form id="form-login-admin" class="space-y-3">
         <div>
@@ -166,8 +248,78 @@
     // === PENTING: GANTI URL DI BAWAH DENGAN URL DEPLOY APPS SCRIPT (/exec) ANDA ===
     const API_URL = "https://script.google.com/macros/s/AKfycbxBnEPqY76olHnjE1pkE5Rm97mF4iXjn_M3E-9HDhcgC8IiMJdepFFkXb9KhizHhKL4/exec";
 
-    // State Login (disimpan sementara di sessionStorage)
+    // Nilai default jika sheet Profil belum diisi
+    const DEFAULT_PROFIL = {
+      sejarah: "SMP Pangeran Diponegoro Karanggayam berdiri di bawah naungan Yayasan Nurul Huda dengan komitmen menghadirkan pendidikan berkualitas bagi generasi muda di wilayah Kecamatan Karanggayam, Kabupaten Kebumen.",
+      visi: "Terwujudnya peserta didik yang beriman, berakhlak mulia, cerdas, terampil, dan berdaya saing.",
+      misi: "Menyelenggarakan pembelajaran yang aktif, kreatif, dan menyenangkan.\nMenanamkan nilai-nilai keagamaan dan karakter luhur dalam kehidupan sehari-hari.\nMengembangkan potensi akademik, seni budaya, dan teknologi informasi siswa.",
+      struktur: "Kepala Sekolah | (Isi Nama Kepala Sekolah)\nWaka Kurikulum | (Isi Nama Waka Kurikulum)\nWaka Kesiswaan | (Isi Nama Waka Kesiswaan)\nKepala TU | (Isi Nama Kepala TU)\nOperator & Guru Informatika | Lusmono, S.Kom., Gr.\nPembina Pramuka | Gugus Depan 087 / 088"
+    };
+
     let adminCreds = JSON.parse(sessionStorage.getItem('spandigo_admin') || 'null');
+
+    function gantiTabProfil(tab) {
+      const tabs = ['sejarah', 'visimisi', 'struktur'];
+      tabs.forEach(t => {
+        document.getElementById(`konten-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-700 text-white transition';
+        } else {
+          btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
+        }
+      });
+    }
+
+    function renderProfil(data) {
+      const sejarah = data.sejarah || DEFAULT_PROFIL.sejarah;
+      const visi = data.visi || DEFAULT_PROFIL.visi;
+      const misi = data.misi || DEFAULT_PROFIL.misi;
+      const struktur = data.struktur || DEFAULT_PROFIL.struktur;
+
+      document.getElementById('teks-sejarah').textContent = sejarah;
+      document.getElementById('teks-visi').textContent = `"${visi}"`;
+
+      const misiItems = misi.split('\n').map(m => m.trim()).filter(Boolean);
+      document.getElementById('list-misi').innerHTML = misiItems.map(m => `<li>${m}</li>`).join('');
+
+      const strukturItems = struktur.split('\n').map(s => s.trim()).filter(Boolean);
+      document.getElementById('grid-struktur').innerHTML = strukturItems.map(line => {
+        const parts = line.split('|');
+        const jabatan = (parts[0] || '').trim();
+        const nama = (parts[1] || '-').trim();
+        return `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 mb-1">${jabatan}</p>
+            <p class="text-sm font-bold text-slate-900">${nama}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Isi form admin jika sedang ada
+      document.getElementById('input-sejarah').value = sejarah;
+      document.getElementById('input-visi').value = visi;
+      document.getElementById('input-misi').value = misi;
+      document.getElementById('input-struktur').value = struktur;
+    }
+
+    async function muatProfil() {
+      if (API_URL.includes("GANTI_DENGAN")) {
+        renderProfil(DEFAULT_PROFIL);
+        return;
+      }
+      try {
+        const res = await fetch(`${API_URL}?action=getProfil`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          renderProfil(json.data);
+        } else {
+          renderProfil(DEFAULT_PROFIL);
+        }
+      } catch (err) {
+        renderProfil(DEFAULT_PROFIL);
+      }
+    }
 
     function cekStatusAdmin() {
       const panel = document.getElementById('panel-admin');
@@ -200,7 +352,6 @@
       muatPengumuman();
     }
 
-    // Helper POST ke Apps Script (text/plain agar lolos CORS)
     async function postApi(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -210,7 +361,6 @@
       return await res.json();
     }
 
-    // Proses Login Admin
     document.getElementById('form-login-admin').addEventListener('submit', async function(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-login');
@@ -244,7 +394,45 @@
       }
     });
 
-    // Muat Pengumuman (GET)
+    // Simpan Profil dari Panel Admin
+    document.getElementById('form-edit-profil').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+
+      const btn = document.getElementById('btn-simpan-profil');
+      const status = document.getElementById('status-profil');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      status.classList.add('hidden');
+
+      const payload = {
+        action: 'simpanProfil',
+        username: adminCreds.username,
+        password: adminCreds.password,
+        sejarah: document.getElementById('input-sejarah').value,
+        visi: document.getElementById('input-visi').value,
+        misi: document.getElementById('input-misi').value,
+        struktur: document.getElementById('input-struktur').value
+      };
+
+      try {
+        const json = await postApi(payload);
+        status.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
+        status.classList.add(json.status === 'success' ? 'text-emerald-700' : 'text-red-600');
+        status.textContent = json.message;
+        if (json.status === 'success') {
+          renderProfil(payload);
+        }
+      } catch (err) {
+        status.classList.remove('hidden', 'text-emerald-700');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal menyimpan profil.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Perubahan Profil';
+      }
+    });
+
     async function muatPengumuman() {
       const container = document.getElementById('list-pengumuman');
       container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Memuat pengumuman...</div>`;
@@ -280,7 +468,6 @@
       }
     }
 
-    // Tambah Pengumuman (Admin)
     document.getElementById('form-tambah-pengumuman').addEventListener('submit', async function(e) {
       e.preventDefault();
       if (!adminCreds) return;
@@ -300,7 +487,7 @@
           isi: document.getElementById('isi-pengumuman').value
         });
 
-        status.classList.remove('hidden', 'text-red-600');
+        status.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
         status.classList.add(json.status === 'success' ? 'text-emerald-700' : 'text-red-600');
         status.textContent = json.message;
 
@@ -318,7 +505,6 @@
       }
     });
 
-    // Hapus Pengumuman (Admin)
     async function hapusPengumuman(id) {
       if (!adminCreds || !confirm('Yakin ingin menghapus pengumuman ini?')) return;
       try {
@@ -338,7 +524,6 @@
       }
     }
 
-    // Muat Pesan Masuk (Admin)
     async function muatPesanAdmin() {
       if (!adminCreds) return;
       const box = document.getElementById('list-pesan-admin');
@@ -370,7 +555,6 @@
       }
     }
 
-    // Kirim Pesan Kontak (Publik)
     document.getElementById('form-pesan').addEventListener('submit', async function(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-kirim');
@@ -388,7 +572,7 @@
           pesan: document.getElementById('pesan').value
         });
 
-        status.classList.remove('hidden', 'text-red-600');
+        status.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
         status.classList.add('text-emerald-700');
         status.textContent = json.message || 'Pesan berhasil terkirim!';
         document.getElementById('form-pesan').reset();
@@ -403,9 +587,9 @@
       }
     });
 
-    // Inisialisasi saat halaman dibuka
     document.addEventListener('DOMContentLoaded', () => {
       cekStatusAdmin();
+      muatProfil();
       muatPengumuman();
     });
   </script>
