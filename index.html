@@ -89,9 +89,9 @@
         </div>
       </div>
 
-      <!-- Form Edit Profil (Sejarah, Visi, Misi, Struktur) -->
+      <!-- Form Edit Profil (Sejarah, Visi, Misi, Struktur, Guru) -->
       <form id="form-edit-profil" class="bg-white p-4 rounded-lg border border-amber-200 space-y-4">
-        <h4 class="text-sm font-bold text-slate-800">Edit Profil Sekolah (Sejarah, Visi, Misi & Struktur Organisasi)</h4>
+        <h4 class="text-sm font-bold text-slate-800">Edit Profil Sekolah (Sejarah, Visi, Misi, Struktur Organisasi & Guru)</h4>
         <div class="grid md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Sejarah Singkat</label>
@@ -99,13 +99,17 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Visi Sekolah</label>
-            <textarea id="input-visi" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none mb-3"></textarea>
+            <textarea id="input-visi" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none mb-2"></textarea>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Misi Sekolah (pisahkan per baris)</label>
-            <textarea id="input-misi" rows="5" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
+            <textarea id="input-misi" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
           </div>
-          <div class="md:col-span-2">
+          <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Struktur Organisasi (format: Jabatan | Nama per baris)</label>
-            <textarea id="input-struktur" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
+            <textarea id="input-struktur" rows="5" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Guru & Mapel (format: Nama Guru | Mapel per baris)</label>
+            <textarea id="input-guru" rows="5" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -118,7 +122,7 @@
     </div>
   </section>
 
-  <!-- SECTION PROFIL: SEJARAH, VISI MISI, STRUKTUR ORGANISASI -->
+  <!-- SECTION PROFIL: SEJARAH, VISI MISI, STRUKTUR ORGANISASI, GURU & MAPEL -->
   <section id="profil" class="max-w-5xl mx-auto px-4 pt-12 pb-6">
     <div class="text-center mb-8">
       <h3 class="text-2xl font-bold text-slate-900">Profil Sekolah</h3>
@@ -130,6 +134,7 @@
       <button onclick="gantiTabProfil('sejarah')" id="tab-sejarah" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-700 text-white transition">Sejarah</button>
       <button onclick="gantiTabProfil('visimisi')" id="tab-visimisi" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Visi & Misi</button>
       <button onclick="gantiTabProfil('struktur')" id="tab-struktur" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Struktur Organisasi</button>
+      <button onclick="gantiTabProfil('guru')" id="tab-guru" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Guru & Mapel</button>
     </div>
 
     <!-- Konten Tab Sejarah -->
@@ -146,7 +151,7 @@
 
     <!-- Konten Tab Visi & Misi -->
     <div id="konten-visimisi" class="hidden space-y-8">
-      <!-- Kartu Visi (Gaya seperti screenshot) -->
+      <!-- Kartu Visi -->
       <div class="bg-white p-6 md:p-8 rounded-2xl border-t-4 border-blue-600 shadow-md text-center relative overflow-hidden">
         <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center mx-auto mb-3 shadow-sm">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
@@ -157,7 +162,7 @@
         </blockquote>
       </div>
 
-      <!-- Daftar Misi (Gaya kartu aksen merah bernomor seperti screenshot) -->
+      <!-- Daftar Misi -->
       <div>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-9 h-9 bg-red-600 text-white rounded-lg flex items-center justify-center shadow-sm">
@@ -179,6 +184,14 @@
       <h4 class="text-lg font-bold text-emerald-800 mb-4 text-center">Struktur Organisasi</h4>
       <div id="grid-struktur" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
         <div class="col-span-full text-center text-sm text-slate-500">Memuat struktur organisasi...</div>
+      </div>
+    </div>
+
+    <!-- Konten Tab Guru & Mapel -->
+    <div id="konten-guru" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h4 class="text-lg font-bold text-emerald-800 mb-4 text-center">Tenaga Pendidik SMP Pangeran Diponegoro</h4>
+      <div id="list-guru" class="divide-y divide-slate-100">
+        <div class="text-center text-sm text-slate-500 py-4">Memuat data guru...</div>
       </div>
     </div>
   </section>
@@ -262,7 +275,7 @@
 
   <script>
     // === PENTING: GANTI URL DI BAWAH DENGAN URL DEPLOY APPS SCRIPT (/exec) ANDA ===
-    const API_URL = "GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxBnEPqY76olHnjE1pkE5Rm97mF4iXjn_M3E-9HDhcgC8IiMJdepFFkXb9KhizHhKL4/exec";
 
     // Nilai default resmi SMP Pangeran Diponegoro
     const DEFAULT_PROFIL = {
@@ -296,16 +309,34 @@ Menciptakan lingkungan sekolah yang disiplin, aman, dan nyaman yang mendorong pe
 Mengembangkan kompetensi guru dan tenaga kependidikan dalam melaksanakan pembelajaran yang kreatif, inovatif, dan berintegrasi dengan nilai-nilai budaya dan teknologi.
 Membangun kemitraan yang harmonis antara sekolah, orang tua, dan masyarakat untuk mendukung pembangunan budaya sekolah yang positif dan berkesinambungan.`,
 
-      struktur: `Ketua Yayasan Nurul Huda | Keriyono, S.Pd.
-Kepala Sekolah | Septika Wahyuni, S.Pd.Gr.
-Operator & Guru Informatika | Lusmono, S.Kom., Gr.
-Pembina Pramuka | Gugus Depan 087 / 088`
+      struktur: `Kepala Sekolah | Septika Wahyuni, S.Pd.Gr.
+Ketua Komite | Sutarno
+Waka Kurikulum | Wahyu Normansyah, S.Pd.Gr.
+Waka Kesiswaan | Lusmono, S.Kom.Gr.
+Sarpras | Muh Kohar
+Bendahara | Endang Sariati, S.Pd.Gr.
+Kepala TU | Achzuri, A.M.
+Pembina OSIS | Lusmono, S.Kom.Gr.
+Kepala BK | Septika Wahyuni, S.Pd.Gr.
+Kepala Lab IPA | Ifadzah Sofyanti, S.Si.Gr.
+Kepala Perpustakaan | Sukinah, S.Pd.Gr.`,
+
+      guru: `Septika Wahyuni, S.Pd.Gr. | Pendidikan Pancasila
+Sukirno, S.Pd.I.Gr. | Pendidikan Agama Islam
+Endang Sariati, S.Pd.Gr. | Bahasa Indonesia
+Sukinah, S.Pd.Gr. | Bahasa Inggris / IPS
+Wahyu Normansyah, S.Pd.Gr. | Matematika
+Ifadzah Sofyanti, S.Si.Gr. | IPA
+Suci Wulandari, S.Pd.Gr. | Bahasa Jawa
+Lusmono, S.Kom.Gr. | Informatika / Seni Prakarya
+Afandi Alfaridzi, S.Pd. | PJOK
+Muh Kohar | Qur'an Hadist & Fiqih`
     };
 
     let adminCreds = JSON.parse(sessionStorage.getItem('spandigo_admin') || 'null');
 
     function gantiTabProfil(tab) {
-      const tabs = ['sejarah', 'visimisi', 'struktur'];
+      const tabs = ['sejarah', 'visimisi', 'struktur', 'guru'];
       tabs.forEach(t => {
         document.getElementById(`konten-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
@@ -322,6 +353,7 @@ Pembina Pramuka | Gugus Depan 087 / 088`
       const visi = data.visi || DEFAULT_PROFIL.visi;
       const misi = data.misi || DEFAULT_PROFIL.misi;
       const struktur = data.struktur || DEFAULT_PROFIL.struktur;
+      const guru = data.guru || DEFAULT_PROFIL.guru;
 
       document.getElementById('teks-sejarah').textContent = sejarah;
       document.getElementById('teks-visi').textContent = `"${visi}"`;
@@ -350,10 +382,27 @@ Pembina Pramuka | Gugus Depan 087 / 088`
         `;
       }).join('');
 
+      const guruItems = guru.split('\n').map(g => g.trim()).filter(Boolean);
+      document.getElementById('list-guru').innerHTML = guruItems.map((line, idx) => {
+        const parts = line.split('|');
+        const nama = (parts[0] || '').trim();
+        const mapel = (parts[1] || '-').trim();
+        return `
+          <div class="py-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-slate-50 rounded-lg transition">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="text-sm font-semibold text-slate-900">${nama}</span>
+            </div>
+            <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md self-start sm:self-auto ml-9 sm:ml-0">${mapel}</span>
+          </div>
+        `;
+      }).join('');
+
       document.getElementById('input-sejarah').value = sejarah;
       document.getElementById('input-visi').value = visi;
       document.getElementById('input-misi').value = misi;
       document.getElementById('input-struktur').value = struktur;
+      document.getElementById('input-guru').value = guru;
     }
 
     async function muatProfil() {
@@ -464,7 +513,8 @@ Pembina Pramuka | Gugus Depan 087 / 088`
         sejarah: document.getElementById('input-sejarah').value,
         visi: document.getElementById('input-visi').value,
         misi: document.getElementById('input-misi').value,
-        struktur: document.getElementById('input-struktur').value
+        struktur: document.getElementById('input-struktur').value,
+        guru: document.getElementById('input-guru').value
       };
 
       try {
