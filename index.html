@@ -192,12 +192,37 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#E5D9C5]">
           <div>
             <h3 class="text-lg font-bold text-[#063347]">Panel Admin Sekolah</h3>
-            <p class="text-xs text-[#0B4F6C]">Kelola pengumuman, profil sekolah, dan pesan masuk.</p>
+            <p class="text-xs text-[#0B4F6C]">Kelola postingan berita (dengan foto), pengumuman, profil sekolah, dan pesan masuk.</p>
           </div>
           <button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
             Logout Admin
           </button>
         </div>
+
+        <!-- Form Tambah Postingan / Berita + Upload Foto -->
+        <form id="form-tambah-postingan" class="bg-white p-4 rounded-lg border border-[#E5D9C5] space-y-3 mb-6">
+          <h4 class="text-sm font-bold text-[#063347]">+ Tambah Postingan / Berita Kegiatan (dengan Foto)</h4>
+          <div class="grid md:grid-cols-2 gap-3">
+            <input type="text" id="post-judul" required placeholder="Judul postingan / berita..." class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-sm focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none">
+            <input type="text" id="post-penulis" placeholder="Nama penulis (default: Admin Sekolah)" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-sm focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none">
+          </div>
+          <div class="grid md:grid-cols-2 gap-3 items-start">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Upload Gambar (otomatis dikompres &amp; masuk Drive)</label>
+              <input type="file" id="post-foto-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0B4F6C] file:text-white file:font-semibold hover:file:bg-[#063347]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Atau Tempel Link Gambar (opsional)</label>
+              <input type="url" id="post-foto-url" placeholder="https://..." class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none">
+            </div>
+          </div>
+          <img id="preview-post-foto" class="hidden max-h-40 rounded-lg border border-[#E5D9C5] object-cover" alt="Preview foto">
+          <textarea id="post-isi" rows="4" required placeholder="Tulis isi berita atau kegiatan secara lengkap..." class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-sm focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+          <button type="submit" id="btn-simpan-postingan" class="w-full md:w-auto px-6 bg-[#0B4F6C] hover:bg-[#063347] text-white text-sm font-semibold py-2 rounded-lg transition">
+            Publikasikan Postingan
+          </button>
+          <p id="status-postingan" class="text-xs font-medium hidden"></p>
+        </form>
 
         <div class="grid md:grid-cols-2 gap-6 mb-6">
           <form id="form-tambah-pengumuman" class="space-y-3 bg-white p-4 rounded-lg border border-[#E5D9C5]">
@@ -357,12 +382,17 @@
     <!-- HALAMAN 4: POSTINGAN / BERITA (Gaya Kartu 3 Kolom)  -->
     <!-- =================================================== -->
     <div id="page-postingan" class="page-view hidden max-w-6xl mx-auto px-4 py-10 page-animate">
-      <div class="text-center mb-8">
-        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
-          Publikasi &amp; Dokumentasi
-        </span>
-        <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Postingan Kegiatan Sekolah</h2>
-        <p class="text-sm text-[#0B4F6C]/80 mt-1">Berita, prestasi, dan liputan kegiatan SMP Pangeran Diponegoro Karanggayam</p>
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-8">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
+            Publikasi &amp; Dokumentasi
+          </span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Postingan Kegiatan Sekolah</h2>
+          <p class="text-sm text-[#0B4F6C]/80 mt-1">Berita, prestasi, dan liputan kegiatan SMP Pangeran Diponegoro Karanggayam</p>
+        </div>
+        <button onclick="muatPostingan()" class="text-xs bg-[#F2EBE0] border border-[#E5D9C5] text-[#0B4F6C] font-semibold px-3 py-1.5 rounded-md hover:bg-white transition">
+          ↻ Muat Ulang
+        </button>
       </div>
       <div id="postingan-grid" class="grid md:grid-cols-3 gap-6"></div>
     </div>
@@ -419,7 +449,7 @@
   <div id="modal-baca-postingan" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border border-[#E5D9C5]">
       <button onclick="tutupModalPostingan()" class="sticky top-3 float-right mr-3 mt-3 bg-white/90 hover:bg-[#F2EBE0] text-[#063347] w-8 h-8 rounded-full shadow font-bold z-10">&times;</button>
-      <img id="modal-post-img" src="" alt="" class="w-full h-60 object-cover">
+      <img id="modal-post-img" src="" alt="" class="w-full max-h-80 object-cover">
       <div class="p-6">
         <p id="modal-post-meta" class="text-xs font-medium text-[#0B4F6C] mb-2"></p>
         <h3 id="modal-post-judul" class="text-xl font-bold text-[#063347] mb-4 leading-snug"></h3>
@@ -433,7 +463,7 @@
     <div class="bg-white rounded-xl shadow-xl w-full max-w-sm p-6 relative border border-[#E5D9C5]">
       <button onclick="tutupModalLogin()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
       <h3 class="text-lg font-bold text-[#063347] mb-1">Login Admin</h3>
-      <p class="text-xs text-slate-500 mb-4">Masuk untuk mengelola pengumuman, profil, dan pesan.</p>
+      <p class="text-xs text-slate-500 mb-4">Masuk untuk mengelola postingan, pengumuman, profil, dan pesan.</p>
 
       <form id="form-login-admin" class="space-y-3">
         <div>
@@ -460,10 +490,10 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxBnEPqY76olHnjE1pkE5Rm97mF4iXjn_M3E-9HDhcgC8IiMJdepFFkXb9KhizHhKL4/exec";
 
-    // Data contoh Postingan / Berita bergaya kartu (bisa diganti foto & teks asli sekolah)
+    // Data contoh jika sheet Postingan masih kosong
     const DATA_POSTINGAN = [
       {
-        id: 1,
+        id: 'DEMO-1',
         gambar: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
         penulis: "Tim Publikasi SPANDIGO",
         tanggal: "18-12-2026",
@@ -473,7 +503,7 @@
         isi: "GIRITIRTO — Dalam rangka membudayakan kepedulian terhadap lingkungan sekolah, SMP Pangeran Diponegoro menyelenggarakan aksi penanaman pohon bersama perwakilan kelas.\n\nKegiatan ini diikuti dengan antusias oleh siswa kelas VII, VIII, dan IX dengan pendampingan dewan guru. Melalui kegiatan ini, diharapkan tumbuh kesadaran bersama untuk menjaga keasrian dan kenyamanan lingkungan belajar."
       },
       {
-        id: 2,
+        id: 'DEMO-2',
         gambar: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
         penulis: "Lusmono, S.Kom., Gr.",
         tanggal: "10-12-2026",
@@ -483,7 +513,7 @@
         isi: "Karanggayam, 10 Desember 2026 — Kegiatan kepramukaan rutin Gugus Depan 087 / 088 SMP Pangeran Diponegoro berlangsung aktif dengan agenda penguatan materi Syarat Kecakapan Umum (SKU) Penggalang.\n\nPara siswa berlatih baris-berbaris, tali-temali, serta kerja sama regu guna membentuk karakter mandiri, disiplin, dan bertanggung jawab."
       },
       {
-        id: 3,
+        id: 'DEMO-3',
         gambar: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
         penulis: "Admin Sekolah",
         tanggal: "02-12-2026",
@@ -557,6 +587,8 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     };
 
     let adminCreds = JSON.parse(sessionStorage.getItem('spandigo_admin') || 'null');
+    let listPostinganAktif = [];
+    let fotoPostBase64 = '';
 
     // === NAVIGASI HALAMAN (Banner Selamat Datang hanya tampil di Beranda) ===
     function bukaHalaman(namaHalaman) {
@@ -594,36 +626,144 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       if (dd && !dd.classList.contains('hidden')) dd.classList.add('hidden');
     });
 
-    // === RENDER KARTU POSTINGAN (Gaya 3 kolom dengan tombol Selengkapnya) ===
-    function buatKartuPostingan(item) {
-      return `
+    // === KOMPRESI & PREVIEW FOTO POSTINGAN ===
+    document.getElementById('post-foto-file').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      const preview = document.getElementById('preview-post-foto');
+      if (!file) {
+        fotoPostBase64 = '';
+        preview.classList.add('hidden');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 1000;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          fotoPostBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          preview.src = fotoPostBase64;
+          preview.classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // === TAMBAH POSTINGAN BARU (ADMIN) ===
+    document.getElementById('form-tambah-postingan').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+
+      const btn = document.getElementById('btn-simpan-postingan');
+      const status = document.getElementById('status-postingan');
+      btn.disabled = true;
+      btn.textContent = 'Mengupload & Menyimpan...';
+      status.classList.add('hidden');
+
+      try {
+        const json = await postApi({
+          action: 'tambahPostingan',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          judul: document.getElementById('post-judul').value.trim(),
+          penulis: document.getElementById('post-penulis').value.trim() || 'Admin Sekolah',
+          fotoBase64: fotoPostBase64,
+          fotoNama: 'spandigo-' + Date.now() + '.jpg',
+          fotoUrl: document.getElementById('post-foto-url').value.trim(),
+          isi: document.getElementById('post-isi').value.trim()
+        });
+
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message;
+
+        if (json.status === 'success') {
+          document.getElementById('form-tambah-postingan').reset();
+          fotoPostBase64 = '';
+          document.getElementById('preview-post-foto').classList.add('hidden');
+          muatPostingan();
+        }
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal mempublikasikan postingan.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publikasikan Postingan';
+      }
+    });
+
+    // === MUAT POSTINGAN (LIVE SHEETS + FALLBACK) ===
+    async function muatPostingan() {
+      try {
+        const res = await fetch(`${API_URL}?action=getPostingan`);
+        const json = await res.json();
+        if (json.status === 'success' && json.data.length > 0) {
+          listPostinganAktif = json.data;
+        } else {
+          listPostinganAktif = DATA_POSTINGAN;
+        }
+      } catch (err) {
+        listPostinganAktif = DATA_POSTINGAN;
+      }
+
+      const html = listPostinganAktif.map(item => `
         <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          <img src="${item.gambar}" alt="${item.judul}" class="w-full h-48 object-cover">
+          ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" class="w-full h-48 object-cover">` : ''}
           <div class="p-5 flex-1 flex flex-col">
-            <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-2">${item.penulis} | ${item.tanggal}</p>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <p class="text-[11px] font-medium text-[#0B4F6C]/80">${item.penulis} | ${item.tanggal}</p>
+              ${adminCreds && String(item.id).startsWith('POST-') ? `<button onclick="hapusPostingan('${item.id}')" class="text-[11px] text-red-600 hover:underline font-semibold">Hapus</button>` : ''}
+            </div>
             <h4 class="text-sm font-bold text-[#063347] uppercase leading-snug mb-2">${item.judul}</h4>
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4 flex-1">${item.ringkasan}</p>
             <div class="flex items-center justify-between pt-3 border-t border-[#F2EBE0]">
               <span class="text-[11px] text-slate-400">Dibaca ${item.dibaca} kali</span>
-              <button onclick="bukaModalPostingan(${item.id})" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-4 py-1.5 rounded-md transition">
+              <button onclick="bukaModalPostingan('${item.id}')" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-4 py-1.5 rounded-md transition">
                 Selengkapnya
               </button>
             </div>
           </div>
         </article>
-      `;
-    }
+      `).join('');
 
-    function renderSemuaPostingan() {
-      const html = DATA_POSTINGAN.map(buatKartuPostingan).join('');
       document.getElementById('beranda-postingan-grid').innerHTML = html;
       document.getElementById('postingan-grid').innerHTML = html;
     }
 
+    async function hapusPostingan(id) {
+      if (!adminCreds || !confirm('Yakin ingin menghapus postingan ini?')) return;
+      try {
+        const json = await postApi({
+          action: 'hapusPostingan',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          id
+        });
+        if (json.status === 'success') muatPostingan();
+        else alert(json.message);
+      } catch (err) {
+        alert('Gagal menghapus postingan.');
+      }
+    }
+
     function bukaModalPostingan(id) {
-      const item = DATA_POSTINGAN.find(p => p.id === id);
+      const item = listPostinganAktif.find(p => String(p.id) === String(id));
       if (!item) return;
-      document.getElementById('modal-post-img').src = item.gambar;
+      const imgEl = document.getElementById('modal-post-img');
+      if (item.gambar) {
+        imgEl.src = item.gambar;
+        imgEl.classList.remove('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+      }
       document.getElementById('modal-post-meta').textContent = `${item.penulis} | ${item.tanggal} • Dibaca ${item.dibaca} kali`;
       document.getElementById('modal-post-judul').textContent = item.judul;
       document.getElementById('modal-post-isi').textContent = item.isi;
@@ -762,6 +902,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       adminCreds = null;
       sessionStorage.removeItem('spandigo_admin');
       cekStatusAdmin();
+      muatPostingan();
       muatPengumuman();
     }
 
@@ -793,6 +934,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
           tutupModalLogin();
           document.getElementById('form-login-admin').reset();
           cekStatusAdmin();
+          muatPostingan();
           muatPengumuman();
         } else {
           errEl.textContent = json.message || 'Login gagal.';
@@ -977,8 +1119,8 @@ Muh Kohar | Qur'an Hadist & Fiqih`
 
     document.addEventListener('DOMContentLoaded', () => {
       initSlideshow();
-      renderSemuaPostingan();
       cekStatusAdmin();
+      muatPostingan();
       muatProfil();
       muatPengumuman();
     });
