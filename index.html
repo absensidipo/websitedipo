@@ -971,9 +971,11 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     }
 
     // === ADMIN & API ===
-    function cekStatusAdmin() {
+function cekStatusAdmin() {
       const panel = document.getElementById('panel-admin');
       const btnNav = document.getElementById('btn-nav-admin');
+      if (!panel || !btnNav) return; // ← cegah error jika tombol Login Admin sudah dihapus
+
       if (adminCreds) {
         panel.classList.remove('hidden');
         btnNav.textContent = 'Admin Aktif';
