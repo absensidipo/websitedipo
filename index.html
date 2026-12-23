@@ -856,38 +856,58 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     });
 
     async function muatPostingan() {
-      try {
-        const res = await fetch(`${API_URL}?action=getPostingan`);
-        const json = await res.json();
-        listPostinganAktif = (json.status === 'success' && json.data.length > 0) ? json.data : DATA_POSTINGAN;
-      } catch (err) {
-        listPostinganAktif = DATA_POSTINGAN;
-      }
+  try {
+    const res = await fetch(`${API_URL}?action=getPostingan`);
+    const json = await res.json();
+    listPostinganAktif = (json.status === 'success' && json.data.length > 0) ? json.data : DATA_POSTINGAN;
+  } catch (err) {
+    listPostinganAktif = DATA_POSTINGAN;
+  }
 
-      const html = listPostinganAktif.map(item => `
-        <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" class="w-full h-48 object-cover">` : ''}
-          <div class="p-5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <p class="text-[11px] font-medium text-[#0B4F6C]/80">${item.penulis} | ${item.tanggal}</p>
-              ${adminCreds && String(item.id).startsWith('POST-') ? `<button onclick="hapusPostingan('${item.id}')" class="text-[11px] text-red-600 hover:underline font-semibold">Hapus</button>` : ''}
-            </div>
-            <h4 class="text-sm font-bold text-[#063347] uppercase leading-snug mb-2">${item.judul}</h4>
-            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4 flex-1">${item.ringkasan}</p>
-            <div class="flex items-center justify-between pt-3 border-t border-[#F2EBE0]">
-              <span class="text-[11px] text-slate-400">Dibaca ${item.dibaca} kali</span>
-              <button onclick="bukaModalPostingan('${item.id}')" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-4 py-1.5 rounded-md transition">
-                Selengkapnya
-              </button>
-            </div>
+  const html = listPostinganAktif.map(item => `
+    <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+      ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" class="w-full h-48 object-cover">` : ''}
+      <div class="p-5 flex-1 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <p class="text-[11px] font-medium text-[#0B4F6C]/80">${item.penulis} | ${item.tanggal}</p>
+          ${adminCreds && String(item.id).startsWith('POST-') ? `<button onclick="hapusPostingan('${item.id}')" class="text-[11px] text-red-600 hover:underline font-semibold">Hapus</button>` : ''}
+        </div>
+        <h4 class="text-sm font-bold text-[#063347] uppercase leading-snug mb-2">${item.judul}</h4>
+        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4 flex-1">${item.ringkasan}</p>
+        <div class="flex items-center justify-between pt-3 border-t border-[#F2EBE0]">
+          <span class="text-[11px] text-slate-400">Dibaca ${item.dibaca} kali</span>
+          <button onclick="bukaModalPostingan('${item.id}')" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-4 py-1.5 rounded-md transition">
+            Selengkapnya
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  document.getElementById('beranda-postingan-grid').innerHTML = html;
+  document.getElementById('postingan-grid').innerHTML = html;
+
+  // === UPDATE DAFTAR KELOLA POSTINGAN DI PANEL ADMIN ===
+  const boxAdmin = document.getElementById('list-kelola-postingan');
+  if (boxAdmin) {
+    const postinganSheets = listPostinganAktif.filter(p => String(p.id).startsWith('POST-'));
+    if (postinganSheets.length === 0) {
+      boxAdmin.innerHTML = `<p class="text-slate-500 italic">Belum ada postingan yang tersimpan di Google Sheets. (Data yang tampil saat ini masih contoh bawaan).</p>`;
+    } else {
+      boxAdmin.innerHTML = postinganSheets.map(p => `
+        <div class="p-2.5 bg-[#FAF6F0] rounded-lg border border-[#E5D9C5] flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-bold text-[#063347] truncate">${p.judul}</p>
+            <p class="text-[11px] text-slate-500">${p.penulis} • ${p.tanggal}</p>
           </div>
-        </article>
+          <button type="button" onclick="hapusPostingan('${p.id}')" class="shrink-0 bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold px-3 py-1.5 rounded-md transition">
+            Hapus
+          </button>
+        </div>
       `).join('');
-
-      document.getElementById('beranda-postingan-grid').innerHTML = html;
-      document.getElementById('postingan-grid').innerHTML = html;
     }
-
+  }
+}
     async function hapusPostingan(id) {
       if (!adminCreds || !confirm('Yakin ingin menghapus postingan ini?')) return;
       try {
