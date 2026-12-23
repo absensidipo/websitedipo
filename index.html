@@ -8,44 +8,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* Efek muncul halus saat scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-}
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-/* Efek transisi saat pindah tab Profil */
-@keyframes fadeSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.tab-animate {
-  animation: fadeSlideIn 0.45s ease-out;
-}
+    /* Efek transisi saat pindah tab Profil */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .tab-animate {
+      animation: fadeSlideIn 0.45s ease-out;
+    }
 
-/* Efek transisi foto timeline/slideshow */
-.slide-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
-}
-.slide-img.active {
-  opacity: 1;
-}
+    /* Efek transisi foto timeline/slideshow */
+    .slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .slide-img.active {
+      opacity: 1;
+    }
     body { font-family: 'Inter', sans-serif; }
   </style>
 </head>
@@ -71,46 +71,41 @@
   </header>
 
   <!-- Hero Section dengan Timeline Slideshow Foto -->
-<section id="beranda" class="relative h-[420px] md:h-[480px] overflow-hidden bg-emerald-950 text-white flex items-center justify-center">
-  <!-- Wadah Foto Slideshow (Ganti URL src dengan foto sekolah Anda) -->
-  <div id="hero-slideshow" class="absolute inset-0">
-    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 1" class="slide-img active">
-    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 2" class="slide-img">
-    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 3" class="slide-img">
-    <!-- Lapisan gelap agar teks tetap terbaca jelas -->
-    <div class="absolute inset-0 bg-emerald-950/65"></div>
-  </div>
-
-  <!-- Teks Utama -->
-  <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
-    <span class="inline-block bg-emerald-600/70 border border-emerald-400/40 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full mb-4">
-      Portal Informasi Terpadu
-    </span>
-    <h2 class="text-3xl md:text-4xl font-bold mb-4 drop-shadow">Selamat Datang di Portal Resmi Sekolah</h2>
-    <p class="text-emerald-100 max-w-2xl mx-auto text-sm md:text-base mb-8">
-      Menghadirkan layanan informasi akademik, profil sekolah, pengumuman, dan komunikasi digital bagi siswa, orang tua, dan masyarakat.
-    </p>
-    <div class="flex flex-wrap justify-center gap-3">
-      <a href="#profil" class="bg-white text-emerald-800 font-semibold px-5 py-2.5 rounded-lg shadow hover:bg-emerald-50 transition text-sm">
-        Profil Sekolah
-      </a>
-      <a href="#pengumuman" class="bg-emerald-600/80 border border-emerald-300/40 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-emerald-600 transition text-sm">
-        Lihat Pengumuman
-      </a>
+  <section id="beranda" class="relative h-[420px] md:h-[480px] overflow-hidden bg-emerald-950 text-white flex items-center justify-center">
+    <div id="hero-slideshow" class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 1" class="slide-img active">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 2" class="slide-img">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 3" class="slide-img">
+      <div class="absolute inset-0 bg-emerald-950/65"></div>
     </div>
-  </div>
 
-  <!-- Tombol Geser Kiri / Kanan -->
-  <button onclick="geserSlide(-1)" aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
-    &#10094;
-  </button>
-  <button onclick="geserSlide(1)" aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
-    &#10095;
-  </button>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+      <span class="inline-block bg-emerald-600/70 border border-emerald-400/40 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        Portal Informasi Terpadu
+      </span>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 drop-shadow">Selamat Datang di Portal Resmi Sekolah</h2>
+      <p class="text-emerald-100 max-w-2xl mx-auto text-sm md:text-base mb-8">
+        Menghadirkan layanan informasi akademik, profil sekolah, pengumuman, dan komunikasi digital bagi siswa, orang tua, dan masyarakat.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#profil" class="bg-white text-emerald-800 font-semibold px-5 py-2.5 rounded-lg shadow hover:bg-emerald-50 transition text-sm">
+          Profil Sekolah
+        </a>
+        <a href="#pengumuman" class="bg-emerald-600/80 border border-emerald-300/40 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-emerald-600 transition text-sm">
+          Lihat Pengumuman
+        </a>
+      </div>
+    </div>
 
-  <!-- Titik Indikator -->
-  <div id="slide-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
-</section>
+    <button onclick="geserSlide(-1)" aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+      &#10094;
+    </button>
+    <button onclick="geserSlide(1)" aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+      &#10095;
+    </button>
+
+    <div id="slide-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
+  </section>
 
   <!-- PANEL ADMIN (Tampil hanya setelah login) -->
   <section id="panel-admin" class="hidden max-w-5xl mx-auto px-4 pt-8">
@@ -126,7 +121,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-6 mb-6">
-        <!-- Form Tambah Pengumuman -->
         <form id="form-tambah-pengumuman" class="space-y-3 bg-white p-4 rounded-lg border border-amber-200">
           <h4 class="text-sm font-bold text-slate-800">+ Tambah Pengumuman Baru</h4>
           <input type="text" id="judul-pengumuman" required placeholder="Judul pengumuman..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
@@ -137,7 +131,6 @@
           <p id="status-admin" class="text-xs text-center font-medium hidden"></p>
         </form>
 
-        <!-- Kotak Pesan Masuk -->
         <div class="bg-white p-4 rounded-lg border border-amber-200 flex flex-col">
           <div class="flex items-center justify-between mb-3">
             <h4 class="text-sm font-bold text-slate-800">Pesan Masuk</h4>
@@ -149,7 +142,6 @@
         </div>
       </div>
 
-      <!-- Form Edit Profil (Sejarah, Visi, Misi, Struktur, Guru) -->
       <form id="form-edit-profil" class="bg-white p-4 rounded-lg border border-amber-200 space-y-4">
         <h4 class="text-sm font-bold text-slate-800">Edit Profil Sekolah (Sejarah, Visi, Misi, Struktur Organisasi & Guru)</h4>
         <div class="grid md:grid-cols-2 gap-4">
@@ -182,8 +174,8 @@
     </div>
   </section>
 
-  <!-- SECTION PROFIL: SEJARAH, VISI MISI, STRUKTUR ORGANISASI, GURU & MAPEL -->
-  <section id="profil" class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+  <!-- SECTION PROFIL -->
+  <section id="profil" class="reveal max-w-5xl mx-auto px-4 pt-12 pb-6">
     <div class="text-center mb-8">
       <h3 class="text-2xl font-bold text-slate-900">Profil Sekolah</h3>
       <p class="text-sm text-slate-500">SMP Pangeran Diponegoro Karanggayam</p>
@@ -197,92 +189,65 @@
       <button onclick="gantiTabProfil('guru')" id="tab-guru" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Guru & Mapel</button>
     </div>
 
-    // === ANIMASI TRANSISI PINDAH TAB PROFIL ===
-function gantiTabProfil(tab) {
-  const tabs = ['sejarah', 'visimisi', 'struktur', 'guru'];
-  tabs.forEach(t => {
-    const el = document.getElementById(`konten-${t}`);
-    const isTarget = (t === tab);
-    el.classList.toggle('hidden', !isTarget);
-    if (isTarget) {
-      el.classList.remove('tab-animate');
-      void el.offsetWidth; // trigger ulang animasi
-      el.classList.add('tab-animate');
-    }
+    <!-- Konten Tab Sejarah -->
+    <div id="konten-sejarah" class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="border-b border-slate-100 pb-4 mb-5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Est. 2002 • Yayasan Nurul Huda</span>
+        <h4 class="text-xl md:text-2xl font-bold text-slate-900 mt-1">Sejarah Berdirinya SMP Pangeran Diponegoro</h4>
+        <p class="text-sm text-slate-500 italic mt-1">Melawan Arus, Menjemput Masa Depan: Sebuah Manifesto Pendidikan di Giritirto</p>
+      </div>
+      <div id="teks-sejarah" class="text-sm text-slate-700 leading-relaxed space-y-4 whitespace-pre-line">
+        Memuat sejarah sekolah...
+      </div>
+    </div>
 
-    const btn = document.getElementById(`tab-${t}`);
-    if (isTarget) {
-      btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-700 text-white transition';
-    } else {
-      btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
-    }
-  });
-}
+    <!-- Konten Tab Visi & Misi -->
+    <div id="konten-visimisi" class="hidden space-y-8">
+      <div class="bg-white p-6 md:p-8 rounded-2xl border-t-4 border-blue-600 shadow-md text-center relative overflow-hidden">
+        <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center mx-auto mb-3 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+        </div>
+        <h4 class="text-sm font-bold tracking-widest text-blue-600 uppercase mb-3">Visi Sekolah</h4>
+        <blockquote id="teks-visi" class="text-lg md:text-xl font-bold italic text-slate-800 max-w-2xl mx-auto leading-relaxed">
+          Memuat visi sekolah...
+        </blockquote>
+      </div>
 
-// === TIMELINE / SLIDESHOW FOTO OTOMATIS ===
-let slideIndex = 0;
-let slideTimer;
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 bg-red-600 text-white rounded-lg flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"></circle><circle cx="12" cy="12" r="5" stroke-width="2"></circle><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 uppercase tracking-wide">Misi Sekolah</h4>
+        </div>
+        <div id="list-misi" class="space-y-3">
+          <div class="text-sm text-slate-500">Memuat misi sekolah...</div>
+        </div>
+        <p class="text-center text-[11px] font-semibold tracking-[0.25em] text-slate-400 uppercase mt-8">
+          SEMANGAT PERJUANGAN • INTEGRITAS • PRESTASI
+        </p>
+      </div>
+    </div>
 
-function tampilkanSlide(index) {
-  const slides = document.querySelectorAll('#hero-slideshow .slide-img');
-  const dots = document.querySelectorAll('#slide-dots button');
-  if (!slides.length) return;
+    <!-- Konten Tab Struktur Organisasi -->
+    <div id="konten-struktur" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h4 class="text-lg font-bold text-emerald-800 mb-4 text-center">Struktur Organisasi</h4>
+      <div id="grid-struktur" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="col-span-full text-center text-sm text-slate-500">Memuat struktur organisasi...</div>
+      </div>
+    </div>
 
-  slideIndex = (index + slides.length) % slides.length;
-  slides.forEach((img, i) => img.classList.toggle('active', i === slideIndex));
-  dots.forEach((dot, i) => {
-    dot.className = i === slideIndex
-      ? 'w-6 h-2 rounded-full bg-white transition-all duration-300'
-      : 'w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300';
-  });
-}
-
-function geserSlide(step) {
-  tampilkanSlide(slideIndex + step);
-  resetTimerSlide();
-}
-
-function resetTimerSlide() {
-  clearInterval(slideTimer);
-  slideTimer = setInterval(() => tampilkanSlide(slideIndex + 1), 4500);
-}
-
-function initSlideshow() {
-  const slides = document.querySelectorAll('#hero-slideshow .slide-img');
-  const dotsBox = document.getElementById('slide-dots');
-  if (!slides.length || !dotsBox) return;
-
-  dotsBox.innerHTML = Array.from(slides).map((_, i) =>
-    `<button onclick="tampilkanSlide(${i}); resetTimerSlide();" aria-label="Slide ${i + 1}"></button>`
-  ).join('');
-  tampilkanSlide(0);
-  resetTimerSlide();
-}
-
-// === ANIMASI SCROLL REVEAL (Muncul halus saat halaman digulir) ===
-function initScrollReveal() {
-  const items = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  items.forEach(el => observer.observe(el));
-}
-
-// Panggil saat halaman selesai dimuat
-document.addEventListener('DOMContentLoaded', () => {
-  initSlideshow();
-  initScrollReveal();
-});
+    <!-- Konten Tab Guru & Mapel -->
+    <div id="konten-guru" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h4 class="text-lg font-bold text-emerald-800 mb-4 text-center">Tenaga Pendidik SMP Pangeran Diponegoro</h4>
+      <div id="list-guru" class="divide-y divide-slate-100">
+        <div class="text-center text-sm text-slate-500 py-4">Memuat data guru...</div>
+      </div>
+    </div>
   </section>
 
   <!-- Pengumuman (Data Live dari Google Sheets) -->
-  <section id="pengumuman" class="max-w-5xl mx-auto px-4 py-12">
+  <section id="pengumuman" class="reveal max-w-5xl mx-auto px-4 py-12">
     <div class="flex items-center justify-between mb-6">
       <div>
         <h3 class="text-2xl font-bold text-slate-900">Papan Pengumuman</h3>
@@ -301,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </section>
 
   <!-- Form Kontak (Kirim ke Google Sheets) -->
-  <section id="kontak" class="bg-white border-t border-slate-200 py-12 px-4">
+  <section id="kontak" class="reveal bg-white border-t border-slate-200 py-12 px-4">
     <div class="max-w-2xl mx-auto">
       <div class="text-center mb-8">
         <h3 class="text-2xl font-bold text-slate-900">Kirim Pesan / Masukan</h3>
@@ -359,10 +324,8 @@ document.addEventListener('DOMContentLoaded', () => {
   </footer>
 
   <script>
-    // === PENTING: GANTI URL DI BAWAH DENGAN URL DEPLOY APPS SCRIPT (/exec) ANDA ===
     const API_URL = "https://script.google.com/macros/s/AKfycbxBnEPqY76olHnjE1pkE5Rm97mF4iXjn_M3E-9HDhcgC8IiMJdepFFkXb9KhizHhKL4/exec";
 
-    // Nilai default resmi SMP Pangeran Diponegoro
     const DEFAULT_PROFIL = {
       sejarah: `Sejarah SMP Pangeran Diponegoro bukan sekadar catatan tentang berdirinya sebuah gedung, melainkan sebuah epik perjuangan kemanusiaan yang berhasil mengubah nasib generasi muda di Giritirto. Berdiri pada tahun 2002, sekolah ini lahir sebagai jawaban atas kegelisahan para tokoh masyarakat terhadap sulitnya akses pendidikan saat itu.
 
@@ -420,17 +383,81 @@ Muh Kohar | Qur'an Hadist & Fiqih`
 
     let adminCreds = JSON.parse(sessionStorage.getItem('spandigo_admin') || 'null');
 
+    // === ANIMASI TRANSISI PINDAH TAB PROFIL ===
     function gantiTabProfil(tab) {
       const tabs = ['sejarah', 'visimisi', 'struktur', 'guru'];
       tabs.forEach(t => {
-        document.getElementById(`konten-${t}`).classList.toggle('hidden', t !== tab);
+        const el = document.getElementById(`konten-${t}`);
+        const isTarget = (t === tab);
+        el.classList.toggle('hidden', !isTarget);
+        if (isTarget) {
+          el.classList.remove('tab-animate');
+          void el.offsetWidth;
+          el.classList.add('tab-animate');
+        }
+
         const btn = document.getElementById(`tab-${t}`);
-        if (t === tab) {
+        if (isTarget) {
           btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-700 text-white transition';
         } else {
           btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
         }
       });
+    }
+
+    // === TIMELINE / SLIDESHOW FOTO OTOMATIS ===
+    let slideIndex = 0;
+    let slideTimer;
+
+    function tampilkanSlide(index) {
+      const slides = document.querySelectorAll('#hero-slideshow .slide-img');
+      const dots = document.querySelectorAll('#slide-dots button');
+      if (!slides.length) return;
+
+      slideIndex = (index + slides.length) % slides.length;
+      slides.forEach((img, i) => img.classList.toggle('active', i === slideIndex));
+      dots.forEach((dot, i) => {
+        dot.className = i === slideIndex
+          ? 'w-6 h-2 rounded-full bg-white transition-all duration-300'
+          : 'w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300';
+      });
+    }
+
+    function geserSlide(step) {
+      tampilkanSlide(slideIndex + step);
+      resetTimerSlide();
+    }
+
+    function resetTimerSlide() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => tampilkanSlide(slideIndex + 1), 4500);
+    }
+
+    function initSlideshow() {
+      const slides = document.querySelectorAll('#hero-slideshow .slide-img');
+      const dotsBox = document.getElementById('slide-dots');
+      if (!slides.length || !dotsBox) return;
+
+      dotsBox.innerHTML = Array.from(slides).map((_, i) =>
+        `<button onclick="tampilkanSlide(${i}); resetTimerSlide();" aria-label="Slide ${i + 1}"></button>`
+      ).join('');
+      tampilkanSlide(0);
+      resetTimerSlide();
+    }
+
+    // === ANIMASI SCROLL REVEAL ===
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      items.forEach(el => observer.observe(el));
     }
 
     function renderProfil(data) {
@@ -760,7 +787,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
         });
 
         status.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
-        status.classList.add('text-emerald-700');
+        status.classList.add(json.status === 'success' ? 'text-emerald-700' : 'text-red-600');
         status.textContent = json.message || 'Pesan berhasil terkirim!';
         document.getElementById('form-pesan').reset();
         if (adminCreds) muatPesanAdmin();
@@ -775,6 +802,8 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     });
 
     document.addEventListener('DOMContentLoaded', () => {
+      initSlideshow();
+      initScrollReveal();
       cekStatusAdmin();
       muatProfil();
       muatPengumuman();
