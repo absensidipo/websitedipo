@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Palet Warna Kustom: Blue Sea & Cream */
+    /* Palet Warna: Blue Sea & Cream */
     :root {
       --blue-sea: #0B4F6C;
       --blue-sea-dark: #063347;
@@ -21,32 +21,28 @@
       font-family: 'Inter', sans-serif;
       background-color: var(--cream-bg);
       color: #1E293B;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Efek muncul halus saat scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
+    main {
+      flex: 1;
     }
 
-    /* Efek transisi saat pindah tab Profil */
+    /* Animasi transisi antar halaman/menu */
     @keyframes fadeSlideIn {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-    .tab-animate {
-      animation: fadeSlideIn 0.45s ease-out;
+    .page-animate {
+      animation: fadeSlideIn 0.4s ease-out;
     }
 
     /* Efek transisi foto timeline/slideshow */
@@ -62,229 +58,339 @@
     .slide-img.active {
       opacity: 1;
     }
+
+    /* Potong teks ringkasan berita maksimal 3 baris */
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body class="bg-[#FAF6F0] text-slate-800">
 
   <!-- Navbar -->
   <header class="bg-[#0B4F6C] text-white sticky top-0 z-40 shadow-md border-b border-[#063347]/40">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <div>
-        <h1 class="text-base md:text-xl font-bold tracking-tight">SMP Pangeran Diponegoro</h1>
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <button onclick="bukaHalaman('beranda')" class="text-left">
+        <h1 class="text-base md:text-xl font-bold tracking-tight leading-tight">SMP Pangeran Diponegoro</h1>
         <p class="text-[11px] md:text-xs text-[#F2EBE0]">Yayasan Nurul Huda • Karanggayam, Kebumen</p>
-      </div>
-      <nav class="flex items-center gap-4 md:gap-5 text-sm font-medium">
-        <a href="#beranda" class="hidden md:inline hover:text-[#F2EBE0] transition">Beranda</a>
-        <a href="#profil" class="hidden md:inline hover:text-[#F2EBE0] transition">Profil</a>
-        <a href="#pengumuman" class="hidden md:inline hover:text-[#F2EBE0] transition">Pengumuman</a>
-        <a href="#kontak" class="hidden md:inline hover:text-[#F2EBE0] transition">Kontak</a>
+      </button>
+
+      <nav class="flex items-center gap-3 md:gap-5 text-sm font-medium">
+        <button onclick="bukaHalaman('beranda')" class="hidden md:inline hover:text-[#F2EBE0] transition">Beranda</button>
+
+        <!-- Dropdown Menu Profil -->
+        <div class="relative hidden md:block group">
+          <button type="button" onclick="toggleDropdownProfil(event)" class="flex items-center gap-1 hover:text-[#F2EBE0] transition py-1">
+            Profil
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="dropdown-profil" class="hidden group-hover:block absolute left-0 top-full w-52 bg-white text-[#063347] rounded-xl shadow-lg border border-[#E5D9C5] py-2 z-50">
+            <button onclick="bukaProfil('sejarah')" class="w-full text-left px-4 py-2 text-sm hover:bg-[#F2EBE0] transition">Sejarah</button>
+            <button onclick="bukaProfil('visimisi')" class="w-full text-left px-4 py-2 text-sm hover:bg-[#F2EBE0] transition">Visi &amp; Misi</button>
+            <button onclick="bukaProfil('struktur')" class="w-full text-left px-4 py-2 text-sm hover:bg-[#F2EBE0] transition">Struktur Organisasi</button>
+            <button onclick="bukaProfil('guru')" class="w-full text-left px-4 py-2 text-sm hover:bg-[#F2EBE0] transition">Guru &amp; Mapel</button>
+          </div>
+        </div>
+
+        <button onclick="bukaHalaman('ekstrakurikuler')" class="hidden md:inline hover:text-[#F2EBE0] transition">Ekstrakurikuler</button>
+        <button onclick="bukaHalaman('postingan')" class="hidden md:inline hover:text-[#F2EBE0] transition">Postingan</button>
+        <button onclick="bukaHalaman('pengumuman')" class="hidden md:inline hover:text-[#F2EBE0] transition">Pengumuman</button>
+        <button onclick="bukaHalaman('kontak')" class="hidden md:inline hover:text-[#F2EBE0] transition">Kontak</button>
+
         <button id="btn-nav-admin" onclick="bukaModalLogin()" class="bg-[#F2EBE0] hover:bg-white text-[#0B4F6C] text-xs font-bold px-3 py-1.5 rounded-lg transition shadow-sm">
           Login Admin
         </button>
+
+        <!-- Tombol Menu Mobile -->
+        <button onclick="toggleMenuMobile()" class="md:hidden p-1.5 rounded-lg hover:bg-[#14749E] transition" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
       </nav>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menu-mobile" class="hidden md:hidden bg-[#063347] border-t border-white/10 px-4 py-3 space-y-2 text-sm">
+      <button onclick="bukaHalaman('beranda')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Beranda</button>
+      <div class="border-l-2 border-[#14749E] pl-3 space-y-1.5">
+        <p class="text-[11px] uppercase tracking-wider text-[#F2EBE0]/70 font-semibold">Profil</p>
+        <button onclick="bukaProfil('sejarah')" class="block w-full text-left py-1 hover:text-[#F2EBE0]">Sejarah</button>
+        <button onclick="bukaProfil('visimisi')" class="block w-full text-left py-1 hover:text-[#F2EBE0]">Visi &amp; Misi</button>
+        <button onclick="bukaProfil('struktur')" class="block w-full text-left py-1 hover:text-[#F2EBE0]">Struktur Organisasi</button>
+        <button onclick="bukaProfil('guru')" class="block w-full text-left py-1 hover:text-[#F2EBE0]">Guru &amp; Mapel</button>
+      </div>
+      <button onclick="bukaHalaman('ekstrakurikuler')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Ekstrakurikuler</button>
+      <button onclick="bukaHalaman('postingan')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Postingan</button>
+      <button onclick="bukaHalaman('pengumuman')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Pengumuman</button>
+      <button onclick="bukaHalaman('kontak')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Kontak</button>
     </div>
   </header>
 
-  <!-- Hero Section dengan Timeline Slideshow Foto -->
-  <section id="beranda" class="relative h-[420px] md:h-[480px] overflow-hidden bg-[#063347] text-white flex items-center justify-center">
-    <div id="hero-slideshow" class="absolute inset-0">
-      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 1" class="slide-img active">
-      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 2" class="slide-img">
-      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 3" class="slide-img">
-      <div class="absolute inset-0 bg-[#063347]/70"></div>
+  <main>
+    <!-- =================================================== -->
+    <!-- HALAMAN 1: BERANDA (Hero Slideshow + Postingan Baru) -->
+    <!-- =================================================== -->
+    <div id="page-beranda" class="page-view page-animate">
+      <!-- Hero Slideshow (HANYA TAMPIL DI BERANDA) -->
+      <section class="relative h-[420px] md:h-[480px] overflow-hidden bg-[#063347] text-white flex items-center justify-center">
+        <div id="hero-slideshow" class="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 1" class="slide-img active">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 2" class="slide-img">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80" alt="Kegiatan Sekolah 3" class="slide-img">
+          <div class="absolute inset-0 bg-[#063347]/70"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+          <span class="inline-block bg-[#14749E]/80 border border-[#F2EBE0]/40 text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full mb-4">
+            Portal Informasi Terpadu
+          </span>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4 drop-shadow">Selamat Datang di Portal Resmi Sekolah</h2>
+          <p class="text-[#F2EBE0] max-w-2xl mx-auto text-sm md:text-base mb-8">
+            Menghadirkan layanan informasi akademik, profil sekolah, berita kegiatan, pengumuman, dan komunikasi digital bagi siswa, orang tua, dan masyarakat.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="bukaProfil('sejarah')" class="bg-[#FAF6F0] text-[#0B4F6C] font-semibold px-5 py-2.5 rounded-lg shadow hover:bg-white transition text-sm">
+              Profil Sekolah
+            </button>
+            <button onclick="bukaHalaman('postingan')" class="bg-[#14749E]/80 border border-[#F2EBE0]/50 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-[#0B4F6C] transition text-sm">
+              Lihat Postingan
+            </button>
+          </div>
+        </div>
+
+        <button onclick="geserSlide(-1)" aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+          &#10094;
+        </button>
+        <button onclick="geserSlide(1)" aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+          &#10095;
+        </button>
+        <div id="slide-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
+      </section>
+
+      <!-- Ringkasan Postingan Terbaru di Beranda (3 Kolom Kartu) -->
+      <section class="max-w-6xl mx-auto px-4 py-12">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
+          <div>
+            <h3 class="text-2xl font-bold text-[#063347]">Postingan &amp; Berita Terbaru</h3>
+            <p class="text-sm text-[#0B4F6C]/80">Dokumentasi kegiatan dan informasi terkini sekolah</p>
+          </div>
+          <button onclick="bukaHalaman('postingan')" class="text-sm font-semibold text-[#0B4F6C] hover:underline">
+            Lihat Semua Postingan &rarr;
+          </button>
+        </div>
+        <div id="beranda-postingan-grid" class="grid md:grid-cols-3 gap-6"></div>
+      </section>
     </div>
 
-    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
-      <span class="inline-block bg-[#14749E]/80 border border-[#F2EBE0]/40 text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full mb-4">
-        Portal Informasi Terpadu
-      </span>
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 drop-shadow">Selamat Datang di Portal Resmi Sekolah</h2>
-      <p class="text-[#F2EBE0] max-w-2xl mx-auto text-sm md:text-base mb-8">
-        Menghadirkan layanan informasi akademik, profil sekolah, pengumuman, dan komunikasi digital bagi siswa, orang tua, dan masyarakat.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3">
-        <a href="#profil" class="bg-[#FAF6F0] text-[#0B4F6C] font-semibold px-5 py-2.5 rounded-lg shadow hover:bg-white transition text-sm">
+    <!-- =================================================== -->
+    <!-- PANEL ADMIN (Tampil hanya setelah login)            -->
+    <!-- =================================================== -->
+    <section id="panel-admin" class="hidden max-w-6xl mx-auto px-4 pt-6">
+      <div class="bg-[#F2EBE0] border border-[#E5D9C5] rounded-xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#E5D9C5]">
+          <div>
+            <h3 class="text-lg font-bold text-[#063347]">Panel Admin Sekolah</h3>
+            <p class="text-xs text-[#0B4F6C]">Kelola pengumuman, profil sekolah, dan pesan masuk.</p>
+          </div>
+          <button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+            Logout Admin
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <form id="form-tambah-pengumuman" class="space-y-3 bg-white p-4 rounded-lg border border-[#E5D9C5]">
+            <h4 class="text-sm font-bold text-[#063347]">+ Tambah Pengumuman Baru</h4>
+            <input type="text" id="judul-pengumuman" required placeholder="Judul pengumuman..." class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-sm focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none">
+            <textarea id="isi-pengumuman" rows="3" required placeholder="Isi lengkap pengumuman..." class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-sm focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+            <button type="submit" id="btn-simpan-pengumuman" class="w-full bg-[#0B4F6C] hover:bg-[#063347] text-white text-sm font-semibold py-2 rounded-lg transition">
+              Publikasikan Pengumuman
+            </button>
+            <p id="status-admin" class="text-xs text-center font-medium hidden"></p>
+          </form>
+
+          <div class="bg-white p-4 rounded-lg border border-[#E5D9C5] flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-sm font-bold text-[#063347]">Pesan Masuk</h4>
+              <button onclick="muatPesanAdmin()" class="text-xs text-[#0B4F6C] font-semibold hover:underline">↻ Refresh</button>
+            </div>
+            <div id="list-pesan-admin" class="space-y-2 max-h-56 overflow-y-auto text-xs text-slate-600">
+              Klik Refresh untuk melihat pesan masuk.
+            </div>
+          </div>
+        </div>
+
+        <form id="form-edit-profil" class="bg-white p-4 rounded-lg border border-[#E5D9C5] space-y-4">
+          <h4 class="text-sm font-bold text-[#063347]">Edit Profil Sekolah (Sejarah, Visi, Misi, Struktur Organisasi &amp; Guru)</h4>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Sejarah Singkat</label>
+              <textarea id="input-sejarah" rows="6" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Visi Sekolah</label>
+              <textarea id="input-visi" rows="2" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none mb-2"></textarea>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Misi Sekolah (pisahkan per baris)</label>
+              <textarea id="input-misi" rows="4" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Struktur Organisasi (format: Jabatan | Nama per baris)</label>
+              <textarea id="input-struktur" rows="5" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Guru &amp; Mapel (format: Nama Guru | Mapel per baris)</label>
+              <textarea id="input-guru" rows="5" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="submit" id="btn-simpan-profil" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-5 py-2 rounded-lg transition">
+              Simpan Perubahan Profil
+            </button>
+            <span id="status-profil" class="text-xs font-medium hidden"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =================================================== -->
+    <!-- HALAMAN 2: PROFIL (Tanpa tombol tab di bawah)       -->
+    <!-- =================================================== -->
+    <div id="page-profil" class="page-view hidden max-w-5xl mx-auto px-4 py-10 page-animate">
+      <div class="text-center mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
           Profil Sekolah
-        </a>
-        <a href="#pengumuman" class="bg-[#14749E]/80 border border-[#F2EBE0]/50 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-[#0B4F6C] transition text-sm">
-          Lihat Pengumuman
-        </a>
+        </span>
+        <h2 id="judul-sub-profil" class="text-2xl md:text-3xl font-bold text-[#063347]">Sejarah Sekolah</h2>
+        <p class="text-sm text-[#0B4F6C]/80 mt-1">SMP Pangeran Diponegoro Karanggayam</p>
+      </div>
+
+      <!-- Konten Sejarah -->
+      <div id="konten-sejarah" class="profil-pane bg-white p-6 md:p-8 rounded-2xl border border-[#E5D9C5] shadow-sm">
+        <div class="border-b border-[#F2EBE0] pb-4 mb-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#0B4F6C]">Est. 2002 • Yayasan Nurul Huda</span>
+          <h4 class="text-xl md:text-2xl font-bold text-[#063347] mt-1">Sejarah Berdirinya SMP Pangeran Diponegoro</h4>
+          <p class="text-sm text-slate-500 italic mt-1">Melawan Arus, Menjemput Masa Depan: Sebuah Manifesto Pendidikan di Giritirto</p>
+        </div>
+        <div id="teks-sejarah" class="text-sm text-slate-700 leading-relaxed space-y-4 whitespace-pre-line"></div>
+      </div>
+
+      <!-- Konten Visi & Misi -->
+      <div id="konten-visimisi" class="profil-pane hidden space-y-8">
+        <div class="bg-white p-6 md:p-8 rounded-2xl border-t-4 border-[#0B4F6C] shadow-md text-center">
+          <div class="w-12 h-12 bg-[#0B4F6C] text-[#FAF6F0] rounded-xl flex items-center justify-center mx-auto mb-3 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+          </div>
+          <h4 class="text-sm font-bold tracking-widest text-[#0B4F6C] uppercase mb-3">Visi Sekolah</h4>
+          <blockquote id="teks-visi" class="text-lg md:text-xl font-bold italic text-[#063347] max-w-2xl mx-auto leading-relaxed"></blockquote>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 bg-[#14749E] text-white rounded-lg flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"></circle><circle cx="12" cy="12" r="5" stroke-width="2"></circle><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg>
+            </div>
+            <h4 class="text-lg font-bold text-[#063347] uppercase tracking-wide">Misi Sekolah</h4>
+          </div>
+          <div id="list-misi" class="space-y-3"></div>
+          <p class="text-center text-[11px] font-semibold tracking-[0.25em] text-[#0B4F6C]/60 uppercase mt-8">
+            SEMANGAT PERJUANGAN • INTEGRITAS • PRESTASI
+          </p>
+        </div>
+      </div>
+
+      <!-- Konten Struktur Organisasi -->
+      <div id="konten-struktur" class="profil-pane hidden bg-white p-6 rounded-2xl border border-[#E5D9C5] shadow-sm">
+        <div id="grid-struktur" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Konten Guru & Mapel -->
+      <div id="konten-guru" class="profil-pane hidden bg-white p-6 rounded-2xl border border-[#E5D9C5] shadow-sm">
+        <div id="list-guru" class="divide-y divide-[#F2EBE0]"></div>
       </div>
     </div>
 
-    <button onclick="geserSlide(-1)" aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
-      &#10094;
-    </button>
-    <button onclick="geserSlide(1)" aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
-      &#10095;
-    </button>
+    <!-- =================================================== -->
+    <!-- HALAMAN 3: EKSTRAKURIKULER                          -->
+    <!-- =================================================== -->
+    <div id="page-ekstrakurikuler" class="page-view hidden max-w-6xl mx-auto px-4 py-10 page-animate">
+      <div class="text-center mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
+          Pengembangan Diri &amp; Bakat
+        </span>
+        <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Ekstrakurikuler Sekolah</h2>
+        <p class="text-sm text-[#0B4F6C]/80 mt-1">Wadah menyalurkan minat, karakter, dan prestasi siswa SMP Pangeran Diponegoro</p>
+      </div>
 
-    <div id="slide-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
-  </section>
-
-  <!-- PANEL ADMIN (Tampil hanya setelah login) -->
-  <section id="panel-admin" class="hidden max-w-5xl mx-auto px-4 pt-8">
-    <div class="bg-[#F2EBE0] border border-[#E5D9C5] rounded-xl p-5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#E5D9C5]">
-        <div>
-          <h3 class="text-lg font-bold text-[#063347]">Panel Admin Sekolah</h3>
-          <p class="text-xs text-[#0B4F6C]">Kelola pengumuman, profil sekolah, dan pesan masuk.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border border-[#E5D9C5] p-5 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#0B4F6C] text-[#FAF6F0] flex items-center justify-center text-2xl mb-4 shadow-sm">&#9873;</div>
+          <h4 class="text-base font-bold text-[#063347] mb-1">Pramuka</h4>
+          <span class="text-[11px] font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded w-fit mb-2">Gudep 087 / 088</span>
+          <p class="text-xs text-slate-600 leading-relaxed flex-1">Membentuk karakter disiplin, mandiri, kepemimpinan, dan kerja sama melalui latihan kepramukaan, pencapaian SKU, serta kegiatan perkemahan.</p>
         </div>
-        <button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-          Logout Admin
+
+        <div class="bg-white rounded-2xl border border-[#E5D9C5] p-5 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#14749E] text-[#FAF6F0] flex items-center justify-center text-2xl mb-4 shadow-sm">&#10010;</div>
+          <h4 class="text-base font-bold text-[#063347] mb-1">PMR</h4>
+          <span class="text-[11px] font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded w-fit mb-2">Palang Merah Remaja</span>
+          <p class="text-xs text-slate-600 leading-relaxed flex-1">Melatih kepedulian sosial, kesehatan remaja, dan keterampilan pertolongan pertama (P3K) dalam kesiapsiagaan di lingkungan sekolah.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5D9C5] p-5 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#063347] text-[#FAF6F0] flex items-center justify-center text-2xl mb-4 shadow-sm">&#129355;</div>
+          <h4 class="text-base font-bold text-[#063347] mb-1">Pencak Silat</h4>
+          <span class="text-[11px] font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded w-fit mb-2">Bela Diri &amp; Sportivitas</span>
+          <p class="text-xs text-slate-600 leading-relaxed flex-1">Mengembangkan ketangkasan fisik, kepercayaan diri, sportivitas, sekaligus melestarikan seni bela diri warisan budaya bangsa.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5D9C5] p-5 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#0B4F6C] text-[#FAF6F0] flex items-center justify-center text-2xl mb-4 shadow-sm">&#127926;</div>
+          <h4 class="text-base font-bold text-[#063347] mb-1">Karawitan</h4>
+          <span class="text-[11px] font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded w-fit mb-2">Seni Gamelan Jawa</span>
+          <p class="text-xs text-slate-600 leading-relaxed flex-1">Menumbuhkan kecintaan pada budaya lokal dan seni tradisional Jawa melalui pelatihan instrumen gamelan dan harmoni gending.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- HALAMAN 4: POSTINGAN / BERITA (Gaya Kartu 3 Kolom)  -->
+    <!-- =================================================== -->
+    <div id="page-postingan" class="page-view hidden max-w-6xl mx-auto px-4 py-10 page-animate">
+      <div class="text-center mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
+          Publikasi &amp; Dokumentasi
+        </span>
+        <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Postingan Kegiatan Sekolah</h2>
+        <p class="text-sm text-[#0B4F6C]/80 mt-1">Berita, prestasi, dan liputan kegiatan SMP Pangeran Diponegoro Karanggayam</p>
+      </div>
+      <div id="postingan-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- HALAMAN 5: PENGUMUMAN (Live Google Sheets)          -->
+    <!-- =================================================== -->
+    <div id="page-pengumuman" class="page-view hidden max-w-5xl mx-auto px-4 py-10 page-animate">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Papan Pengumuman</h2>
+          <p class="text-sm text-[#0B4F6C]/80">Data tersinkronisasi langsung dengan Google Sheets</p>
+        </div>
+        <button onclick="muatPengumuman()" class="text-xs bg-[#F2EBE0] border border-[#E5D9C5] text-[#0B4F6C] font-semibold px-3 py-1.5 rounded-md hover:bg-white transition">
+          ↻ Muat Ulang
         </button>
       </div>
-
-      <div class="grid md:grid-cols-2 gap-6 mb-6">
-        <form id="form-tambah-pengumuman" class="space-y-3 bg-white p-4 rounded-lg border border-[#E5D9C5]">
-          <h4 class="text-sm font-bold text-[#063347]">+ Tambah Pengumuman Baru</h4>
-          <input type="text" id="judul-pengumuman" required placeholder="Judul pengumuman..." class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-sm focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none">
-          <textarea id="isi-pengumuman" rows="3" required placeholder="Isi lengkap pengumuman..." class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-sm focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
-          <button type="submit" id="btn-simpan-pengumuman" class="w-full bg-[#0B4F6C] hover:bg-[#063347] text-white text-sm font-semibold py-2 rounded-lg transition">
-            Publikasikan Pengumuman
-          </button>
-          <p id="status-admin" class="text-xs text-center font-medium hidden"></p>
-        </form>
-
-        <div class="bg-white p-4 rounded-lg border border-[#E5D9C5] flex flex-col">
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="text-sm font-bold text-[#063347]">Pesan Masuk</h4>
-            <button onclick="muatPesanAdmin()" class="text-xs text-[#0B4F6C] font-semibold hover:underline">↻ Refresh</button>
-          </div>
-          <div id="list-pesan-admin" class="space-y-2 max-h-56 overflow-y-auto text-xs text-slate-600">
-            Klik Refresh untuk melihat pesan masuk.
-          </div>
-        </div>
-      </div>
-
-      <form id="form-edit-profil" class="bg-white p-4 rounded-lg border border-[#E5D9C5] space-y-4">
-        <h4 class="text-sm font-bold text-[#063347]">Edit Profil Sekolah (Sejarah, Visi, Misi, Struktur Organisasi & Guru)</h4>
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Sejarah Singkat</label>
-            <textarea id="input-sejarah" rows="6" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Visi Sekolah</label>
-            <textarea id="input-visi" rows="2" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none mb-2"></textarea>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Misi Sekolah (pisahkan per baris)</label>
-            <textarea id="input-misi" rows="4" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Struktur Organisasi (format: Jabatan | Nama per baris)</label>
-            <textarea id="input-struktur" rows="5" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Guru & Mapel (format: Nama Guru | Mapel per baris)</label>
-            <textarea id="input-guru" rows="5" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
-          </div>
-        </div>
-        <div class="flex items-center gap-3">
-          <button type="submit" id="btn-simpan-profil" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-5 py-2 rounded-lg transition">
-            Simpan Perubahan Profil
-          </button>
-          <span id="status-profil" class="text-xs font-medium hidden"></span>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- SECTION PROFIL -->
-  <section id="profil" class="reveal max-w-5xl mx-auto px-4 pt-12 pb-6">
-    <div class="text-center mb-8">
-      <h3 class="text-2xl font-bold text-[#063347]">Profil Sekolah</h3>
-      <p class="text-sm text-[#0B4F6C]/80">SMP Pangeran Diponegoro Karanggayam</p>
-    </div>
-
-    <!-- Navigasi Tab Profil -->
-    <div class="flex justify-center gap-2 mb-6 flex-wrap">
-      <button onclick="gantiTabProfil('sejarah')" id="tab-sejarah" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#0B4F6C] text-white transition">Sejarah</button>
-      <button onclick="gantiTabProfil('visimisi')" id="tab-visimisi" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-[#E5D9C5] text-[#0B4F6C] hover:bg-[#F2EBE0] transition">Visi & Misi</button>
-      <button onclick="gantiTabProfil('struktur')" id="tab-struktur" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-[#E5D9C5] text-[#0B4F6C] hover:bg-[#F2EBE0] transition">Struktur Organisasi</button>
-      <button onclick="gantiTabProfil('guru')" id="tab-guru" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-[#E5D9C5] text-[#0B4F6C] hover:bg-[#F2EBE0] transition">Guru & Mapel</button>
-    </div>
-
-    <!-- Konten Tab Sejarah -->
-    <div id="konten-sejarah" class="bg-white p-6 md:p-8 rounded-2xl border border-[#E5D9C5] shadow-sm">
-      <div class="border-b border-[#F2EBE0] pb-4 mb-5">
-        <span class="text-xs font-semibold uppercase tracking-wider text-[#0B4F6C]">Est. 2002 • Yayasan Nurul Huda</span>
-        <h4 class="text-xl md:text-2xl font-bold text-[#063347] mt-1">Sejarah Berdirinya SMP Pangeran Diponegoro</h4>
-        <p class="text-sm text-slate-500 italic mt-1">Melawan Arus, Menjemput Masa Depan: Sebuah Manifesto Pendidikan di Giritirto</p>
-      </div>
-      <div id="teks-sejarah" class="text-sm text-slate-700 leading-relaxed space-y-4 whitespace-pre-line">
-        Memuat sejarah sekolah...
+      <div id="list-pengumuman" class="grid gap-4 md:grid-cols-2">
+        <div class="col-span-full text-center py-8 text-slate-500 text-sm">Sedang memuat data dari Google Apps Script...</div>
       </div>
     </div>
 
-    <!-- Konten Tab Visi & Misi -->
-    <div id="konten-visimisi" class="hidden space-y-8">
-      <div class="bg-white p-6 md:p-8 rounded-2xl border-t-4 border-[#0B4F6C] shadow-md text-center relative overflow-hidden">
-        <div class="w-12 h-12 bg-[#0B4F6C] text-[#FAF6F0] rounded-xl flex items-center justify-center mx-auto mb-3 shadow-sm">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-        </div>
-        <h4 class="text-sm font-bold tracking-widest text-[#0B4F6C] uppercase mb-3">Visi Sekolah</h4>
-        <blockquote id="teks-visi" class="text-lg md:text-xl font-bold italic text-[#063347] max-w-2xl mx-auto leading-relaxed">
-          Memuat visi sekolah...
-        </blockquote>
-      </div>
-
-      <div>
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-9 h-9 bg-[#14749E] text-white rounded-lg flex items-center justify-center shadow-sm">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"></circle><circle cx="12" cy="12" r="5" stroke-width="2"></circle><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg>
-          </div>
-          <h4 class="text-lg font-bold text-[#063347] uppercase tracking-wide">Misi Sekolah</h4>
-        </div>
-        <div id="list-misi" class="space-y-3">
-          <div class="text-sm text-slate-500">Memuat misi sekolah...</div>
-        </div>
-        <p class="text-center text-[11px] font-semibold tracking-[0.25em] text-[#0B4F6C]/60 uppercase mt-8">
-          SEMANGAT PERJUANGAN • INTEGRITAS • PRESTASI
-        </p>
-      </div>
-    </div>
-
-    <!-- Konten Tab Struktur Organisasi -->
-    <div id="konten-struktur" class="hidden bg-white p-6 rounded-2xl border border-[#E5D9C5] shadow-sm">
-      <h4 class="text-lg font-bold text-[#0B4F6C] mb-4 text-center">Struktur Organisasi</h4>
-      <div id="grid-struktur" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-        <div class="col-span-full text-center text-sm text-slate-500">Memuat struktur organisasi...</div>
-      </div>
-    </div>
-
-    <!-- Konten Tab Guru & Mapel -->
-    <div id="konten-guru" class="hidden bg-white p-6 rounded-2xl border border-[#E5D9C5] shadow-sm">
-      <h4 class="text-lg font-bold text-[#0B4F6C] mb-4 text-center">Tenaga Pendidik SMP Pangeran Diponegoro</h4>
-      <div id="list-guru" class="divide-y divide-[#F2EBE0]">
-        <div class="text-center text-sm text-slate-500 py-4">Memuat data guru...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pengumuman (Data Live dari Google Sheets) -->
-  <section id="pengumuman" class="reveal max-w-5xl mx-auto px-4 py-12">
-    <div class="flex items-center justify-between mb-6">
-      <div>
-        <h3 class="text-2xl font-bold text-[#063347]">Papan Pengumuman</h3>
-        <p class="text-sm text-[#0B4F6C]/80">Data tersinkronisasi langsung dengan Google Sheets</p>
-      </div>
-      <button onclick="muatPengumuman()" class="text-xs bg-[#F2EBE0] border border-[#E5D9C5] text-[#0B4F6C] font-semibold px-3 py-1.5 rounded-md hover:bg-white transition">
-        ↻ Muat Ulang
-      </button>
-    </div>
-
-    <div id="list-pengumuman" class="grid gap-4 md:grid-cols-2">
-      <div class="col-span-full text-center py-8 text-slate-500 text-sm">
-        Sedang memuat data dari Google Apps Script...
-      </div>
-    </div>
-  </section>
-
-  <!-- Form Kontak (Kirim ke Google Sheets) -->
-  <section id="kontak" class="reveal bg-[#F2EBE0] border-t border-[#E5D9C5] py-12 px-4">
-    <div class="max-w-2xl mx-auto">
+    <!-- =================================================== -->
+    <!-- HALAMAN 6: KONTAK                                   -->
+    <!-- =================================================== -->
+    <div id="page-kontak" class="page-view hidden max-w-2xl mx-auto px-4 py-10 page-animate">
       <div class="text-center mb-8">
-        <h3 class="text-2xl font-bold text-[#063347]">Kirim Pesan / Masukan</h3>
+        <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Kirim Pesan / Masukan</h2>
         <p class="text-sm text-[#0B4F6C]/80">Pesan Anda akan langsung masuk ke sistem administrasi sekolah.</p>
       </div>
 
@@ -307,7 +413,20 @@
         <p id="status-pesan" class="text-center text-sm font-medium hidden"></p>
       </form>
     </div>
-  </section>
+  </main>
+
+  <!-- Modal Baca Postingan Lengkap -->
+  <div id="modal-baca-postingan" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border border-[#E5D9C5]">
+      <button onclick="tutupModalPostingan()" class="sticky top-3 float-right mr-3 mt-3 bg-white/90 hover:bg-[#F2EBE0] text-[#063347] w-8 h-8 rounded-full shadow font-bold z-10">&times;</button>
+      <img id="modal-post-img" src="" alt="" class="w-full h-60 object-cover">
+      <div class="p-6">
+        <p id="modal-post-meta" class="text-xs font-medium text-[#0B4F6C] mb-2"></p>
+        <h3 id="modal-post-judul" class="text-xl font-bold text-[#063347] mb-4 leading-snug"></h3>
+        <div id="modal-post-isi" class="text-sm text-slate-700 leading-relaxed space-y-3 whitespace-pre-line"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Login Admin -->
   <div id="modal-login" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
@@ -334,12 +453,46 @@
   </div>
 
   <!-- Footer -->
-  <footer class="bg-[#063347] text-[#F2EBE0] py-6 text-center text-xs">
+  <footer class="bg-[#063347] text-[#F2EBE0] py-6 text-center text-xs mt-12">
     <p>&copy; 2026 SMP Pangeran Diponegoro Karanggayam. Jl. Kebumen-Banjarnegara KM 25, Giritirto.</p>
   </footer>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxBnEPqY76olHnjE1pkE5Rm97mF4iXjn_M3E-9HDhcgC8IiMJdepFFkXb9KhizHhKL4/exec";
+
+    // Data contoh Postingan / Berita bergaya kartu (bisa diganti foto & teks asli sekolah)
+    const DATA_POSTINGAN = [
+      {
+        id: 1,
+        gambar: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+        penulis: "Tim Publikasi SPANDIGO",
+        tanggal: "18-12-2026",
+        dibaca: 178,
+        judul: "KEGIATAN PENANAMAN POHON DAN KEPEDULIAN LINGKUNGAN DI SMP PANGERAN DIPONEGORO",
+        ringkasan: "GIRITIRTO — Dalam rangka membudayakan kepedulian terhadap lingkungan sekolah, SMP Pangeran Diponegoro menyelenggarakan aksi penanaman pohon bersama perwakilan kelas...",
+        isi: "GIRITIRTO — Dalam rangka membudayakan kepedulian terhadap lingkungan sekolah, SMP Pangeran Diponegoro menyelenggarakan aksi penanaman pohon bersama perwakilan kelas.\n\nKegiatan ini diikuti dengan antusias oleh siswa kelas VII, VIII, dan IX dengan pendampingan dewan guru. Melalui kegiatan ini, diharapkan tumbuh kesadaran bersama untuk menjaga keasrian dan kenyamanan lingkungan belajar."
+      },
+      {
+        id: 2,
+        gambar: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+        penulis: "Lusmono, S.Kom., Gr.",
+        tanggal: "10-12-2026",
+        dibaca: 325,
+        judul: "LATIHAN RUTIN PRAMUKA GUGUS DEPAN 087 / 088 PERSIAPAN PENILAIAN SKU PENGGALANG",
+        ringkasan: "Karanggayam, 10 Desember 2026 — Kegiatan kepramukaan rutin Gugus Depan 087 / 088 SMP Pangeran Diponegoro berlangsung aktif dengan agenda penguatan materi SKU...",
+        isi: "Karanggayam, 10 Desember 2026 — Kegiatan kepramukaan rutin Gugus Depan 087 / 088 SMP Pangeran Diponegoro berlangsung aktif dengan agenda penguatan materi Syarat Kecakapan Umum (SKU) Penggalang.\n\nPara siswa berlatih baris-berbaris, tali-temali, serta kerja sama regu guna membentuk karakter mandiri, disiplin, dan bertanggung jawab."
+      },
+      {
+        id: 3,
+        gambar: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+        penulis: "Admin Sekolah",
+        tanggal: "02-12-2026",
+        dibaca: 272,
+        judul: "PENTAS SENI DAN LATIHAN KARAWITAN MELESTARIKAN BUDAYA JAWA DI SEKOLAH",
+        ringkasan: "Karanggayam, 2 Desember 2026 — Ekstrakurikuler Karawitan SMP Pangeran Diponegoro terus menjadi ruang belajar generasi muda untuk mencintai seni gamelan dan kearifan lokal...",
+        isi: "Karanggayam, 2 Desember 2026 — Ekstrakurikuler Karawitan SMP Pangeran Diponegoro terus menjadi ruang belajar generasi muda untuk mencintai seni gamelan dan kearifan lokal.\n\nMelalui latihan rutin instrumen gamelan Jawa, siswa tidak hanya mengasah musikalitas, tetapi juga nilai kebersamaan, kesabaran, dan rasa bangga terhadap budaya bangsa."
+      }
+    ];
 
     const DEFAULT_PROFIL = {
       sejarah: `Sejarah SMP Pangeran Diponegoro bukan sekadar catatan tentang berdirinya sebuah gedung, melainkan sebuah epik perjuangan kemanusiaan yang berhasil mengubah nasib generasi muda di Giritirto. Berdiri pada tahun 2002, sekolah ini lahir sebagai jawaban atas kegelisahan para tokoh masyarakat terhadap sulitnya akses pendidikan saat itu.
@@ -396,31 +549,92 @@ Afandi Alfaridzi, S.Pd. | PJOK
 Muh Kohar | Qur'an Hadist & Fiqih`
     };
 
+    const JUDUL_PROFIL = {
+      sejarah: 'Sejarah Sekolah',
+      visimisi: 'Visi & Misi',
+      struktur: 'Struktur Organisasi',
+      guru: 'Tenaga Pendidik & Mapel'
+    };
+
     let adminCreds = JSON.parse(sessionStorage.getItem('spandigo_admin') || 'null');
 
-    // === ANIMASI TRANSISI PINDAH TAB PROFIL ===
-    function gantiTabProfil(tab) {
-      const tabs = ['sejarah', 'visimisi', 'struktur', 'guru'];
-      tabs.forEach(t => {
-        const el = document.getElementById(`konten-${t}`);
-        const isTarget = (t === tab);
-        el.classList.toggle('hidden', !isTarget);
-        if (isTarget) {
-          el.classList.remove('tab-animate');
-          void el.offsetWidth;
-          el.classList.add('tab-animate');
-        }
-
-        const btn = document.getElementById(`tab-${t}`);
-        if (isTarget) {
-          btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-[#0B4F6C] text-white transition';
-        } else {
-          btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-[#E5D9C5] text-[#0B4F6C] hover:bg-[#F2EBE0] transition';
-        }
-      });
+    // === NAVIGASI HALAMAN (Banner Selamat Datang hanya tampil di Beranda) ===
+    function bukaHalaman(namaHalaman) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`page-${namaHalaman}`);
+      if (target) {
+        target.classList.remove('hidden', 'page-animate');
+        void target.offsetWidth;
+        target.classList.add('page-animate');
+      }
+      document.getElementById('menu-mobile').classList.add('hidden');
+      document.getElementById('dropdown-profil').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // === TIMELINE / SLIDESHOW FOTO OTOMATIS ===
+    function bukaProfil(sub) {
+      bukaHalaman('profil');
+      document.querySelectorAll('.profil-pane').forEach(el => el.classList.add('hidden'));
+      const pane = document.getElementById(`konten-${sub}`);
+      if (pane) pane.classList.remove('hidden');
+      document.getElementById('judul-sub-profil').textContent = JUDUL_PROFIL[sub] || 'Profil Sekolah';
+    }
+
+    function toggleDropdownProfil(e) {
+      e.stopPropagation();
+      document.getElementById('dropdown-profil').classList.toggle('hidden');
+    }
+
+    function toggleMenuMobile() {
+      document.getElementById('menu-mobile').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', () => {
+      const dd = document.getElementById('dropdown-profil');
+      if (dd && !dd.classList.contains('hidden')) dd.classList.add('hidden');
+    });
+
+    // === RENDER KARTU POSTINGAN (Gaya 3 kolom dengan tombol Selengkapnya) ===
+    function buatKartuPostingan(item) {
+      return `
+        <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <img src="${item.gambar}" alt="${item.judul}" class="w-full h-48 object-cover">
+          <div class="p-5 flex-1 flex flex-col">
+            <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-2">${item.penulis} | ${item.tanggal}</p>
+            <h4 class="text-sm font-bold text-[#063347] uppercase leading-snug mb-2">${item.judul}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4 flex-1">${item.ringkasan}</p>
+            <div class="flex items-center justify-between pt-3 border-t border-[#F2EBE0]">
+              <span class="text-[11px] text-slate-400">Dibaca ${item.dibaca} kali</span>
+              <button onclick="bukaModalPostingan(${item.id})" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-4 py-1.5 rounded-md transition">
+                Selengkapnya
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSemuaPostingan() {
+      const html = DATA_POSTINGAN.map(buatKartuPostingan).join('');
+      document.getElementById('beranda-postingan-grid').innerHTML = html;
+      document.getElementById('postingan-grid').innerHTML = html;
+    }
+
+    function bukaModalPostingan(id) {
+      const item = DATA_POSTINGAN.find(p => p.id === id);
+      if (!item) return;
+      document.getElementById('modal-post-img').src = item.gambar;
+      document.getElementById('modal-post-meta').textContent = `${item.penulis} | ${item.tanggal} • Dibaca ${item.dibaca} kali`;
+      document.getElementById('modal-post-judul').textContent = item.judul;
+      document.getElementById('modal-post-isi').textContent = item.isi;
+      document.getElementById('modal-baca-postingan').classList.remove('hidden');
+    }
+
+    function tutupModalPostingan() {
+      document.getElementById('modal-baca-postingan').classList.add('hidden');
+    }
+
+    // === SLIDESHOW BERANDA ===
     let slideIndex = 0;
     let slideTimer;
 
@@ -428,7 +642,6 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       const slides = document.querySelectorAll('#hero-slideshow .slide-img');
       const dots = document.querySelectorAll('#slide-dots button');
       if (!slides.length) return;
-
       slideIndex = (index + slides.length) % slides.length;
       slides.forEach((img, i) => img.classList.toggle('active', i === slideIndex));
       dots.forEach((dot, i) => {
@@ -452,7 +665,6 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       const slides = document.querySelectorAll('#hero-slideshow .slide-img');
       const dotsBox = document.getElementById('slide-dots');
       if (!slides.length || !dotsBox) return;
-
       dotsBox.innerHTML = Array.from(slides).map((_, i) =>
         `<button onclick="tampilkanSlide(${i}); resetTimerSlide();" aria-label="Slide ${i + 1}"></button>`
       ).join('');
@@ -460,21 +672,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       resetTimerSlide();
     }
 
-    // === ANIMASI SCROLL REVEAL ===
-    function initScrollReveal() {
-      const items = document.querySelectorAll('.reveal');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      items.forEach(el => observer.observe(el));
-    }
-
+    // === RENDER PROFIL ===
     function renderProfil(data) {
       const sejarah = data.sejarah || DEFAULT_PROFIL.sejarah;
       const visi = data.visi || DEFAULT_PROFIL.visi;
@@ -486,25 +684,20 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       document.getElementById('teks-visi').textContent = `"${visi}"`;
 
       const misiItems = misi.split('\n').map(m => m.trim()).filter(Boolean);
-      document.getElementById('list-misi').innerHTML = misiItems.map((m, idx) => {
-        const nomor = String(idx + 1).padStart(2, '0');
-        return `
-          <div class="bg-white border-l-4 border-[#0B4F6C] rounded-r-xl shadow-sm p-4 flex items-start gap-4">
-            <span class="text-[#0B4F6C] font-bold text-base shrink-0">${nomor}.</span>
-            <p class="text-sm text-slate-700 leading-relaxed">${m}</p>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('list-misi').innerHTML = misiItems.map((m, idx) => `
+        <div class="bg-white border-l-4 border-[#0B4F6C] rounded-r-xl shadow-sm p-4 flex items-start gap-4">
+          <span class="text-[#0B4F6C] font-bold text-base shrink-0">${String(idx + 1).padStart(2, '0')}.</span>
+          <p class="text-sm text-slate-700 leading-relaxed">${m}</p>
+        </div>
+      `).join('');
 
       const strukturItems = struktur.split('\n').map(s => s.trim()).filter(Boolean);
       document.getElementById('grid-struktur').innerHTML = strukturItems.map(line => {
         const parts = line.split('|');
-        const jabatan = (parts[0] || '').trim();
-        const nama = (parts[1] || '-').trim();
         return `
           <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#E5D9C5] text-center">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0B4F6C] mb-1">${jabatan}</p>
-            <p class="text-sm font-bold text-[#063347]">${nama}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0B4F6C] mb-1">${(parts[0] || '').trim()}</p>
+            <p class="text-sm font-bold text-[#063347]">${(parts[1] || '-').trim()}</p>
           </div>
         `;
       }).join('');
@@ -512,15 +705,13 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       const guruItems = guru.split('\n').map(g => g.trim()).filter(Boolean);
       document.getElementById('list-guru').innerHTML = guruItems.map((line, idx) => {
         const parts = line.split('|');
-        const nama = (parts[0] || '').trim();
-        const mapel = (parts[1] || '-').trim();
         return `
           <div class="py-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-[#FAF6F0] rounded-lg transition">
             <div class="flex items-center gap-3">
               <span class="w-6 h-6 rounded-full bg-[#0B4F6C] text-[#FAF6F0] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-              <span class="text-sm font-semibold text-[#063347]">${nama}</span>
+              <span class="text-sm font-semibold text-[#063347]">${(parts[0] || '').trim()}</span>
             </div>
-            <span class="text-xs font-medium text-[#0B4F6C] bg-[#F2EBE0] px-2.5 py-1 rounded-md self-start sm:self-auto ml-9 sm:ml-0">${mapel}</span>
+            <span class="text-xs font-medium text-[#0B4F6C] bg-[#F2EBE0] px-2.5 py-1 rounded-md self-start sm:self-auto ml-9 sm:ml-0">${(parts[1] || '-').trim()}</span>
           </div>
         `;
       }).join('');
@@ -533,23 +724,16 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     }
 
     async function muatProfil() {
-      if (API_URL.includes("GANTI_DENGAN")) {
-        renderProfil(DEFAULT_PROFIL);
-        return;
-      }
       try {
         const res = await fetch(`${API_URL}?action=getProfil`);
         const json = await res.json();
-        if (json.status === 'success') {
-          renderProfil(json.data);
-        } else {
-          renderProfil(DEFAULT_PROFIL);
-        }
+        renderProfil(json.status === 'success' ? json.data : DEFAULT_PROFIL);
       } catch (err) {
         renderProfil(DEFAULT_PROFIL);
       }
     }
 
+    // === ADMIN & API ===
     function cekStatusAdmin() {
       const panel = document.getElementById('panel-admin');
       const btnNav = document.getElementById('btn-nav-admin');
@@ -626,7 +810,6 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     document.getElementById('form-edit-profil').addEventListener('submit', async function(e) {
       e.preventDefault();
       if (!adminCreds) return;
-
       const btn = document.getElementById('btn-simpan-profil');
       const status = document.getElementById('status-profil');
       btn.disabled = true;
@@ -649,9 +832,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
         status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
         status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
         status.textContent = json.message;
-        if (json.status === 'success') {
-          renderProfil(payload);
-        }
+        if (json.status === 'success') renderProfil(payload);
       } catch (err) {
         status.classList.remove('hidden', 'text-[#0B4F6C]');
         status.classList.add('text-red-600');
@@ -665,19 +846,9 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     async function muatPengumuman() {
       const container = document.getElementById('list-pengumuman');
       container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Memuat pengumuman...</div>`;
-
-      if (API_URL.includes("GANTI_DENGAN")) {
-        container.innerHTML = `
-          <div class="col-span-full bg-[#F2EBE0] border border-[#E5D9C5] text-[#063347] p-4 rounded-lg text-sm">
-            <strong>Perhatian:</strong> Masukkan URL Google Apps Script ke dalam variabel <code>API_URL</code> di file <code>index.html</code>.
-          </div>`;
-        return;
-      }
-
       try {
         const res = await fetch(`${API_URL}?action=getPengumuman`);
         const json = await res.json();
-
         if (json.status === 'success' && json.data.length > 0) {
           container.innerHTML = json.data.map(item => `
             <article class="bg-white p-5 rounded-xl border border-[#E5D9C5] shadow-sm hover:shadow transition relative">
@@ -700,13 +871,11 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     document.getElementById('form-tambah-pengumuman').addEventListener('submit', async function(e) {
       e.preventDefault();
       if (!adminCreds) return;
-
       const btn = document.getElementById('btn-simpan-pengumuman');
       const status = document.getElementById('status-admin');
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
       status.classList.add('hidden');
-
       try {
         const json = await postApi({
           action: 'tambahPengumuman',
@@ -715,11 +884,9 @@ Muh Kohar | Qur'an Hadist & Fiqih`
           judul: document.getElementById('judul-pengumuman').value,
           isi: document.getElementById('isi-pengumuman').value
         });
-
         status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
         status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
         status.textContent = json.message;
-
         if (json.status === 'success') {
           document.getElementById('form-tambah-pengumuman').reset();
           muatPengumuman();
@@ -743,11 +910,8 @@ Muh Kohar | Qur'an Hadist & Fiqih`
           password: adminCreds.password,
           id
         });
-        if (json.status === 'success') {
-          muatPengumuman();
-        } else {
-          alert(json.message);
-        }
+        if (json.status === 'success') muatPengumuman();
+        else alert(json.message);
       } catch (err) {
         alert('Gagal menghapus pengumuman.');
       }
@@ -757,14 +921,12 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       if (!adminCreds) return;
       const box = document.getElementById('list-pesan-admin');
       box.innerHTML = 'Memuat pesan...';
-
       try {
         const json = await postApi({
           action: 'getPesan',
           username: adminCreds.username,
           password: adminCreds.password
         });
-
         if (json.status === 'success' && json.data.length > 0) {
           box.innerHTML = json.data.map(p => `
             <div class="p-2.5 bg-[#FAF6F0] rounded border border-[#E5D9C5]">
@@ -788,11 +950,9 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       e.preventDefault();
       const btn = document.getElementById('btn-kirim');
       const status = document.getElementById('status-pesan');
-
       btn.disabled = true;
       btn.textContent = 'Mengirim...';
       status.classList.add('hidden');
-
       try {
         const json = await postApi({
           action: 'kirimPesan',
@@ -800,7 +960,6 @@ Muh Kohar | Qur'an Hadist & Fiqih`
           kontak: document.getElementById('kontak').value,
           pesan: document.getElementById('pesan').value
         });
-
         status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
         status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
         status.textContent = json.message || 'Pesan berhasil terkirim!';
@@ -818,7 +977,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
 
     document.addEventListener('DOMContentLoaded', () => {
       initSlideshow();
-      initScrollReveal();
+      renderSemuaPostingan();
       cekStatusAdmin();
       muatProfil();
       muatPengumuman();
