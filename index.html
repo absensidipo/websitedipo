@@ -540,8 +540,10 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
         const res = await fetch(`${API_URL}?action=getKepsek`);
         const json = await res.json();
         if (json.status === 'success' && json.data) {
-          if (json.data.foto) {
-            document.getElementById('foto-kepala-sekolah').src = json.data.foto;
+          const imgEl = document.getElementById('foto-kepala-sekolah');
+          if (json.data.foto && imgEl) {
+            imgEl.src = json.data.foto;
+            imgEl.classList.remove('hidden'); // tampilkan setelah link asli masuk
           }
           if (json.data.nama) {
             document.getElementById('nama-kepala-sekolah').textContent = `- ${json.data.nama.toUpperCase()} -`;
