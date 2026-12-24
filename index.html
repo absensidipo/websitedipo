@@ -160,6 +160,20 @@
         </button>
         <div id="slide-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
       </section>
+      <!-- GALERI FOTO (4 Kolom dengan Judul Foto) -->
+      <section class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="flex items-center justify-between border-b-2 border-[#0B4F6C] pb-2 mb-6">
+          <h3 class="text-xl md:text-2xl font-bold text-[#063347] uppercase tracking-wide">
+            Galeri <span class="font-normal text-[#0B4F6C]">Foto</span>
+          </h3>
+          <button onclick="bukaHalaman('postingan')" class="text-xs md:text-sm font-semibold text-[#0B4F6C] hover:underline">
+            Lihat Semua &rarr;
+          </button>
+        </div>
+        <div id="beranda-galeri-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="col-span-full text-center py-6 text-sm text-slate-500">Memuat galeri foto...</div>
+        </div>
+      </section>
 
       <!-- BERITA UTAMA (BESAR) + KOLOM KEPALA SEKOLAH -->
       <section class="max-w-6xl mx-auto px-4 py-12">
@@ -579,6 +593,26 @@ Muh Kohar | Qur'an Hadist & Fiqih`
         listPostinganAktif = (json.status === 'success' && json.data.length > 0) ? json.data : DATA_POSTINGAN;
       } catch (err) {
         listPostinganAktif = DATA_POSTINGAN;
+      // 3. Render Galeri Foto di Beranda (4 Kolom, otomatis ambil dari postingan yang punya foto)
+      const galeriEl = document.getElementById('beranda-galeri-grid');
+      if (galeriEl) {
+        const fotoItems = listPostinganAktif.filter(item => item.gambar).slice(0, 4);
+        if (fotoItems.length === 0) {
+          galeriEl.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-[#E5D9C5] p-6 text-center text-sm text-slate-500">Belum ada foto galeri yang dipublikasikan.</div>`;
+        } else {
+          galeriEl.innerHTML = fotoItems.map(item => `
+            <div onclick="bukaModalPostingan('${item.id}')" class="cursor-pointer bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition group flex flex-col">
+              <div class="aspect-[4/3] overflow-hidden bg-[#FAF6F0]">
+                <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              </div>
+              <div class="p-2.5 flex items-center gap-2 border-t border-[#F2EBE0]">
+                <span class="bg-[#0B4F6C] text-white text-[10px] font-semibold px-2 py-0.5 rounded shrink-0">Galeri</span>
+                <p class="text-[11px] font-medium text-[#063347] truncate" title="${item.judul}">${item.judul}</p>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
       }
 
       // 1. Render halaman /postingan (Grid 3 Kolom)
