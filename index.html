@@ -125,8 +125,12 @@
     <!-- HALAMAN 1: BERANDA                                  -->
     <!-- =================================================== -->
     <div id="page-beranda" class="page-view page-animate">
-      <!-- Hero Slideshow -->
+      <!-- Hero Slideshow (Tanpa foto bawaan agar tidak berkedip) -->
       <section class="relative h-[420px] md:h-[480px] overflow-hidden bg-[#063347] text-white flex items-center justify-center">
+        <div id="hero-slideshow" class="absolute inset-0 bg-[#063347]">
+          <div class="absolute inset-0 bg-[#063347]/70"></div>
+        </div>
+
         <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
           <span class="inline-block bg-[#14749E]/80 border border-[#F2EBE0]/40 text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Portal Informasi Terpadu
@@ -189,9 +193,9 @@
                 <div class="rounded-xl overflow-hidden border-2 border-[#E5D9C5] bg-[#FAF6F0] mb-4 aspect-[3/4] flex items-center justify-center">
                   <img
                     id="foto-kepala-sekolah"
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+                    src=""
                     alt="Kepala Sekolah"
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-cover hidden"
                   >
                 </div>
                 <p id="nama-kepala-sekolah" class="text-sm font-bold text-[#063347] uppercase tracking-wide">
@@ -415,12 +419,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxBnEPqY76olHnjE1pkE5Rm97mF4iXjn_M3E-9HDhcgC8IiMJdepFFkXb9KhizHhKL4/exec";
 
-    const DEFAULT_SLIDES = [
-      "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=80",
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80",
-      "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80"
-    ];
-
+    const DEFAULT_SLIDES = [];
     const DATA_POSTINGAN = [];
 
     const DEFAULT_PROFIL = {
@@ -518,6 +517,7 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       const container = document.getElementById('hero-slideshow');
       if (!container) return;
       const daftar = (urls && urls.length > 0) ? urls : DEFAULT_SLIDES;
+      if (daftar.length === 0) return;
       container.innerHTML = daftar.map((url, idx) =>
         `<img src="${url}" alt="Kegiatan Sekolah ${idx + 1}" class="slide-img ${idx === 0 ? 'active' : ''}">`
       ).join('') + '<div class="absolute inset-0 bg-[#063347]/70"></div>';
@@ -528,10 +528,10 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       try {
         const res = await fetch(`${API_URL}?action=getSlideshow`);
         const json = await res.json();
-        renderSlideshow((json.status === 'success' && json.data.length > 0) ? json.data : DEFAULT_SLIDES);
-      } catch (err) {
-        renderSlideshow(DEFAULT_SLIDES);
-      }
+        if (json.status === 'success' && json.data.length > 0) {
+          renderSlideshow(json.data);
+        }
+      } catch (err) {}
     }
 
     // === KEPALA SEKOLAH ===
@@ -543,7 +543,7 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
           const imgEl = document.getElementById('foto-kepala-sekolah');
           if (json.data.foto && imgEl) {
             imgEl.src = json.data.foto;
-            imgEl.classList.remove('hidden'); // tampilkan setelah link asli masuk
+            imgEl.classList.remove('hidden');
           }
           if (json.data.nama) {
             document.getElementById('nama-kepala-sekolah').textContent = `- ${json.data.nama.toUpperCase()} -`;
