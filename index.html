@@ -122,7 +122,7 @@
 
   <main>
     <!-- =================================================== -->
-    <!-- HALAMAN 1: BERANDA (Hero Slideshow + Berita Utama)  -->
+    <!-- HALAMAN 1: BERANDA                                  -->
     <!-- =================================================== -->
     <div id="page-beranda" class="page-view page-animate">
       <!-- Hero Slideshow -->
@@ -160,20 +160,6 @@
         </button>
         <div id="slide-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
       </section>
-      <!-- GALERI FOTO (4 Kolom dengan Judul Foto) -->
-      <section class="max-w-6xl mx-auto px-4 pb-12">
-        <div class="flex items-center justify-between border-b-2 border-[#0B4F6C] pb-2 mb-6">
-          <h3 class="text-xl md:text-2xl font-bold text-[#063347] uppercase tracking-wide">
-            Galeri <span class="font-normal text-[#0B4F6C]">Foto</span>
-          </h3>
-          <button onclick="bukaHalaman('postingan')" class="text-xs md:text-sm font-semibold text-[#0B4F6C] hover:underline">
-            Lihat Semua &rarr;
-          </button>
-        </div>
-        <div id="beranda-galeri-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="col-span-full text-center py-6 text-sm text-slate-500">Memuat galeri foto...</div>
-        </div>
-      </section>
 
       <!-- BERITA UTAMA (BESAR) + KOLOM KEPALA SEKOLAH -->
       <section class="max-w-6xl mx-auto px-4 py-12">
@@ -191,14 +177,12 @@
               </button>
             </div>
 
-            <!-- Kartu Postingan Utama (Lebih Besar) -->
             <div id="beranda-postingan-utama">
               <div class="bg-white rounded-2xl border border-[#E5D9C5] p-8 text-center text-sm text-slate-500">
                 Memuat postingan terbaru...
               </div>
             </div>
 
-            <!-- Daftar Postingan Lainnya (2 Kartu Kompak di bawahnya) -->
             <div id="beranda-postingan-lainnya" class="grid sm:grid-cols-2 gap-4"></div>
           </div>
 
@@ -210,15 +194,14 @@
               </div>
               <div class="p-4 text-center">
                 <div class="rounded-xl overflow-hidden border-2 border-[#E5D9C5] bg-[#FAF6F0] mb-4 aspect-[3/4] flex items-center justify-center">
-                  <!-- GANTI src di bawah dengan URL foto asli Ibu Septika Wahyuni, S.Pd.Gr. -->
                   <img
                     id="foto-kepala-sekolah"
-                    src="kepsek.jpg"
-                    alt="Septika Wahyuni, S.Pd.Gr."
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+                    alt="Kepala Sekolah"
                     class="w-full h-full object-cover"
                   >
                 </div>
-                <p class="text-sm font-bold text-[#063347] uppercase tracking-wide">
+                <p id="nama-kepala-sekolah" class="text-sm font-bold text-[#063347] uppercase tracking-wide">
                   - Septika Wahyuni, S.Pd.Gr. -
                 </p>
                 <p class="text-xs text-[#0B4F6C] font-medium mt-1">
@@ -230,10 +213,22 @@
 
         </div>
       </section>
+
+      <!-- GALERI FOTO (Khusus Galeri dari Admin) -->
+      <section class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="flex items-center justify-between border-b-2 border-[#0B4F6C] pb-2 mb-6">
+          <h3 class="text-xl md:text-2xl font-bold text-[#063347] uppercase tracking-wide">
+            Galeri <span class="font-normal text-[#0B4F6C]">Foto</span>
+          </h3>
+        </div>
+        <div id="beranda-galeri-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="col-span-full text-center py-6 text-sm text-slate-500">Memuat galeri foto...</div>
+        </div>
+      </section>
     </div>
 
     <!-- =================================================== -->
-    <!-- HALAMAN 2: PROFIL (Tanpa tombol tab di bawah)       -->
+    <!-- HALAMAN 2: PROFIL                                   -->
     <!-- =================================================== -->
     <div id="page-profil" class="page-view hidden max-w-5xl mx-auto px-4 py-10 page-animate">
       <div class="text-center mb-8">
@@ -244,7 +239,6 @@
         <p class="text-sm text-[#0B4F6C]/80 mt-1">SMP Pangeran Diponegoro Karanggayam</p>
       </div>
 
-      <!-- Konten Sejarah -->
       <div id="konten-sejarah" class="profil-pane bg-white p-6 md:p-8 rounded-2xl border border-[#E5D9C5] shadow-sm">
         <div class="border-b border-[#F2EBE0] pb-4 mb-5">
           <span class="text-xs font-semibold uppercase tracking-wider text-[#0B4F6C]">Est. 2002 • Yayasan Nurul Huda</span>
@@ -254,7 +248,6 @@
         <div id="teks-sejarah" class="text-sm text-slate-700 leading-relaxed space-y-4 whitespace-pre-line"></div>
       </div>
 
-      <!-- Konten Visi & Misi -->
       <div id="konten-visimisi" class="profil-pane hidden space-y-8">
         <div class="bg-white p-6 md:p-8 rounded-2xl border-t-4 border-[#0B4F6C] shadow-md text-center">
           <div class="w-12 h-12 bg-[#0B4F6C] text-[#FAF6F0] rounded-xl flex items-center justify-center mx-auto mb-3 shadow-sm">
@@ -278,12 +271,10 @@
         </div>
       </div>
 
-      <!-- Konten Struktur Organisasi -->
       <div id="konten-struktur" class="profil-pane hidden bg-white p-6 rounded-2xl border border-[#E5D9C5] shadow-sm">
         <div id="grid-struktur" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- Konten Guru & Mapel -->
       <div id="konten-guru" class="profil-pane hidden bg-white p-6 rounded-2xl border border-[#E5D9C5] shadow-sm">
         <div id="list-guru" class="divide-y divide-[#F2EBE0]"></div>
       </div>
@@ -333,7 +324,7 @@
     </div>
 
     <!-- =================================================== -->
-    <!-- HALAMAN 4: POSTINGAN / BERITA (Gaya Kartu 3 Kolom)  -->
+    <!-- HALAMAN 4: POSTINGAN / BERITA                       -->
     <!-- =================================================== -->
     <div id="page-postingan" class="page-view hidden max-w-6xl mx-auto px-4 py-10 page-animate">
       <div class="flex flex-wrap items-end justify-between gap-2 mb-8">
@@ -352,7 +343,7 @@
     </div>
 
     <!-- =================================================== -->
-    <!-- HALAMAN 5: PENGUMUMAN (Live Google Sheets)          -->
+    <!-- HALAMAN 5: PENGUMUMAN                               -->
     <!-- =================================================== -->
     <div id="page-pengumuman" class="page-view hidden max-w-5xl mx-auto px-4 py-10 page-animate">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
@@ -412,6 +403,17 @@
     </div>
   </div>
 
+  <!-- Modal Preview Foto Galeri -->
+  <div id="modal-galeri" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" onclick="tutupModalGaleri()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden relative" onclick="event.stopPropagation()">
+      <button onclick="tutupModalGaleri()" class="absolute top-3 right-3 bg-white/90 hover:bg-[#F2EBE0] text-[#063347] w-8 h-8 rounded-full shadow font-bold">&times;</button>
+      <img id="modal-galeri-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black">
+      <div class="p-4 text-center">
+        <p id="modal-galeri-judul" class="text-sm font-bold text-[#063347]"></p>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="bg-[#063347] text-[#F2EBE0] py-6 text-center text-xs mt-12">
     <p>&copy; 2026 SMP Pangeran Diponegoro Karanggayam. Jl. Kebumen-Banjarnegara KM 25, Giritirto.</p>
@@ -429,58 +431,12 @@
     const DATA_POSTINGAN = [];
 
     const DEFAULT_PROFIL = {
-      sejarah: `Sejarah SMP Pangeran Diponegoro bukan sekadar catatan tentang berdirinya sebuah gedung, melainkan sebuah epik perjuangan kemanusiaan yang berhasil mengubah nasib generasi muda di Giritirto. Berdiri pada tahun 2002, sekolah ini lahir sebagai jawaban atas kegelisahan para tokoh masyarakat terhadap sulitnya akses pendidikan saat itu.
-
-Medan Perjuangan yang Berat
-Di awal era 2000-an, pendidikan adalah jalan yang terjal bagi anak-anak Giritirto. Mereka harus berjalan kaki sejauh 3 kilometer demi mencapai titik transportasi, bahkan harus menyeberangi sungai. Beratnya medan ini memadamkan semangat belajar; banyak lulusan SD yang akhirnya memilih untuk langsung merantau ke Jakarta demi bekerja sebagai buruh kasar daripada harus berjuang melawan alam hanya untuk bersekolah.
-
-Sinergi Tokoh dan Visi "Memanggil Pulang"
-Melihat fenomena tersebut, Bapak Bambang Sutrisno, S.E., yang saat itu menjabat sebagai Kepala Desa Giritirto periode kedua, mengambil langkah berani bersama para tokoh sepuh. Mereka memulai misi "memanggil pulang" anak-anak yang sudah berada di Jakarta, meyakinkan mereka bahwa sekolah kini hadir di dekat rumah.
-
-Langkah strategis ini diperkuat oleh peran Bapak Keriyono, S.Pd., seorang pendidik yang ikut berjuang sejak awal. Sinergi antara kebijakan visioner Bapak Bambang dan dedikasi profesional Bapak Keriyono menjadi kunci lahirnya sekolah ini di bawah naungan Yayasan Nurul Huda.
-
-Estafet Kepemimpinan
-Keberlanjutan visi sekolah dijaga melalui dedikasi para Kepala Sekolah yang memimpin dengan hati. Perjuangan awal pembangunan dipimpin oleh Bapak Sodimun, S.Ag. sebagai Kepala Sekolah pertama. Tongkat estafet kemudian dilanjutkan oleh Bapak Rislam, S.Pd.I., dan kini semangat kemajuan tersebut diteruskan di bawah kepemimpinan Ibu Septika Wahyuni, S.Pd.Gr.
-
-Dampak Nyata: Perubahan Wajah Generasi
-Kehadiran sekolah ini membawa perubahan revolusioner. Sebelum tahun 2002, jumlah lulusan SMP di wilayah seperti Dukuh Plipitan dan Dukuh Era sangatlah minim dan bisa dihitung dengan jari. Saat itu, hanya Dukuh Lokidang dan Dukuh Kedunglo yang memiliki tradisi kuat melanjutkan pendidikan.
-
-Namun kini, wajah Giritirto telah berubah total. Anak-anak dari seluruh pelosok desa tidak hanya lulus SMP, tetapi kini berbondong-bondong meraih pendidikan SMA/SMK, bahkan banyak yang telah berhasil meraih gelar Sarjana (S1).
-
-Warisan Perjuangan
-Hari ini, keberhasilan tersebut menjadi kebanggaan bagi para perintisnya. Bapak Bambang Sutrisno, S.E. kini melanjutkan pengabdiannya sebagai Anggota DPRD Kabupaten Kebumen selama tiga periode, sementara Bapak Keriyono, S.Pd. terus mengawal masa depan sebagai Ketua Yayasan Nurul Huda. SMP Pangeran Diponegoro berdiri tegak sebagai simbol kemenangan atas jarak dan keterbatasan, membuktikan bahwa pendidikan adalah hak yang layak diperjuangkan.`,
-
+      sejarah: `Sejarah SMP Pangeran Diponegoro bukan sekadar catatan tentang berdirinya sebuah gedung, melainkan sebuah epik perjuangan kemanusiaan yang berhasil mengubah nasib generasi muda di Giritirto. Berdiri pada tahun 2002, sekolah ini lahir sebagai jawaban atas kegelisahan para tokoh masyarakat terhadap sulitnya akses pendidikan saat itu.`,
       visi: "Terwujudnya Generasi yang berkarakter, berprestasi, dan berbudaya dengan meneladani semangat juang Pangeran Diponegoro",
-
-      misi: `Mewujudkan peserta didik yang beriman, bertaqwa, dan berakhlak mulia melalui pembiasaan ibadah, kajian keagamaan, serta penerapan nilai-nilai kejujuran dan etika dalam kehidupan sehari-hari.
-Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal agar mampu bersaing dan meraih prestasi di berbagai tingkat.
-Menumbuhkan rasa cinta dan bangga terhadap budaya bangsa serta kearifan lokal melalui kegiatan ekstrakurikuler, projek pembelajaran dan peringatan hari besar.
-Menciptakan lingkungan sekolah yang disiplin, aman, dan nyaman yang mendorong pembentukan karakter mandiri, pantang menyerah, dan bertanggung jawab seperti semangat kepahlawanan.
-Mengembangkan kompetensi guru dan tenaga kependidikan dalam melaksanakan pembelajaran yang kreatif, inovatif, dan berintegrasi dengan nilai-nilai budaya dan teknologi.
-Membangun kemitraan yang harmonis antara sekolah, orang tua, dan masyarakat untuk mendukung pembangunan budaya sekolah yang positif dan berkesinambungan.`,
-
-      struktur: `Kepala Sekolah | Septika Wahyuni, S.Pd.Gr.
-Ketua Komite | Sutarno
-Waka Kurikulum | Wahyu Normansyah, S.Pd.Gr.
-Waka Kesiswaan | Lusmono, S.Kom.Gr.
-Sarpras | Muh Kohar
-Bendahara | Endang Sariati, S.Pd.Gr.
-Kepala TU | Achzuri, A.M.
-Pembina OSIS | Lusmono, S.Kom.Gr.
-Kepala BK | Septika Wahyuni, S.Pd.Gr.
-Kepala Lab IPA | Ifadzah Sofyanti, S.Si.Gr.
-Kepala Perpustakaan | Sukinah, S.Pd.Gr.`,
-
-      guru: `Septika Wahyuni, S.Pd.Gr. | Pendidikan Pancasila
-Sukirno, S.Pd.I.Gr. | Pendidikan Agama Islam
-Endang Sariati, S.Pd.Gr. | Bahasa Indonesia
-Sukinah, S.Pd.Gr. | Bahasa Inggris / IPS
-Wahyu Normansyah, S.Pd.Gr. | Matematika
-Ifadzah Sofyanti, S.Si.Gr. | IPA
-Suci Wulandari, S.Pd.Gr. | Bahasa Jawa
-Lusmono, S.Kom.Gr. | Informatika / Seni Prakarya
-Afandi Alfaridzi, S.Pd. | PJOK
-Muh Kohar | Qur'an Hadist & Fiqih`
+      misi: `Mewujudkan peserta didik yang beriman, bertaqwa, dan berakhlak mulia.
+Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
+      struktur: `Kepala Sekolah | Septika Wahyuni, S.Pd.Gr.`,
+      guru: `Septika Wahyuni, S.Pd.Gr. | Pendidikan Pancasila`
     };
 
     const JUDUL_PROFIL = {
@@ -491,10 +447,10 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     };
 
     let listPostinganAktif = [];
+    let listGaleriAktif = [];
     let slideIndex = 0;
     let slideTimer;
 
-    // === NAVIGASI HALAMAN ===
     function bukaHalaman(namaHalaman) {
       document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`page-${namaHalaman}`);
@@ -530,7 +486,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       if (dd && !dd.classList.contains('hidden')) dd.classList.add('hidden');
     });
 
-    // === SLIDESHOW BERANDA ===
+    // === SLIDESHOW ===
     function tampilkanSlide(index) {
       const slides = document.querySelectorAll('#hero-slideshow .slide-img');
       const dots = document.querySelectorAll('#slide-dots button');
@@ -585,7 +541,63 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       }
     }
 
-    // === POSTINGAN (BERANDA UTAMA + HALAMAN POSTINGAN) ===
+    // === KEPALA SEKOLAH ===
+    async function muatKepsek() {
+      try {
+        const res = await fetch(`${API_URL}?action=getKepsek`);
+        const json = await res.json();
+        if (json.status === 'success' && json.data) {
+          if (json.data.foto) {
+            document.getElementById('foto-kepala-sekolah').src = json.data.foto;
+          }
+          if (json.data.nama) {
+            document.getElementById('nama-kepala-sekolah').textContent = `- ${json.data.nama.toUpperCase()} -`;
+          }
+        }
+      } catch (err) {}
+    }
+
+    // === GALERI FOTO (KHUSUS GALERI) ===
+    async function muatGaleri() {
+      const galeriEl = document.getElementById('beranda-galeri-grid');
+      if (!galeriEl) return;
+      try {
+        const res = await fetch(`${API_URL}?action=getGaleri`);
+        const json = await res.json();
+        listGaleriAktif = (json.status === 'success' && json.data) ? json.data : [];
+        if (listGaleriAktif.length === 0) {
+          galeriEl.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-[#E5D9C5] p-6 text-center text-sm text-slate-500">Belum ada foto galeri yang ditambahkan.</div>`;
+          return;
+        }
+        galeriEl.innerHTML = listGaleriAktif.slice(0, 8).map(item => `
+          <div onclick="bukaModalGaleri('${item.id}')" class="cursor-pointer bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition group flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-[#FAF6F0]">
+              <img src="${item.gambar}" alt="${item.judul}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-2.5 flex items-center gap-2 border-t border-[#F2EBE0]">
+              <span class="bg-[#0B4F6C] text-white text-[10px] font-semibold px-2 py-0.5 rounded shrink-0">Galeri</span>
+              <p class="text-[11px] font-medium text-[#063347] truncate" title="${item.judul}">${item.judul}</p>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        galeriEl.innerHTML = `<div class="col-span-full text-center text-sm text-slate-500">Gagal memuat galeri foto.</div>`;
+      }
+    }
+
+    function bukaModalGaleri(id) {
+      const item = listGaleriAktif.find(g => String(g.id) === String(id));
+      if (!item) return;
+      document.getElementById('modal-galeri-img').src = item.gambar;
+      document.getElementById('modal-galeri-judul').textContent = item.judul;
+      document.getElementById('modal-galeri').classList.remove('hidden');
+    }
+
+    function tutupModalGaleri() {
+      document.getElementById('modal-galeri').classList.add('hidden');
+    }
+
+    // === POSTINGAN ===
     async function muatPostingan() {
       try {
         const res = await fetch(`${API_URL}?action=getPostingan`);
@@ -593,29 +605,8 @@ Muh Kohar | Qur'an Hadist & Fiqih`
         listPostinganAktif = (json.status === 'success' && json.data.length > 0) ? json.data : DATA_POSTINGAN;
       } catch (err) {
         listPostinganAktif = DATA_POSTINGAN;
-      // 3. Render Galeri Foto di Beranda (4 Kolom, otomatis ambil dari postingan yang punya foto)
-      const galeriEl = document.getElementById('beranda-galeri-grid');
-      if (galeriEl) {
-        const fotoItems = listPostinganAktif.filter(item => item.gambar).slice(0, 4);
-        if (fotoItems.length === 0) {
-          galeriEl.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-[#E5D9C5] p-6 text-center text-sm text-slate-500">Belum ada foto galeri yang dipublikasikan.</div>`;
-        } else {
-          galeriEl.innerHTML = fotoItems.map(item => `
-            <div onclick="bukaModalPostingan('${item.id}')" class="cursor-pointer bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition group flex flex-col">
-              <div class="aspect-[4/3] overflow-hidden bg-[#FAF6F0]">
-                <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-              </div>
-              <div class="p-2.5 flex items-center gap-2 border-t border-[#F2EBE0]">
-                <span class="bg-[#0B4F6C] text-white text-[10px] font-semibold px-2 py-0.5 rounded shrink-0">Galeri</span>
-                <p class="text-[11px] font-medium text-[#063347] truncate" title="${item.judul}">${item.judul}</p>
-              </div>
-            </div>
-          `).join('');
-        }
-      }
       }
 
-      // 1. Render halaman /postingan (Grid 3 Kolom)
       const gridEl = document.getElementById('postingan-grid');
       if (gridEl) {
         if (listPostinganAktif.length === 0) {
@@ -623,7 +614,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
         } else {
           gridEl.innerHTML = listPostinganAktif.map(item => `
             <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-              ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" class="w-full h-48 object-cover">` : ''}
+              ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" loading="lazy" class="w-full h-48 object-cover">` : ''}
               <div class="p-5 flex-1 flex flex-col">
                 <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-2">${item.penulis} | ${item.tanggal}</p>
                 <h4 class="text-sm font-bold text-[#063347] uppercase leading-snug mb-2">${item.judul}</h4>
@@ -640,7 +631,6 @@ Muh Kohar | Qur'an Hadist & Fiqih`
         }
       }
 
-      // 2. Render Beranda: 1 Postingan Utama (BESAR) + 2 Postingan Lainnya (Kompak)
       const utamaEl = document.getElementById('beranda-postingan-utama');
       const lainnyaEl = document.getElementById('beranda-postingan-lainnya');
       if (!utamaEl || !lainnyaEl) return;
@@ -679,7 +669,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       const berikutnya = listPostinganAktif.slice(1, 3);
       lainnyaEl.innerHTML = berikutnya.map(item => `
         <article class="bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow transition flex flex-col">
-          ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" class="w-full h-36 object-cover">` : ''}
+          ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" loading="lazy" class="w-full h-36 object-cover">` : ''}
           <div class="p-4 flex-1 flex flex-col">
             <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-1">${item.tanggal}</p>
             <h5 class="text-sm font-bold text-[#063347] leading-snug mb-3 flex-1">${item.judul}</h5>
@@ -711,7 +701,7 @@ Muh Kohar | Qur'an Hadist & Fiqih`
       document.getElementById('modal-baca-postingan').classList.add('hidden');
     }
 
-    // === RENDER PROFIL ===
+    // === PROFIL ===
     function renderProfil(data) {
       const sejarah = data.sejarah || DEFAULT_PROFIL.sejarah;
       const visi = data.visi || DEFAULT_PROFIL.visi;
@@ -831,6 +821,8 @@ Muh Kohar | Qur'an Hadist & Fiqih`
     document.addEventListener('DOMContentLoaded', () => {
       muatSlideshow();
       muatPostingan();
+      muatKepsek();
+      muatGaleri();
       muatProfil();
       muatPengumuman();
     });
