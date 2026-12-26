@@ -226,6 +226,63 @@
           <div class="col-span-full text-center py-6 text-sm text-slate-500">Memuat galeri foto...</div>
         </div>
       </section>
+      <!-- WIDGET: KALENDER, MAPS LOKASI, DAN JUMLAH PENGUNJUNG -->
+      <section class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Widget 1: Kalender -->
+          <div class="bg-white rounded-2xl border border-[#E5D9C5] shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-[#0B4F6C] text-white px-4 py-3 flex items-center justify-between">
+              <h4 class="text-sm font-bold uppercase tracking-wider">Kalender</h4>
+              <span id="kalender-bulan-tahun" class="text-xs font-medium text-[#F2EBE0]"></span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-center">
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#0B4F6C] mb-2">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+              </div>
+              <div id="kalender-hari" class="grid grid-cols-7 gap-1 text-center text-xs text-slate-700"></div>
+              <p id="kalender-hari-ini" class="text-[11px] text-center text-slate-500 mt-3 pt-2 border-t border-[#F2EBE0]"></p>
+            </div>
+          </div>
+
+          <!-- Widget 2: Google Maps Lokasi Sekolah -->
+          <div class="bg-white rounded-2xl border border-[#E5D9C5] shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-[#0B4F6C] text-white px-4 py-3">
+              <h4 class="text-sm font-bold uppercase tracking-wider">Lokasi Sekolah</h4>
+            </div>
+            <div class="flex-1 min-h-[220px] bg-[#FAF6F0]">
+              <iframe
+                title="Peta Lokasi SMP Pangeran Diponegoro Karanggayam"
+                src="https://maps.google.com/maps?q=SMP+Pangeran+Diponegoro+Karanggayam+Kebumen&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full min-h-[220px] border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="px-4 py-2.5 bg-[#FAF6F0] border-t border-[#E5D9C5] text-[11px] text-[#063347] text-center font-medium">
+              Jl. Kebumen-Banjarnegara KM 25, Giritirto, Karanggayam
+            </div>
+          </div>
+
+          <!-- Widget 3: Jumlah Pengunjung -->
+          <div class="bg-white rounded-2xl border border-[#E5D9C5] shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-[#0B4F6C] text-white px-4 py-3">
+              <h4 class="text-sm font-bold uppercase tracking-wider">Statistik Pengunjung</h4>
+            </div>
+            <div class="p-6 flex-1 flex flex-col items-center justify-center text-center bg-gradient-to-b from-[#FAF6F0] to-white">
+              <div class="w-14 h-14 rounded-2xl bg-[#0B4F6C]/10 text-[#0B4F6C] flex items-center justify-center mb-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Total Kunjungan</p>
+              <p id="jumlah-pengunjung" class="text-4xl font-extrabold text-[#063347] tracking-tight">-</p>
+              <p class="text-[11px] text-[#0B4F6C] mt-2 font-medium">Pengunjung Website Resmi Sekolah</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
     </div>
 
     <!-- =================================================== -->
