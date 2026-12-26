@@ -70,7 +70,7 @@
   <!-- Navbar -->
   <header class="bg-[#0B4F6C] text-white sticky top-0 z-40 shadow-md border-b border-[#063347]/40">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-        <button onclick="bukaHalaman('beranda')" class="flex items-center gap-3 text-left">
+      <button onclick="bukaHalaman('beranda')" class="flex items-center gap-3 text-left">
         <img src="logo.png" alt="Logo SMP Pangeran Diponegoro" class="w-10 h-10 md:w-11 md:h-11 object-contain bg-white/10 rounded-full p-0.5 shrink-0">
         <div>
           <h1 class="text-base md:text-xl font-bold tracking-tight leading-tight">SMP Pangeran Diponegoro</h1>
@@ -226,7 +226,8 @@
           <div class="col-span-full text-center py-6 text-sm text-slate-500">Memuat galeri foto...</div>
         </div>
       </section>
-      <!-- WIDGET: KALENDER, MAPS LOKASI, DAN JUMLAH PENGUNJUNG -->
+
+      <!-- WIDGET: KALENDER, MAPS LOKASI, DAN STATISTIK PENGUNJUNG -->
       <section class="max-w-6xl mx-auto px-4 pb-12">
         <div class="grid md:grid-cols-3 gap-6 items-stretch">
 
@@ -264,20 +265,28 @@
             </div>
           </div>
 
-          <!-- Widget 3: Jumlah Pengunjung -->
+          <!-- Widget 3: Statistik Pengunjung -->
           <div class="bg-white rounded-2xl border border-[#E5D9C5] shadow-sm overflow-hidden flex flex-col">
             <div class="bg-[#0B4F6C] text-white px-4 py-3">
               <h4 class="text-sm font-bold uppercase tracking-wider">Statistik Pengunjung</h4>
             </div>
-            <div class="p-6 flex-1 flex flex-col items-center justify-center text-center bg-gradient-to-b from-[#FAF6F0] to-white">
-              <div class="w-14 h-14 rounded-2xl bg-[#0B4F6C]/10 text-[#0B4F6C] flex items-center justify-center mb-3">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
+            <div class="p-4 flex-1 flex flex-col justify-center bg-gradient-to-b from-[#FAF6F0] to-white space-y-2.5">
+              <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-[#E5D9C5]">
+                <span class="text-xs font-semibold text-slate-600">Hari Ini</span>
+                <span id="pengunjung-hari" class="text-sm font-bold text-[#0B4F6C]">-</span>
               </div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Total Kunjungan</p>
-              <p id="jumlah-pengunjung" class="text-4xl font-extrabold text-[#063347] tracking-tight">-</p>
-              <p class="text-[11px] text-[#0B4F6C] mt-2 font-medium">Pengunjung Website Resmi Sekolah</p>
+              <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-[#E5D9C5]">
+                <span class="text-xs font-semibold text-slate-600">Bulan Ini</span>
+                <span id="pengunjung-bulan" class="text-sm font-bold text-[#0B4F6C]">-</span>
+              </div>
+              <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-[#E5D9C5]">
+                <span class="text-xs font-semibold text-slate-600">Tahun Ini</span>
+                <span id="pengunjung-tahun" class="text-sm font-bold text-[#0B4F6C]">-</span>
+              </div>
+              <div class="flex items-center justify-between bg-[#0B4F6C] text-white px-3.5 py-3 rounded-xl shadow-sm mt-1">
+                <span class="text-xs font-bold uppercase tracking-wider">Total Pengunjung</span>
+                <span id="jumlah-pengunjung" class="text-base font-extrabold">-</span>
+              </div>
             </div>
           </div>
 
@@ -916,19 +925,29 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
 
     // === WIDGET JUMLAH PENGUNJUNG ===
     async function muatPengunjung() {
-      const el = document.getElementById('jumlah-pengunjung');
-      if (!el) return;
+      const elHari = document.getElementById('pengunjung-hari');
+      const elBulan = document.getElementById('pengunjung-bulan');
+      const elTahun = document.getElementById('pengunjung-tahun');
+      const elTotal = document.getElementById('jumlah-pengunjung');
+      if (!elTotal) return;
+
       const sudahDihitung = sessionStorage.getItem('spandigo_visited');
       const url = sudahDihitung ? `${API_URL}?action=getPengunjung` : `${API_URL}?action=getPengunjung&inc=1`;
       try {
         const res = await fetch(url);
         const json = await res.json();
-        if (json.status === 'success') {
+        if (json.status === 'success' && json.data) {
           sessionStorage.setItem('spandigo_visited', '1');
-          el.textContent = Number(json.total || 0).toLocaleString('id-ID');
+          if (elHari) elHari.textContent = Number(json.data.hari || 0).toLocaleString('id-ID');
+          if (elBulan) elBulan.textContent = Number(json.data.bulan || 0).toLocaleString('id-ID');
+          if (elTahun) elTahun.textContent = Number(json.data.tahun || 0).toLocaleString('id-ID');
+          elTotal.textContent = Number(json.data.total || 0).toLocaleString('id-ID');
         }
       } catch (err) {
-        el.textContent = '-';
+        if (elHari) elHari.textContent = '-';
+        if (elBulan) elBulan.textContent = '-';
+        if (elTahun) elTahun.textContent = '-';
+        elTotal.textContent = '-';
       }
     }
 
