@@ -874,6 +874,64 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       }
     });
 
+    // === WIDGET KALENDER ===
+    function renderKalender() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const today = now.getDate();
+
+      const namaBulan = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+      const headerEl = document.getElementById('kalender-bulan-tahun');
+      const gridEl = document.getElementById('kalender-hari');
+      const infoEl = document.getElementById('kalender-hari-ini');
+      if (!headerEl || !gridEl || !infoEl) return;
+
+      headerEl.textContent = `${namaBulan[month]} ${year}`;
+      infoEl.textContent = `Hari ini: ${namaHari[now.getDay()]}, ${today} ${namaBulan[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += '<span></span>';
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const isToday = d === today;
+        const isSunday = new Date(year, month, d).getDay() === 0;
+        html += `<span class="py-1 rounded-lg ${
+          isToday
+            ? 'bg-[#0B4F6C] text-white font-bold shadow-sm'
+            : (isSunday ? 'text-red-500 font-semibold' : 'hover:bg-[#F2EBE0]')
+        }">${d}</span>`;
+      }
+      gridEl.innerHTML = html;
+    }
+
+    // === WIDGET JUMLAH PENGUNJUNG ===
+    async function muatPengunjung() {
+      const el = document.getElementById('jumlah-pengunjung');
+      if (!el) return;
+      const sudahDihitung = sessionStorage.getItem('spandigo_visited');
+      const url = sudahDihitung ? `${API_URL}?action=getPengunjung` : `${API_URL}?action=getPengunjung&inc=1`;
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json.status === 'success') {
+          sessionStorage.setItem('spandigo_visited', '1');
+          el.textContent = Number(json.total || 0).toLocaleString('id-ID');
+        }
+      } catch (err) {
+        el.textContent = '-';
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       muatSlideshow();
       muatPostingan();
@@ -881,6 +939,8 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       muatGaleri();
       muatProfil();
       muatPengumuman();
+      renderKalender();
+      muatPengunjung();
     });
   </script>
 </body>
