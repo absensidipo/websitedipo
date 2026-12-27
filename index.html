@@ -63,6 +63,30 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    @keyframes jalanKeKiri {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: jalanKeKiri 16s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-text {
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body class="bg-[#FAF6F0] text-slate-800">
@@ -139,7 +163,11 @@
           <span class="inline-block bg-[#14749E]/80 border border-[#F2EBE0]/40 text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Portal Informasi Terpadu
           </span>
-          <h2 class="text-3xl md:text-4xl font-bold mb-4 drop-shadow">Selamat Datang di Portal Resmi Sekolah</h2>
+          <div class="marquee-wrap mb-4">
+  <h2 class="marquee-text text-3xl md:text-4xl font-bold drop-shadow">
+    Selamat Datang di Portal Resmi SMP PANGERAN DIPONEGORO
+  </h2>
+</div>
           <p class="text-[#F2EBE0] max-w-2xl mx-auto text-sm md:text-base mb-8">
             Menghadirkan layanan informasi akademik, profil sekolah, berita kegiatan, pengumuman, dan komunikasi digital bagi siswa, orang tua, dan masyarakat.
           </p>
