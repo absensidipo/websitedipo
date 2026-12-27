@@ -1,4 +1,455 @@
-<!-- =================================================== -->
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMP Pangeran Diponegoro Karanggayam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-sea: #0B4F6C;
+      --blue-sea-dark: #063347;
+      --blue-sea-light: #14749E;
+      --cream-bg: #FAF6F0;
+      --cream-soft: #F2EBE0;
+      --cream-border: #E5D9C5;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream-bg);
+      color: #1E293B;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .page-animate {
+      animation: fadeSlideIn 0.4s ease-out;
+    }
+
+    .slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .slide-img.active {
+      opacity: 1;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF6F0] text-slate-800">
+
+  <!-- Navbar -->
+  <header class="bg-[#0B4F6C] text-white sticky top-0 z-40 shadow-md border-b border-[#063347]/40">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <button onclick="bukaHalaman('beranda')" class="flex items-center gap-3 text-left">
+        <img src="logo.png" alt="Logo SMP Pangeran Diponegoro" class="w-10 h-10 md:w-11 md:h-11 object-contain bg-white/10 rounded-full p-0.5 shrink-0">
+        <div>
+          <h1 class="text-base md:text-xl font-bold tracking-tight leading-tight">SMP Pangeran Diponegoro</h1>
+          <p class="text-[11px] md:text-xs text-[#F2EBE0]">Yayasan Nurul Huda • Karanggayam, Kebumen</p>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-3 md:gap-5 text-sm font-medium">
+        <button onclick="bukaHalaman('beranda')" class="hidden md:inline hover:text-[#F2EBE0] transition">Beranda</button>
+
+        <!-- Dropdown Menu Profil -->
+        <div class="relative hidden md:block group">
+          <button type="button" onclick="toggleDropdownProfil(event)" class="flex items-center gap-1 hover:text-[#F2EBE0] transition py-1">
+            Profil
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="dropdown-profil" class="hidden group-hover:block absolute left-0 top-full w-52 bg-white text-[#063347] rounded-xl shadow-lg border border-[#E5D9C5] py-2 z-50">
+            <button onclick="bukaProfil('sejarah')" class="w-full text-left px-4 py-2 text-sm hover:bg-[#F2EBE0] transition">Sejarah</button>
+            <button onclick="bukaProfil('visimisi')" class="w-full text-left px-4 py-2 text-sm hover:bg-[#F2EBE0] transition">Visi &amp; Misi</button>
+            <button onclick="bukaProfil('struktur')" class="w-full text-left px-4 py-2 text-sm hover:bg-[#F2EBE0] transition">Struktur Organisasi</button>
+            <button onclick="bukaProfil('guru')" class="w-full text-left px-4 py-2 text-sm hover:bg-[#F2EBE0] transition">Guru &amp; Mapel</button>
+          </div>
+        </div>
+
+        <button onclick="bukaHalaman('ekstrakurikuler')" class="hidden md:inline hover:text-[#F2EBE0] transition">Ekstrakurikuler</button>
+        <button onclick="bukaHalaman('postingan')" class="hidden md:inline hover:text-[#F2EBE0] transition">Postingan</button>
+        <button onclick="bukaHalaman('pengumuman')" class="hidden md:inline hover:text-[#F2EBE0] transition">Pengumuman</button>
+        <button onclick="bukaHalaman('kontak')" class="hidden md:inline hover:text-[#F2EBE0] transition">Kontak</button>
+
+        <!-- Tombol Menu Mobile -->
+        <button onclick="toggleMenuMobile()" class="md:hidden p-1.5 rounded-lg hover:bg-[#14749E] transition" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menu-mobile" class="hidden md:hidden bg-[#063347] border-t border-white/10 px-4 py-3 space-y-2 text-sm">
+      <button onclick="bukaHalaman('beranda')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Beranda</button>
+      <div class="border-l-2 border-[#14749E] pl-3 space-y-1.5">
+        <p class="text-[11px] uppercase tracking-wider text-[#F2EBE0]/70 font-semibold">Profil</p>
+        <button onclick="bukaProfil('sejarah')" class="block w-full text-left py-1 hover:text-[#F2EBE0]">Sejarah</button>
+        <button onclick="bukaProfil('visimisi')" class="block w-full text-left py-1 hover:text-[#F2EBE0]">Visi &amp; Misi</button>
+        <button onclick="bukaProfil('struktur')" class="block w-full text-left py-1 hover:text-[#F2EBE0]">Struktur Organisasi</button>
+        <button onclick="bukaProfil('guru')" class="block w-full text-left py-1 hover:text-[#F2EBE0]">Guru &amp; Mapel</button>
+      </div>
+      <button onclick="bukaHalaman('ekstrakurikuler')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Ekstrakurikuler</button>
+      <button onclick="bukaHalaman('postingan')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Postingan</button>
+      <button onclick="bukaHalaman('pengumuman')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Pengumuman</button>
+      <button onclick="bukaHalaman('kontak')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Kontak</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================== -->
+    <!-- HALAMAN 1: BERANDA                                  -->
+    <!-- =================================================== -->
+    <div id="page-beranda" class="page-view page-animate">
+      <!-- Hero Slideshow -->
+      <section class="relative h-[440px] md:h-[500px] overflow-hidden bg-[#063347] text-white flex items-center justify-center pb-16">
+        <div id="hero-slideshow" class="absolute inset-0 bg-[#063347]">
+          <div class="absolute inset-0 bg-[#063347]/70"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+          <span class="inline-block bg-[#14749E]/80 border border-[#F2EBE0]/40 text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full mb-4">
+            Portal Informasi Terpadu
+          </span>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4 drop-shadow">Selamat Datang di Portal Resmi Sekolah</h2>
+          <p class="text-[#F2EBE0] max-w-2xl mx-auto text-sm md:text-base mb-8">
+            Menghadirkan layanan informasi akademik, profil sekolah, berita kegiatan, pengumuman, dan komunikasi digital bagi siswa, orang tua, dan masyarakat.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="bukaProfil('sejarah')" class="bg-[#FAF6F0] text-[#0B4F6C] font-semibold px-5 py-2.5 rounded-lg shadow hover:bg-white transition text-sm">
+              Profil Sekolah
+            </button>
+            <button onclick="bukaHalaman('postingan')" class="bg-[#14749E]/80 border border-[#F2EBE0]/50 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-[#0B4F6C] transition text-sm">
+              Lihat Postingan
+            </button>
+          </div>
+        </div>
+
+        <button onclick="geserSlide(-1)" aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+          &#10094;
+        </button>
+        <button onclick="geserSlide(1)" aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 bg-black/30 hover:bg-black/50 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+          &#10095;
+        </button>
+        <div id="slide-dots" class="absolute bottom-14 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
+      </section>
+
+      <!-- BARIS STATISTIK CEPAT -->
+      <section class="max-w-5xl mx-auto px-4 -mt-8 relative z-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          <div class="bg-white rounded-xl border border-[#E5D9C5] shadow-md p-4 text-center">
+            <p class="text-xl md:text-2xl font-extrabold text-[#0B4F6C]">2002</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mt-0.5">Tahun Berdiri</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E5D9C5] shadow-md p-4 text-center">
+            <p class="text-xl md:text-2xl font-extrabold text-[#0B4F6C]">4+</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mt-0.5">Ekstrakurikuler</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E5D9C5] shadow-md p-4 text-center">
+            <p class="text-xl md:text-2xl font-extrabold text-[#0B4F6C]">Aktif</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mt-0.5">Pramuka 087/088</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E5D9C5] shadow-md p-4 text-center">
+            <p class="text-xl md:text-2xl font-extrabold text-[#0B4F6C]">Digital</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mt-0.5">Layanan Informasi</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BERITA UTAMA (BESAR) + KOLOM KEPALA SEKOLAH -->
+      <section class="max-w-6xl mx-auto px-4 py-12">
+        <div class="grid lg:grid-cols-3 gap-6 items-start">
+
+          <!-- Kolom Kiri (2/3): Postingan Terbaru Utama + Daftar Artikel Lainnya -->
+          <div class="lg:col-span-2 space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#0B4F6C] pb-2">
+              <div>
+                <h3 class="text-xl md:text-2xl font-bold text-[#063347]">Postingan Terbaru</h3>
+                <p class="text-xs text-[#0B4F6C]/80">Berita dan dokumentasi kegiatan terkini sekolah</p>
+              </div>
+              <button onclick="bukaHalaman('postingan')" class="text-xs md:text-sm font-semibold text-[#0B4F6C] hover:underline">
+                Lihat Semua Postingan &rarr;
+              </button>
+            </div>
+
+            <div id="beranda-postingan-utama">
+              <div class="bg-white rounded-2xl border border-[#E5D9C5] p-8 text-center text-sm text-slate-500">
+                Memuat postingan terbaru...
+              </div>
+            </div>
+
+            <div id="beranda-postingan-lainnya" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- Kolom Kanan (1/3): Foto Kepala Sekolah & Nama -->
+          <aside class="space-y-4">
+            <div class="bg-white rounded-2xl border border-[#E5D9C5] shadow-sm overflow-hidden">
+              <div class="bg-[#0B4F6C] text-white px-4 py-3">
+                <h4 class="text-sm font-bold uppercase tracking-wider text-center">Kepala Sekolah</h4>
+              </div>
+              <div class="p-4 text-center">
+                <div class="rounded-xl overflow-hidden border-2 border-[#E5D9C5] bg-[#FAF6F0] mb-4 aspect-[3/4] flex items-center justify-center">
+                  <img
+                    id="foto-kepala-sekolah"
+                    src=""
+                    alt="Kepala Sekolah"
+                    class="w-full h-full object-cover hidden"
+                  >
+                </div>
+                <p id="nama-kepala-sekolah" class="text-sm font-bold text-[#063347] uppercase tracking-wide">
+                  - Septika Wahyuni, S.Pd.Gr. -
+                </p>
+                <p class="text-xs text-[#0B4F6C] font-medium mt-1">
+                  Kepala SMP Pangeran Diponegoro Karanggayam
+                </p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- GALERI FOTO (Khusus Galeri dari Admin) -->
+      <section class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="flex items-center justify-between border-b-2 border-[#0B4F6C] pb-2 mb-6">
+          <h3 class="text-xl md:text-2xl font-bold text-[#063347] uppercase tracking-wide">
+            Galeri <span class="font-normal text-[#0B4F6C]">Foto</span>
+          </h3>
+        </div>
+        <div id="beranda-galeri-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="col-span-full text-center py-6 text-sm text-slate-500">Memuat galeri foto...</div>
+        </div>
+      </section>
+
+      <!-- WIDGET: KALENDER, MAPS LOKASI, DAN STATISTIK PENGUNJUNG -->
+      <section class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Widget 1: Kalender -->
+          <div class="bg-white rounded-2xl border border-[#E5D9C5] shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-[#0B4F6C] text-white px-4 py-3 flex items-center justify-between">
+              <h4 class="text-sm font-bold uppercase tracking-wider">Kalender</h4>
+              <span id="kalender-bulan-tahun" class="text-xs font-medium text-[#F2EBE0]"></span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-center">
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#0B4F6C] mb-2">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+              </div>
+              <div id="kalender-hari" class="grid grid-cols-7 gap-1 text-center text-xs text-slate-700"></div>
+              <p id="kalender-hari-ini" class="text-[11px] text-center text-slate-500 mt-3 pt-2 border-t border-[#F2EBE0]"></p>
+            </div>
+          </div>
+
+          <!-- Widget 2: Google Maps Lokasi Sekolah -->
+          <div class="bg-white rounded-2xl border border-[#E5D9C5] shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-[#0B4F6C] text-white px-4 py-3">
+              <h4 class="text-sm font-bold uppercase tracking-wider">Lokasi Sekolah</h4>
+            </div>
+            <div class="flex-1 min-h-[220px] bg-[#FAF6F0]">
+              <iframe
+                title="Peta Lokasi SMP Pangeran Diponegoro Karanggayam"
+                src="https://maps.google.com/maps?q=SMP+Pangeran+Diponegoro+Karanggayam+Kebumen&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full min-h-[220px] border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="px-4 py-2.5 bg-[#FAF6F0] border-t border-[#E5D9C5] text-[11px] text-[#063347] text-center font-medium">
+              Jl. Kebumen-Banjarnegara KM 25, Giritirto, Karanggayam
+            </div>
+          </div>
+
+          <!-- Widget 3: Statistik Pengunjung -->
+          <div class="bg-white rounded-2xl border border-[#E5D9C5] shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-[#0B4F6C] text-white px-4 py-3">
+              <h4 class="text-sm font-bold uppercase tracking-wider">Statistik Pengunjung</h4>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-center bg-gradient-to-b from-[#FAF6F0] to-white space-y-2.5">
+              <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-[#E5D9C5]">
+                <span class="text-xs font-semibold text-slate-600">Hari Ini</span>
+                <span id="pengunjung-hari" class="text-sm font-bold text-[#0B4F6C]">-</span>
+              </div>
+              <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-[#E5D9C5]">
+                <span class="text-xs font-semibold text-slate-600">Bulan Ini</span>
+                <span id="pengunjung-bulan" class="text-sm font-bold text-[#0B4F6C]">-</span>
+              </div>
+              <div class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-[#E5D9C5]">
+                <span class="text-xs font-semibold text-slate-600">Tahun Ini</span>
+                <span id="pengunjung-tahun" class="text-sm font-bold text-[#0B4F6C]">-</span>
+              </div>
+              <div class="flex items-center justify-between bg-[#0B4F6C] text-white px-3.5 py-3 rounded-xl shadow-sm mt-1">
+                <span class="text-xs font-bold uppercase tracking-wider">Total Pengunjung</span>
+                <span id="jumlah-pengunjung" class="text-base font-extrabold">-</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- HALAMAN 2: PROFIL                                   -->
+    <!-- =================================================== -->
+    <div id="page-profil" class="page-view hidden max-w-5xl mx-auto px-4 py-10 page-animate">
+      <div class="text-center mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
+          Profil Sekolah
+        </span>
+        <h2 id="judul-sub-profil" class="text-2xl md:text-3xl font-bold text-[#063347]">Sejarah Sekolah</h2>
+        <p class="text-sm text-[#0B4F6C]/80 mt-1">SMP Pangeran Diponegoro Karanggayam</p>
+      </div>
+
+      <div id="konten-sejarah" class="profil-pane bg-white p-6 md:p-8 rounded-2xl border border-[#E5D9C5] shadow-sm">
+        <div class="border-b border-[#F2EBE0] pb-4 mb-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#0B4F6C]">Est. 2002 • Yayasan Nurul Huda</span>
+          <h4 class="text-xl md:text-2xl font-bold text-[#063347] mt-1">Sejarah Berdirinya SMP Pangeran Diponegoro</h4>
+          <p class="text-sm text-slate-500 italic mt-1">Melawan Arus, Menjemput Masa Depan: Sebuah Manifesto Pendidikan di Giritirto</p>
+        </div>
+        <div id="teks-sejarah" class="text-sm text-slate-700 leading-relaxed space-y-4 whitespace-pre-line"></div>
+      </div>
+
+      <div id="konten-visimisi" class="profil-pane hidden space-y-8">
+        <div class="bg-white p-6 md:p-8 rounded-2xl border-t-4 border-[#0B4F6C] shadow-md text-center">
+          <div class="w-12 h-12 bg-[#0B4F6C] text-[#FAF6F0] rounded-xl flex items-center justify-center mx-auto mb-3 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+          </div>
+          <h4 class="text-sm font-bold tracking-widest text-[#0B4F6C] uppercase mb-3">Visi Sekolah</h4>
+          <blockquote id="teks-visi" class="text-lg md:text-xl font-bold italic text-[#063347] max-w-2xl mx-auto leading-relaxed"></blockquote>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 bg-[#14749E] text-white rounded-lg flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"></circle><circle cx="12" cy="12" r="5" stroke-width="2"></circle><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg>
+            </div>
+            <h4 class="text-lg font-bold text-[#063347] uppercase tracking-wide">Misi Sekolah</h4>
+          </div>
+          <div id="list-misi" class="space-y-3"></div>
+          <p class="text-center text-[11px] font-semibold tracking-[0.25em] text-[#0B4F6C]/60 uppercase mt-8">
+            SEMANGAT PERJUANGAN • INTEGRITAS • PRESTASI
+          </p>
+        </div>
+      </div>
+
+      <div id="konten-struktur" class="profil-pane hidden bg-white p-6 rounded-2xl border border-[#E5D9C5] shadow-sm">
+        <div id="grid-struktur" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="konten-guru" class="profil-pane hidden bg-white p-6 rounded-2xl border border-[#E5D9C5] shadow-sm">
+        <div id="list-guru" class="divide-y divide-[#F2EBE0]"></div>
+      </div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- HALAMAN 3: EKSTRAKURIKULER                          -->
+    <!-- =================================================== -->
+    <div id="page-ekstrakurikuler" class="page-view hidden max-w-6xl mx-auto px-4 py-10 page-animate">
+      <div class="text-center mb-8">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
+          Pengembangan Diri &amp; Bakat
+        </span>
+        <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Ekstrakurikuler Sekolah</h2>
+        <p class="text-sm text-[#0B4F6C]/80 mt-1">Wadah menyalurkan minat, karakter, dan prestasi siswa SMP Pangeran Diponegoro</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border border-[#E5D9C5] p-5 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#0B4F6C] text-[#FAF6F0] flex items-center justify-center text-2xl mb-4 shadow-sm">&#9873;</div>
+          <h4 class="text-base font-bold text-[#063347] mb-1">Pramuka</h4>
+          <span class="text-[11px] font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded w-fit mb-2">Gudep 087 / 088</span>
+          <p class="text-xs text-slate-600 leading-relaxed flex-1">Membentuk karakter disiplin, mandiri, kepemimpinan, dan kerja sama melalui latihan kepramukaan, pencapaian SKU, serta kegiatan perkemahan.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5D9C5] p-5 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#14749E] text-[#FAF6F0] flex items-center justify-center text-2xl mb-4 shadow-sm">&#10010;</div>
+          <h4 class="text-base font-bold text-[#063347] mb-1">PMR</h4>
+          <span class="text-[11px] font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded w-fit mb-2">Palang Merah Remaja</span>
+          <p class="text-xs text-slate-600 leading-relaxed flex-1">Melatih kepedulian sosial, kesehatan remaja, dan keterampilan pertolongan pertama (P3K) dalam kesiapsiagaan di lingkungan sekolah.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5D9C5] p-5 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#063347] text-[#FAF6F0] flex items-center justify-center text-2xl mb-4 shadow-sm">&#129355;</div>
+          <h4 class="text-base font-bold text-[#063347] mb-1">Pencak Silat</h4>
+          <span class="text-[11px] font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded w-fit mb-2">Bela Diri &amp; Sportivitas</span>
+          <p class="text-xs text-slate-600 leading-relaxed flex-1">Mengembangkan ketangkasan fisik, kepercayaan diri, sportivitas, sekaligus melestarikan seni bela diri warisan budaya bangsa.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5D9C5] p-5 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#0B4F6C] text-[#FAF6F0] flex items-center justify-center text-2xl mb-4 shadow-sm">&#127926;</div>
+          <h4 class="text-base font-bold text-[#063347] mb-1">Karawitan</h4>
+          <span class="text-[11px] font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded w-fit mb-2">Seni Gamelan Jawa</span>
+          <p class="text-xs text-slate-600 leading-relaxed flex-1">Menumbuhkan kecintaan pada budaya lokal dan seni tradisional Jawa melalui pelatihan instrumen gamelan dan harmoni gending.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- HALAMAN 4: POSTINGAN / BERITA                       -->
+    <!-- =================================================== -->
+    <div id="page-postingan" class="page-view hidden max-w-6xl mx-auto px-4 py-10 page-animate">
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-8">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
+            Publikasi &amp; Dokumentasi
+          </span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Postingan Kegiatan Sekolah</h2>
+          <p class="text-sm text-[#0B4F6C]/80 mt-1">Berita, prestasi, dan liputan kegiatan SMP Pangeran Diponegoro Karanggayam</p>
+        </div>
+        <button onclick="muatPostingan()" class="text-xs bg-[#F2EBE0] border border-[#E5D9C5] text-[#0B4F6C] font-semibold px-3 py-1.5 rounded-md hover:bg-white transition">
+          ↻ Muat Ulang
+        </button>
+      </div>
+      <div id="postingan-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- HALAMAN 5: PENGUMUMAN                               -->
+    <!-- =================================================== -->
+    <div id="page-pengumuman" class="page-view hidden max-w-5xl mx-auto px-4 py-10 page-animate">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Papan Pengumuman</h2>
+          <p class="text-sm text-[#0B4F6C]/80">Informasi dan edaran resmi terbaru dari sekolah</p>
+        </div>
+        <button onclick="muatPengumuman()" class="text-xs bg-[#F2EBE0] border border-[#E5D9C5] text-[#0B4F6C] font-semibold px-3 py-1.5 rounded-md hover:bg-white transition">
+          ↻ Muat Ulang
+        </button>
+      </div>
+      <div id="list-pengumuman" class="grid gap-4 md:grid-cols-2">
+        <div class="col-span-full text-center py-8 text-slate-500 text-sm">Memuat pengumuman...</div>
+      </div>
+    </div>
+
+    <!-- =================================================== -->
     <!-- HALAMAN 6: KONTAK                                   -->
     <!-- =================================================== -->
     <div id="page-kontak" class="page-view hidden max-w-4xl mx-auto px-4 py-10 page-animate">
@@ -35,8 +486,8 @@
             </div>
             <div class="min-w-0">
               <p class="text-xs font-semibold text-[#0B4F6C] uppercase tracking-wide">Email</p>
-              <a href="mailto:smp.pdiponegoro2002@gmail.com" class="text-slate-700 font-medium mt-0.5 hover:text-[#0B4F6C] hover:underline break-all block">
-                mp.pdiponegoro2002@gmail.com
+              <a href="mailto:smppangerandiponegoro@gmail.com" class="text-slate-700 font-medium mt-0.5 hover:text-[#0B4F6C] hover:underline break-all block">
+                smppangerandiponegoro@gmail.com
               </a>
             </div>
           </div>
@@ -115,3 +566,540 @@
         </form>
       </div>
     </div>
+  </main>
+
+  <!-- Modal Baca Postingan Lengkap -->
+  <div id="modal-baca-postingan" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onclick="tutupModalPostingan()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border border-[#E5D9C5]" onclick="event.stopPropagation()">
+      <button onclick="tutupModalPostingan()" class="sticky top-3 float-right mr-3 mt-3 bg-white/90 hover:bg-[#F2EBE0] text-[#063347] w-8 h-8 rounded-full shadow font-bold z-10">&times;</button>
+      <img id="modal-post-img" src="" alt="" class="w-full max-h-80 object-cover">
+      <div class="p-6">
+        <p id="modal-post-meta" class="text-xs font-medium text-[#0B4F6C] mb-2"></p>
+        <h3 id="modal-post-judul" class="text-xl font-bold text-[#063347] mb-4 leading-snug"></h3>
+        <div id="modal-post-isi" class="text-sm text-slate-700 leading-relaxed space-y-3 whitespace-pre-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Preview Foto Galeri -->
+  <div id="modal-galeri" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" onclick="tutupModalGaleri()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden relative" onclick="event.stopPropagation()">
+      <button onclick="tutupModalGaleri()" class="absolute top-3 right-3 bg-white/90 hover:bg-[#F2EBE0] text-[#063347] w-8 h-8 rounded-full shadow font-bold">&times;</button>
+      <img id="modal-galeri-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black">
+      <div class="p-4 text-center">
+        <p id="modal-galeri-judul" class="text-sm font-bold text-[#063347]"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#063347] text-[#F2EBE0] py-6 text-center text-xs mt-12">
+    <p>&copy; 2026 SMP Pangeran Diponegoro Karanggayam. Jl. Kebumen-Banjarnegara KM 25, Giritirto.</p>
+  </footer>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxBnEPqY76olHnjE1pkE5Rm97mF4iXjn_M3E-9HDhcgC8IiMJdepFFkXb9KhizHhKL4/exec";
+
+    const DEFAULT_SLIDES = [];
+    const DATA_POSTINGAN = [];
+
+    const DEFAULT_PROFIL = {
+      sejarah: `Sejarah SMP Pangeran Diponegoro bukan sekadar catatan tentang berdirinya sebuah gedung, melainkan sebuah epik perjuangan kemanusiaan yang berhasil mengubah nasib generasi muda di Giritirto. Berdiri pada tahun 2002, sekolah ini lahir sebagai jawaban atas kegelisahan para tokoh masyarakat terhadap sulitnya akses pendidikan saat itu.`,
+      visi: "Terwujudnya Generasi yang berkarakter, berprestasi, dan berbudaya dengan meneladani semangat juang Pangeran Diponegoro",
+      misi: `Mewujudkan peserta didik yang beriman, bertaqwa, dan berakhlak mulia.
+Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
+      struktur: `Kepala Sekolah | Septika Wahyuni, S.Pd.Gr.`,
+      guru: `Septika Wahyuni, S.Pd.Gr. | Pendidikan Pancasila`
+    };
+
+    const JUDUL_PROFIL = {
+      sejarah: 'Sejarah Sekolah',
+      visimisi: 'Visi & Misi',
+      struktur: 'Struktur Organisasi',
+      guru: 'Tenaga Pendidik & Mapel'
+    };
+
+    let listPostinganAktif = [];
+    let listGaleriAktif = [];
+    let slideIndex = 0;
+    let slideTimer;
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    function bukaHalaman(namaHalaman) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`page-${namaHalaman}`);
+      if (target) {
+        target.classList.remove('hidden', 'page-animate');
+        void target.offsetWidth;
+        target.classList.add('page-animate');
+      }
+      document.getElementById('menu-mobile').classList.add('hidden');
+      document.getElementById('dropdown-profil').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bukaProfil(sub) {
+      bukaHalaman('profil');
+      document.querySelectorAll('.profil-pane').forEach(el => el.classList.add('hidden'));
+      const pane = document.getElementById(`konten-${sub}`);
+      if (pane) pane.classList.remove('hidden');
+      document.getElementById('judul-sub-profil').textContent = JUDUL_PROFIL[sub] || 'Profil Sekolah';
+    }
+
+    function toggleDropdownProfil(e) {
+      e.stopPropagation();
+      document.getElementById('dropdown-profil').classList.toggle('hidden');
+    }
+
+    function toggleMenuMobile() {
+      document.getElementById('menu-mobile').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', () => {
+      const dd = document.getElementById('dropdown-profil');
+      if (dd && !dd.classList.contains('hidden')) dd.classList.add('hidden');
+    });
+
+    // === SLIDESHOW ===
+    function tampilkanSlide(index) {
+      const slides = document.querySelectorAll('#hero-slideshow .slide-img');
+      const dots = document.querySelectorAll('#slide-dots button');
+      if (!slides.length) return;
+      slideIndex = (index + slides.length) % slides.length;
+      slides.forEach((img, i) => img.classList.toggle('active', i === slideIndex));
+      dots.forEach((dot, i) => {
+        dot.className = i === slideIndex
+          ? 'w-6 h-2 rounded-full bg-[#FAF6F0] transition-all duration-300'
+          : 'w-2 h-2 rounded-full bg-[#FAF6F0]/50 hover:bg-[#FAF6F0]/80 transition-all duration-300';
+      });
+    }
+
+    function geserSlide(step) {
+      tampilkanSlide(slideIndex + step);
+      resetTimerSlide();
+    }
+
+    function resetTimerSlide() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => tampilkanSlide(slideIndex + 1), 4500);
+    }
+
+    function initSlideshow() {
+      const slides = document.querySelectorAll('#hero-slideshow .slide-img');
+      const dotsBox = document.getElementById('slide-dots');
+      if (!slides.length || !dotsBox) return;
+      dotsBox.innerHTML = Array.from(slides).map((_, i) =>
+        `<button onclick="tampilkanSlide(${i}); resetTimerSlide();" aria-label="Slide ${i + 1}"></button>`
+      ).join('');
+      tampilkanSlide(0);
+      resetTimerSlide();
+    }
+
+    function renderSlideshow(urls) {
+      const container = document.getElementById('hero-slideshow');
+      if (!container) return;
+      const daftar = (urls && urls.length > 0) ? urls : DEFAULT_SLIDES;
+      if (daftar.length === 0) return;
+      container.innerHTML = daftar.map((url, idx) =>
+        `<img src="${escapeHtml(url)}" alt="Kegiatan Sekolah ${idx + 1}" class="slide-img ${idx === 0 ? 'active' : ''}">`
+      ).join('') + '<div class="absolute inset-0 bg-[#063347]/70"></div>';
+      initSlideshow();
+    }
+
+    async function muatSlideshow() {
+      try {
+        const res = await fetch(`${API_URL}?action=getSlideshow`);
+        const json = await res.json();
+        if (json.status === 'success' && json.data.length > 0) {
+          renderSlideshow(json.data);
+        }
+      } catch (err) {
+        console.warn('Slideshow belum termuat:', err);
+      }
+    }
+
+    // === KEPALA SEKOLAH ===
+    async function muatKepsek() {
+      try {
+        const res = await fetch(`${API_URL}?action=getKepsek`);
+        const json = await res.json();
+        if (json.status === 'success' && json.data) {
+          const imgEl = document.getElementById('foto-kepala-sekolah');
+          if (json.data.foto && imgEl) {
+            imgEl.src = json.data.foto;
+            imgEl.classList.remove('hidden');
+          }
+          if (json.data.nama) {
+            document.getElementById('nama-kepala-sekolah').textContent = `- ${json.data.nama.toUpperCase()} -`;
+          }
+        }
+      } catch (err) {
+        console.warn('Data kepsek belum termuat:', err);
+      }
+    }
+
+    // === GALERI FOTO (KHUSUS GALERI) ===
+    async function muatGaleri() {
+      const galeriEl = document.getElementById('beranda-galeri-grid');
+      if (!galeriEl) return;
+      try {
+        const res = await fetch(`${API_URL}?action=getGaleri`);
+        const json = await res.json();
+        listGaleriAktif = (json.status === 'success' && json.data) ? json.data : [];
+        if (listGaleriAktif.length === 0) {
+          galeriEl.innerHTML = `<div class="col-span-full bg-white rounded-xl border border-[#E5D9C5] p-6 text-center text-sm text-slate-500">Belum ada foto galeri yang ditambahkan.</div>`;
+          return;
+        }
+        galeriEl.innerHTML = listGaleriAktif.slice(0, 8).map(item => `
+          <div onclick="bukaModalGaleri('${escapeHtml(item.id)}')" class="cursor-pointer bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition group flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-[#FAF6F0]">
+              <img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.judul)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            <div class="p-2.5 flex items-center gap-2 border-t border-[#F2EBE0]">
+              <span class="bg-[#0B4F6C] text-white text-[10px] font-semibold px-2 py-0.5 rounded shrink-0">Galeri</span>
+              <p class="text-[11px] font-medium text-[#063347] truncate" title="${escapeHtml(item.judul)}">${escapeHtml(item.judul)}</p>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        galeriEl.innerHTML = `
+          <div class="col-span-full text-center py-4 text-sm text-slate-500">
+            Gagal memuat galeri foto.
+            <button onclick="muatGaleri()" class="ml-2 text-[#0B4F6C] font-semibold underline">Coba Lagi</button>
+          </div>`;
+      }
+    }
+
+    function bukaModalGaleri(id) {
+      const item = listGaleriAktif.find(g => String(g.id) === String(id));
+      if (!item) return;
+      document.getElementById('modal-galeri-img').src = item.gambar;
+      document.getElementById('modal-galeri-judul').textContent = item.judul;
+      document.getElementById('modal-galeri').classList.remove('hidden');
+    }
+
+    function tutupModalGaleri() {
+      document.getElementById('modal-galeri').classList.add('hidden');
+    }
+
+    // === POSTINGAN ===
+    async function muatPostingan() {
+      try {
+        const res = await fetch(`${API_URL}?action=getPostingan`);
+        const json = await res.json();
+        listPostinganAktif = (json.status === 'success' && json.data.length > 0) ? json.data : DATA_POSTINGAN;
+      } catch (err) {
+        listPostinganAktif = DATA_POSTINGAN;
+      }
+
+      const gridEl = document.getElementById('postingan-grid');
+      if (gridEl) {
+        if (listPostinganAktif.length === 0) {
+          gridEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E5D9C5] p-8 text-center text-sm text-slate-500">Belum ada postingan yang dipublikasikan.</div>`;
+        } else {
+          gridEl.innerHTML = listPostinganAktif.map(item => `
+            <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+              ${item.gambar ? `<img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.judul)}" loading="lazy" class="w-full h-48 object-cover">` : ''}
+              <div class="p-5 flex-1 flex flex-col">
+                <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-2">${escapeHtml(item.penulis)} | ${escapeHtml(item.tanggal)}</p>
+                <h4 class="text-sm font-bold text-[#063347] uppercase leading-snug mb-2">${escapeHtml(item.judul)}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4 flex-1">${escapeHtml(item.ringkasan)}</p>
+                <div class="flex items-center justify-between pt-3 border-t border-[#F2EBE0]">
+                  <span class="text-[11px] text-slate-400">Dibaca <span class="dibaca-${escapeHtml(item.id)}">${Number(item.dibaca || 0)}</span> kali</span>
+                  <button onclick="bukaModalPostingan('${escapeHtml(item.id)}')" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-4 py-1.5 rounded-md transition">
+                    Selengkapnya
+                  </button>
+                </div>
+              </div>
+            </article>
+          `).join('');
+        }
+      }
+
+      const utamaEl = document.getElementById('beranda-postingan-utama');
+      const lainnyaEl = document.getElementById('beranda-postingan-lainnya');
+      if (!utamaEl || !lainnyaEl) return;
+
+      if (listPostinganAktif.length === 0) {
+        utamaEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E5D9C5] p-8 text-center text-sm text-slate-500">Belum ada postingan yang dipublikasikan.</div>`;
+        lainnyaEl.innerHTML = '';
+        return;
+      }
+
+      const utama = listPostinganAktif[0];
+      utamaEl.innerHTML = `
+        <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-md hover:shadow-lg transition">
+          <div class="relative">
+            ${utama.gambar
+              ? `<img src="${escapeHtml(utama.gambar)}" alt="${escapeHtml(utama.judul)}" class="w-full h-64 md:h-80 object-cover">`
+              : `<div class="w-full h-56 bg-[#063347]"></div>`
+            }
+            <div class="absolute inset-0 bg-gradient-to-t from-[#063347]/90 via-[#063347]/30 to-transparent flex flex-col justify-end p-5 md:p-6 text-white">
+              <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+                <span class="bg-[#14749E] px-2.5 py-0.5 rounded font-semibold">Terbaru</span>
+                <span class="text-[#F2EBE0]">${escapeHtml(utama.tanggal)} • ${escapeHtml(utama.penulis)}</span>
+              </div>
+              <h4 class="text-lg md:text-2xl font-bold leading-snug mb-2 drop-shadow">${escapeHtml(utama.judul)}</h4>
+            </div>
+          </div>
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed line-clamp-3 flex-1">${escapeHtml(utama.ringkasan)}</p>
+            <button onclick="bukaModalPostingan('${escapeHtml(utama.id)}')" class="shrink-0 bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs md:text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+              Baca Selengkapnya
+            </button>
+          </div>
+        </article>
+      `;
+
+      const berikutnya = listPostinganAktif.slice(1, 3);
+      lainnyaEl.innerHTML = berikutnya.map(item => `
+        <article class="bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow transition flex flex-col">
+          ${item.gambar ? `<img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.judul)}" loading="lazy" class="w-full h-36 object-cover">` : ''}
+          <div class="p-4 flex-1 flex flex-col">
+            <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-1">${escapeHtml(item.tanggal)}</p>
+            <h5 class="text-sm font-bold text-[#063347] leading-snug mb-3 flex-1">${escapeHtml(item.judul)}</h5>
+            <button onclick="bukaModalPostingan('${escapeHtml(item.id)}')" class="text-xs font-semibold text-[#0B4F6C] hover:underline self-start">
+              Selengkapnya &rarr;
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function bukaModalPostingan(id) {
+      const item = listPostinganAktif.find(p => String(p.id) === String(id));
+      if (!item) return;
+      const imgEl = document.getElementById('modal-post-img');
+      if (item.gambar) {
+        imgEl.src = item.gambar;
+        imgEl.classList.remove('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+      }
+      document.getElementById('modal-post-meta').textContent = `${item.penulis} | ${item.tanggal} • Dibaca ${Number(item.dibaca || 0)} kali`;
+      document.getElementById('modal-post-judul').textContent = item.judul;
+      document.getElementById('modal-post-isi').textContent = item.isi;
+      document.getElementById('modal-baca-postingan').classList.remove('hidden');
+
+      try {
+        const res = await postApi({ action: 'tambahDibaca', id: item.id });
+        if (res.status === 'success' && typeof res.dibaca === 'number') {
+          item.dibaca = res.dibaca;
+          document.getElementById('modal-post-meta').textContent = `${item.penulis} | ${item.tanggal} • Dibaca ${item.dibaca} kali`;
+          document.querySelectorAll(`.dibaca-${item.id}`).forEach(el => el.textContent = item.dibaca);
+        }
+      } catch (err) {}
+    }
+
+    function tutupModalPostingan() {
+      document.getElementById('modal-baca-postingan').classList.add('hidden');
+    }
+
+    // === PROFIL ===
+    function renderProfil(data) {
+      const sejarah = data.sejarah || DEFAULT_PROFIL.sejarah;
+      const visi = data.visi || DEFAULT_PROFIL.visi;
+      const misi = data.misi || DEFAULT_PROFIL.misi;
+      const struktur = data.struktur || DEFAULT_PROFIL.struktur;
+      const guru = data.guru || DEFAULT_PROFIL.guru;
+
+      document.getElementById('teks-sejarah').textContent = sejarah;
+      document.getElementById('teks-visi').textContent = `"${visi}"`;
+
+      const misiItems = misi.split('\n').map(m => m.trim()).filter(Boolean);
+      document.getElementById('list-misi').innerHTML = misiItems.map((m, idx) => `
+        <div class="bg-white border-l-4 border-[#0B4F6C] rounded-r-xl shadow-sm p-4 flex items-start gap-4">
+          <span class="text-[#0B4F6C] font-bold text-base shrink-0">${String(idx + 1).padStart(2, '0')}.</span>
+          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(m)}</p>
+        </div>
+      `).join('');
+
+      const strukturItems = struktur.split('\n').map(s => s.trim()).filter(Boolean);
+      document.getElementById('grid-struktur').innerHTML = strukturItems.map(line => {
+        const parts = line.split('|');
+        return `
+          <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#E5D9C5] text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0B4F6C] mb-1">${escapeHtml((parts[0] || '').trim())}</p>
+            <p class="text-sm font-bold text-[#063347]">${escapeHtml((parts[1] || '-').trim())}</p>
+          </div>
+        `;
+      }).join('');
+
+      const guruItems = guru.split('\n').map(g => g.trim()).filter(Boolean);
+      document.getElementById('list-guru').innerHTML = guruItems.map((line, idx) => {
+        const parts = line.split('|');
+        return `
+          <div class="py-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-[#FAF6F0] rounded-lg transition">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#0B4F6C] text-[#FAF6F0] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="text-sm font-semibold text-[#063347]">${escapeHtml((parts[0] || '').trim())}</span>
+            </div>
+            <span class="text-xs font-medium text-[#0B4F6C] bg-[#F2EBE0] px-2.5 py-1 rounded-md self-start sm:self-auto ml-9 sm:ml-0">${escapeHtml((parts[1] || '-').trim())}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function muatProfil() {
+      try {
+        const res = await fetch(`${API_URL}?action=getProfil`);
+        const json = await res.json();
+        renderProfil(json.status === 'success' ? json.data : DEFAULT_PROFIL);
+      } catch (err) {
+        renderProfil(DEFAULT_PROFIL);
+      }
+    }
+
+    // === PENGUMUMAN ===
+    async function muatPengumuman() {
+      const container = document.getElementById('list-pengumuman');
+      if (!container) return;
+      container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Memuat pengumuman...</div>`;
+      try {
+        const res = await fetch(`${API_URL}?action=getPengumuman`);
+        const json = await res.json();
+        if (json.status === 'success' && json.data.length > 0) {
+          container.innerHTML = json.data.map(item => `
+            <article class="bg-white p-5 rounded-xl border border-[#E5D9C5] shadow-sm hover:shadow transition relative">
+              <span class="text-xs font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded">${escapeHtml(item.tanggal)}</span>
+              <h4 class="text-base font-bold text-[#063347] mt-2 mb-1">${escapeHtml(item.judul)}</h4>
+              <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(item.isi)}</p>
+            </article>
+          `).join('');
+        } else {
+          container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Belum ada pengumuman yang dipublikasikan.</div>`;
+        }
+      } catch (err) {
+        container.innerHTML = `
+          <div class="col-span-full bg-red-50 border border-red-200 text-red-700 p-4 rounded-lg text-sm flex items-center justify-between">
+            <span>Gagal memuat data pengumuman.</span>
+            <button onclick="muatPengumuman()" class="bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-md">Coba Lagi</button>
+          </div>`;
+      }
+    }
+
+    // === KONTAK ===
+    async function postApi(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    document.getElementById('form-pesan').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-kirim');
+      const status = document.getElementById('status-pesan');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+      status.classList.add('hidden');
+      try {
+        const json = await postApi({
+          action: 'kirimPesan',
+          nama: document.getElementById('nama').value,
+          kontak: document.getElementById('kontak').value,
+          pesan: document.getElementById('pesan').value
+        });
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message || 'Pesan berhasil terkirim!';
+        document.getElementById('form-pesan').reset();
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal mengirim pesan. Silakan coba lagi.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Pesan';
+      }
+    });
+
+    // === WIDGET KALENDER ===
+    function renderKalender() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const today = now.getDate();
+
+      const namaBulan = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+      const headerEl = document.getElementById('kalender-bulan-tahun');
+      const gridEl = document.getElementById('kalender-hari');
+      const infoEl = document.getElementById('kalender-hari-ini');
+      if (!headerEl || !gridEl || !infoEl) return;
+
+      headerEl.textContent = `${namaBulan[month]} ${year}`;
+      infoEl.textContent = `Hari ini: ${namaHari[now.getDay()]}, ${today} ${namaBulan[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += '<span></span>';
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const isToday = d === today;
+        const isSunday = new Date(year, month, d).getDay() === 0;
+        html += `<span class="py-1 rounded-lg ${
+          isToday
+            ? 'bg-[#0B4F6C] text-white font-bold shadow-sm'
+            : (isSunday ? 'text-red-500 font-semibold' : 'hover:bg-[#F2EBE0]')
+        }">${d}</span>`;
+      }
+      gridEl.innerHTML = html;
+    }
+
+    // === WIDGET JUMLAH PENGUNJUNG ===
+    async function muatPengunjung() {
+      const elHari = document.getElementById('pengunjung-hari');
+      const elBulan = document.getElementById('pengunjung-bulan');
+      const elTahun = document.getElementById('pengunjung-tahun');
+      const elTotal = document.getElementById('jumlah-pengunjung');
+      if (!elTotal) return;
+
+      const sudahDihitung = sessionStorage.getItem('spandigo_visited');
+      const url = sudahDihitung ? `${API_URL}?action=getPengunjung` : `${API_URL}?action=getPengunjung&inc=1`;
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json.status === 'success' && json.data) {
+          sessionStorage.setItem('spandigo_visited', '1');
+          if (elHari) elHari.textContent = Number(json.data.hari || 0).toLocaleString('id-ID');
+          if (elBulan) elBulan.textContent = Number(json.data.bulan || 0).toLocaleString('id-ID');
+          if (elTahun) elTahun.textContent = Number(json.data.tahun || 0).toLocaleString('id-ID');
+          elTotal.textContent = Number(json.data.total || 0).toLocaleString('id-ID');
+        }
+      } catch (err) {
+        if (elHari) elHari.textContent = '-';
+        if (elBulan) elBulan.textContent = '-';
+        if (elTahun) elTahun.textContent = '-';
+        elTotal.textContent = '-';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      renderKalender();
+      // Gelombang 1: konten utama beranda
+      await Promise.allSettled([muatSlideshow(), muatPostingan(), muatKepsek()]);
+      // Gelombang 2: data pendukung agar GAS tidak overload
+      await Promise.allSettled([muatGaleri(), muatProfil(), muatPengumuman(), muatPengunjung()]);
+    });
+  </script>
+</body>
+</html>
