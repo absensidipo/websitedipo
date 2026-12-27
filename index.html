@@ -129,7 +129,7 @@
     <!-- HALAMAN 1: BERANDA                                  -->
     <!-- =================================================== -->
     <div id="page-beranda" class="page-view page-animate">
-      <!-- Hero Slideshow (Tanpa foto bawaan agar tidak berkedip) -->
+      <!-- Hero Slideshow -->
       <section class="relative h-[420px] md:h-[480px] overflow-hidden bg-[#063347] text-white flex items-center justify-center">
         <div id="hero-slideshow" class="absolute inset-0 bg-[#063347]">
           <div class="absolute inset-0 bg-[#063347]/70"></div>
@@ -160,6 +160,28 @@
           &#10095;
         </button>
         <div id="slide-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2"></div>
+      </section>
+
+      <!-- BARIS STATISTIK CEPAT -->
+      <section class="max-w-5xl mx-auto px-4 -mt-8 relative z-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          <div class="bg-white rounded-xl border border-[#E5D9C5] shadow-md p-4 text-center">
+            <p class="text-xl md:text-2xl font-extrabold text-[#0B4F6C]">2002</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mt-0.5">Tahun Berdiri</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E5D9C5] shadow-md p-4 text-center">
+            <p class="text-xl md:text-2xl font-extrabold text-[#0B4F6C]">4+</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mt-0.5">Ekstrakurikuler</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E5D9C5] shadow-md p-4 text-center">
+            <p class="text-xl md:text-2xl font-extrabold text-[#0B4F6C]">Aktif</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mt-0.5">Pramuka 087/088</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E5D9C5] shadow-md p-4 text-center">
+            <p class="text-xl md:text-2xl font-extrabold text-[#0B4F6C]">Digital</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mt-0.5">Layanan Informasi</p>
+          </div>
+        </div>
       </section>
 
       <!-- BERITA UTAMA (BESAR) + KOLOM KEPALA SEKOLAH -->
@@ -416,14 +438,14 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
         <div>
           <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Papan Pengumuman</h2>
-          <p class="text-sm text-[#0B4F6C]/80">Data tersinkronisasi langsung dengan Google Sheets</p>
+          <p class="text-sm text-[#0B4F6C]/80">Informasi dan edaran resmi terbaru dari sekolah</p>
         </div>
         <button onclick="muatPengumuman()" class="text-xs bg-[#F2EBE0] border border-[#E5D9C5] text-[#0B4F6C] font-semibold px-3 py-1.5 rounded-md hover:bg-white transition">
           ↻ Muat Ulang
         </button>
       </div>
       <div id="list-pengumuman" class="grid gap-4 md:grid-cols-2">
-        <div class="col-span-full text-center py-8 text-slate-500 text-sm">Sedang memuat data dari Google Apps Script...</div>
+        <div class="col-span-full text-center py-8 text-slate-500 text-sm">Memuat pengumuman...</div>
       </div>
     </div>
 
@@ -458,8 +480,8 @@
   </main>
 
   <!-- Modal Baca Postingan Lengkap -->
-  <div id="modal-baca-postingan" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border border-[#E5D9C5]">
+  <div id="modal-baca-postingan" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onclick="tutupModalPostingan()">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative border border-[#E5D9C5]" onclick="event.stopPropagation()">
       <button onclick="tutupModalPostingan()" class="sticky top-3 float-right mr-3 mt-3 bg-white/90 hover:bg-[#F2EBE0] text-[#063347] w-8 h-8 rounded-full shadow font-bold z-10">&times;</button>
       <img id="modal-post-img" src="" alt="" class="w-full max-h-80 object-cover">
       <div class="p-6">
@@ -512,6 +534,16 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
     let listGaleriAktif = [];
     let slideIndex = 0;
     let slideTimer;
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
 
     function bukaHalaman(namaHalaman) {
       document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
@@ -589,7 +621,7 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       const daftar = (urls && urls.length > 0) ? urls : DEFAULT_SLIDES;
       if (daftar.length === 0) return;
       container.innerHTML = daftar.map((url, idx) =>
-        `<img src="${url}" alt="Kegiatan Sekolah ${idx + 1}" class="slide-img ${idx === 0 ? 'active' : ''}">`
+        `<img src="${escapeHtml(url)}" alt="Kegiatan Sekolah ${idx + 1}" class="slide-img ${idx === 0 ? 'active' : ''}">`
       ).join('') + '<div class="absolute inset-0 bg-[#063347]/70"></div>';
       initSlideshow();
     }
@@ -601,7 +633,9 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
         if (json.status === 'success' && json.data.length > 0) {
           renderSlideshow(json.data);
         }
-      } catch (err) {}
+      } catch (err) {
+        console.warn('Slideshow belum termuat:', err);
+      }
     }
 
     // === KEPALA SEKOLAH ===
@@ -619,7 +653,9 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
             document.getElementById('nama-kepala-sekolah').textContent = `- ${json.data.nama.toUpperCase()} -`;
           }
         }
-      } catch (err) {}
+      } catch (err) {
+        console.warn('Data kepsek belum termuat:', err);
+      }
     }
 
     // === GALERI FOTO (KHUSUS GALERI) ===
@@ -635,18 +671,22 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
           return;
         }
         galeriEl.innerHTML = listGaleriAktif.slice(0, 8).map(item => `
-          <div onclick="bukaModalGaleri('${item.id}')" class="cursor-pointer bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition group flex flex-col">
+          <div onclick="bukaModalGaleri('${escapeHtml(item.id)}')" class="cursor-pointer bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition group flex flex-col">
             <div class="aspect-[4/3] overflow-hidden bg-[#FAF6F0]">
-              <img src="${item.gambar}" alt="${item.judul}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              <img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.judul)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
             </div>
             <div class="p-2.5 flex items-center gap-2 border-t border-[#F2EBE0]">
               <span class="bg-[#0B4F6C] text-white text-[10px] font-semibold px-2 py-0.5 rounded shrink-0">Galeri</span>
-              <p class="text-[11px] font-medium text-[#063347] truncate" title="${item.judul}">${item.judul}</p>
+              <p class="text-[11px] font-medium text-[#063347] truncate" title="${escapeHtml(item.judul)}">${escapeHtml(item.judul)}</p>
             </div>
           </div>
         `).join('');
       } catch (err) {
-        galeriEl.innerHTML = `<div class="col-span-full text-center text-sm text-slate-500">Gagal memuat galeri foto.</div>`;
+        galeriEl.innerHTML = `
+          <div class="col-span-full text-center py-4 text-sm text-slate-500">
+            Gagal memuat galeri foto.
+            <button onclick="muatGaleri()" class="ml-2 text-[#0B4F6C] font-semibold underline">Coba Lagi</button>
+          </div>`;
       }
     }
 
@@ -679,14 +719,14 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
         } else {
           gridEl.innerHTML = listPostinganAktif.map(item => `
             <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-              ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" loading="lazy" class="w-full h-48 object-cover">` : ''}
+              ${item.gambar ? `<img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.judul)}" loading="lazy" class="w-full h-48 object-cover">` : ''}
               <div class="p-5 flex-1 flex flex-col">
-                <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-2">${item.penulis} | ${item.tanggal}</p>
-                <h4 class="text-sm font-bold text-[#063347] uppercase leading-snug mb-2">${item.judul}</h4>
-                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4 flex-1">${item.ringkasan}</p>
+                <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-2">${escapeHtml(item.penulis)} | ${escapeHtml(item.tanggal)}</p>
+                <h4 class="text-sm font-bold text-[#063347] uppercase leading-snug mb-2">${escapeHtml(item.judul)}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4 flex-1">${escapeHtml(item.ringkasan)}</p>
                 <div class="flex items-center justify-between pt-3 border-t border-[#F2EBE0]">
-                  <span class="text-[11px] text-slate-400">Dibaca ${item.dibaca} kali</span>
-                  <button onclick="bukaModalPostingan('${item.id}')" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-4 py-1.5 rounded-md transition">
+                  <span class="text-[11px] text-slate-400">Dibaca <span class="dibaca-${escapeHtml(item.id)}">${Number(item.dibaca || 0)}</span> kali</span>
+                  <button onclick="bukaModalPostingan('${escapeHtml(item.id)}')" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-4 py-1.5 rounded-md transition">
                     Selengkapnya
                   </button>
                 </div>
@@ -711,20 +751,20 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
         <article class="bg-white rounded-2xl border border-[#E5D9C5] overflow-hidden shadow-md hover:shadow-lg transition">
           <div class="relative">
             ${utama.gambar
-              ? `<img src="${utama.gambar}" alt="${utama.judul}" class="w-full h-64 md:h-80 object-cover">`
+              ? `<img src="${escapeHtml(utama.gambar)}" alt="${escapeHtml(utama.judul)}" class="w-full h-64 md:h-80 object-cover">`
               : `<div class="w-full h-56 bg-[#063347]"></div>`
             }
             <div class="absolute inset-0 bg-gradient-to-t from-[#063347]/90 via-[#063347]/30 to-transparent flex flex-col justify-end p-5 md:p-6 text-white">
               <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
                 <span class="bg-[#14749E] px-2.5 py-0.5 rounded font-semibold">Terbaru</span>
-                <span class="text-[#F2EBE0]">${utama.tanggal} • ${utama.penulis}</span>
+                <span class="text-[#F2EBE0]">${escapeHtml(utama.tanggal)} • ${escapeHtml(utama.penulis)}</span>
               </div>
-              <h4 class="text-lg md:text-2xl font-bold leading-snug mb-2 drop-shadow">${utama.judul}</h4>
+              <h4 class="text-lg md:text-2xl font-bold leading-snug mb-2 drop-shadow">${escapeHtml(utama.judul)}</h4>
             </div>
           </div>
           <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p class="text-xs md:text-sm text-slate-600 leading-relaxed line-clamp-3 flex-1">${utama.ringkasan}</p>
-            <button onclick="bukaModalPostingan('${utama.id}')" class="shrink-0 bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs md:text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed line-clamp-3 flex-1">${escapeHtml(utama.ringkasan)}</p>
+            <button onclick="bukaModalPostingan('${escapeHtml(utama.id)}')" class="shrink-0 bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs md:text-sm font-semibold px-5 py-2.5 rounded-lg transition">
               Baca Selengkapnya
             </button>
           </div>
@@ -734,11 +774,11 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       const berikutnya = listPostinganAktif.slice(1, 3);
       lainnyaEl.innerHTML = berikutnya.map(item => `
         <article class="bg-white rounded-xl border border-[#E5D9C5] overflow-hidden shadow-sm hover:shadow transition flex flex-col">
-          ${item.gambar ? `<img src="${item.gambar}" alt="${item.judul}" loading="lazy" class="w-full h-36 object-cover">` : ''}
+          ${item.gambar ? `<img src="${escapeHtml(item.gambar)}" alt="${escapeHtml(item.judul)}" loading="lazy" class="w-full h-36 object-cover">` : ''}
           <div class="p-4 flex-1 flex flex-col">
-            <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-1">${item.tanggal}</p>
-            <h5 class="text-sm font-bold text-[#063347] leading-snug mb-3 flex-1">${item.judul}</h5>
-            <button onclick="bukaModalPostingan('${item.id}')" class="text-xs font-semibold text-[#0B4F6C] hover:underline self-start">
+            <p class="text-[11px] font-medium text-[#0B4F6C]/80 mb-1">${escapeHtml(item.tanggal)}</p>
+            <h5 class="text-sm font-bold text-[#063347] leading-snug mb-3 flex-1">${escapeHtml(item.judul)}</h5>
+            <button onclick="bukaModalPostingan('${escapeHtml(item.id)}')" class="text-xs font-semibold text-[#0B4F6C] hover:underline self-start">
               Selengkapnya &rarr;
             </button>
           </div>
@@ -746,7 +786,7 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       `).join('');
     }
 
-    function bukaModalPostingan(id) {
+    async function bukaModalPostingan(id) {
       const item = listPostinganAktif.find(p => String(p.id) === String(id));
       if (!item) return;
       const imgEl = document.getElementById('modal-post-img');
@@ -756,10 +796,19 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       } else {
         imgEl.classList.add('hidden');
       }
-      document.getElementById('modal-post-meta').textContent = `${item.penulis} | ${item.tanggal} • Dibaca ${item.dibaca} kali`;
+      document.getElementById('modal-post-meta').textContent = `${item.penulis} | ${item.tanggal} • Dibaca ${Number(item.dibaca || 0)} kali`;
       document.getElementById('modal-post-judul').textContent = item.judul;
       document.getElementById('modal-post-isi').textContent = item.isi;
       document.getElementById('modal-baca-postingan').classList.remove('hidden');
+
+      try {
+        const res = await postApi({ action: 'tambahDibaca', id: item.id });
+        if (res.status === 'success' && typeof res.dibaca === 'number') {
+          item.dibaca = res.dibaca;
+          document.getElementById('modal-post-meta').textContent = `${item.penulis} | ${item.tanggal} • Dibaca ${item.dibaca} kali`;
+          document.querySelectorAll(`.dibaca-${item.id}`).forEach(el => el.textContent = item.dibaca);
+        }
+      } catch (err) {}
     }
 
     function tutupModalPostingan() {
@@ -781,7 +830,7 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       document.getElementById('list-misi').innerHTML = misiItems.map((m, idx) => `
         <div class="bg-white border-l-4 border-[#0B4F6C] rounded-r-xl shadow-sm p-4 flex items-start gap-4">
           <span class="text-[#0B4F6C] font-bold text-base shrink-0">${String(idx + 1).padStart(2, '0')}.</span>
-          <p class="text-sm text-slate-700 leading-relaxed">${m}</p>
+          <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(m)}</p>
         </div>
       `).join('');
 
@@ -790,8 +839,8 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
         const parts = line.split('|');
         return `
           <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#E5D9C5] text-center">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0B4F6C] mb-1">${(parts[0] || '').trim()}</p>
-            <p class="text-sm font-bold text-[#063347]">${(parts[1] || '-').trim()}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0B4F6C] mb-1">${escapeHtml((parts[0] || '').trim())}</p>
+            <p class="text-sm font-bold text-[#063347]">${escapeHtml((parts[1] || '-').trim())}</p>
           </div>
         `;
       }).join('');
@@ -803,9 +852,9 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
           <div class="py-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-[#FAF6F0] rounded-lg transition">
             <div class="flex items-center gap-3">
               <span class="w-6 h-6 rounded-full bg-[#0B4F6C] text-[#FAF6F0] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-              <span class="text-sm font-semibold text-[#063347]">${(parts[0] || '').trim()}</span>
+              <span class="text-sm font-semibold text-[#063347]">${escapeHtml((parts[0] || '').trim())}</span>
             </div>
-            <span class="text-xs font-medium text-[#0B4F6C] bg-[#F2EBE0] px-2.5 py-1 rounded-md self-start sm:self-auto ml-9 sm:ml-0">${(parts[1] || '-').trim()}</span>
+            <span class="text-xs font-medium text-[#0B4F6C] bg-[#F2EBE0] px-2.5 py-1 rounded-md self-start sm:self-auto ml-9 sm:ml-0">${escapeHtml((parts[1] || '-').trim())}</span>
           </div>
         `;
       }).join('');
@@ -832,16 +881,20 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
         if (json.status === 'success' && json.data.length > 0) {
           container.innerHTML = json.data.map(item => `
             <article class="bg-white p-5 rounded-xl border border-[#E5D9C5] shadow-sm hover:shadow transition relative">
-              <span class="text-xs font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded">${item.tanggal}</span>
-              <h4 class="text-base font-bold text-[#063347] mt-2 mb-1">${item.judul}</h4>
-              <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${item.isi}</p>
+              <span class="text-xs font-semibold text-[#0B4F6C] bg-[#F2EBE0] px-2 py-0.5 rounded">${escapeHtml(item.tanggal)}</span>
+              <h4 class="text-base font-bold text-[#063347] mt-2 mb-1">${escapeHtml(item.judul)}</h4>
+              <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(item.isi)}</p>
             </article>
           `).join('');
         } else {
           container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm">Belum ada pengumuman yang dipublikasikan.</div>`;
         }
       } catch (err) {
-        container.innerHTML = `<div class="col-span-full bg-red-50 border border-red-200 text-red-700 p-4 rounded-lg text-sm">Gagal memuat data pengumuman.</div>`;
+        container.innerHTML = `
+          <div class="col-span-full bg-red-50 border border-red-200 text-red-700 p-4 rounded-lg text-sm flex items-center justify-between">
+            <span>Gagal memuat data pengumuman.</span>
+            <button onclick="muatPengumuman()" class="bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-md">Coba Lagi</button>
+          </div>`;
       }
     }
 
@@ -951,15 +1004,12 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      muatSlideshow();
-      muatPostingan();
-      muatKepsek();
-      muatGaleri();
-      muatProfil();
-      muatPengumuman();
+    document.addEventListener('DOMContentLoaded', async () => {
       renderKalender();
-      muatPengunjung();
+      // Gelombang 1: konten utama beranda
+      await Promise.allSettled([muatSlideshow(), muatPostingan(), muatKepsek()]);
+      // Gelombang 2: data pendukung agar GAS tidak overload
+      await Promise.allSettled([muatGaleri(), muatProfil(), muatPengumuman(), muatPengunjung()]);
     });
   </script>
 </body>
