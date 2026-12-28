@@ -44,25 +44,6 @@
       animation: fadeSlideIn 0.4s ease-out;
     }
 
-    .slide-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 1s ease-in-out;
-    }
-    .slide-img.active {
-      opacity: 1;
-    }
-
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
     @keyframes jalanKeKiri {
       0% {
         transform: translateX(100%);
@@ -86,6 +67,26 @@
 
     .marquee-wrap:hover .marquee-text {
       animation-play-state: paused;
+    }
+
+    .slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .slide-img.active {
+      opacity: 1;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
   </style>
 </head>
@@ -122,6 +123,7 @@
         <button onclick="bukaHalaman('ekstrakurikuler')" class="hidden md:inline hover:text-[#F2EBE0] transition">Ekstrakurikuler</button>
         <button onclick="bukaHalaman('postingan')" class="hidden md:inline hover:text-[#F2EBE0] transition">Postingan</button>
         <button onclick="bukaHalaman('pengumuman')" class="hidden md:inline hover:text-[#F2EBE0] transition">Pengumuman</button>
+        <button onclick="bukaHalaman('download')" class="hidden md:inline hover:text-[#F2EBE0] transition">Download</button>
         <button onclick="bukaHalaman('kontak')" class="hidden md:inline hover:text-[#F2EBE0] transition">Kontak</button>
 
         <!-- Tombol Menu Mobile -->
@@ -144,6 +146,7 @@
       <button onclick="bukaHalaman('ekstrakurikuler')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Ekstrakurikuler</button>
       <button onclick="bukaHalaman('postingan')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Postingan</button>
       <button onclick="bukaHalaman('pengumuman')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Pengumuman</button>
+      <button onclick="bukaHalaman('download')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Download</button>
       <button onclick="bukaHalaman('kontak')" class="block w-full text-left py-1.5 hover:text-[#F2EBE0]">Kontak</button>
     </div>
   </header>
@@ -159,15 +162,15 @@
           <div class="absolute inset-0 bg-[#063347]/70"></div>
         </div>
 
-        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center w-full">
           <span class="inline-block bg-[#14749E]/80 border border-[#F2EBE0]/40 text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Portal Informasi Terpadu
           </span>
           <div class="marquee-wrap mb-4">
-  <h2 class="marquee-text text-3xl md:text-4xl font-bold drop-shadow">
-    Selamat Datang di Portal Resmi SMP PANGERAN DIPONEGORO
-  </h2>
-</div>
+            <h2 class="marquee-text text-3xl md:text-4xl font-bold drop-shadow">
+              Selamat Datang di Portal Resmi Sekolah
+            </h2>
+          </div>
           <p class="text-[#F2EBE0] max-w-2xl mx-auto text-sm md:text-base mb-8">
             Menghadirkan layanan informasi akademik, profil sekolah, berita kegiatan, pengumuman, dan komunikasi digital bagi siswa, orang tua, dan masyarakat.
           </p>
@@ -478,7 +481,28 @@
     </div>
 
     <!-- =================================================== -->
-    <!-- HALAMAN 6: KONTAK                                   -->
+    <!-- HALAMAN 6: DOWNLOAD                                 -->
+    <!-- =================================================== -->
+    <div id="page-download" class="page-view hidden max-w-5xl mx-auto px-4 py-10 page-animate">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#0B4F6C] bg-[#F2EBE0] border border-[#E5D9C5] px-3 py-1 rounded-full mb-2">
+            Pusat Unduhan
+          </span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#063347]">Download File &amp; Dokumen</h2>
+          <p class="text-sm text-[#0B4F6C]/80 mt-1">Unduh dokumen resmi sekolah dalam format PDF, JPEG, maupun format lainnya.</p>
+        </div>
+        <button onclick="muatDownload()" class="text-xs bg-[#F2EBE0] border border-[#E5D9C5] text-[#0B4F6C] font-semibold px-3 py-1.5 rounded-md hover:bg-white transition">
+          ↻ Muat Ulang
+        </button>
+      </div>
+      <div id="list-download" class="space-y-3">
+        <div class="text-center py-8 text-slate-500 text-sm">Memuat daftar file...</div>
+      </div>
+    </div>
+
+    <!-- =================================================== -->
+    <!-- HALAMAN 7: KONTAK                                   -->
     <!-- =================================================== -->
     <div id="page-kontak" class="page-view hidden max-w-4xl mx-auto px-4 py-10 page-animate">
       <div class="text-center mb-8">
@@ -514,8 +538,8 @@
             </div>
             <div class="min-w-0">
               <p class="text-xs font-semibold text-[#0B4F6C] uppercase tracking-wide">Email</p>
-              <a href="mailto:smp.pdiponegoro2002@gmail.com" class="text-slate-700 font-medium mt-0.5 hover:text-[#0B4F6C] hover:underline break-all block">
-                smp.pdiponegoro2002@gmail.com
+              <a href="mailto:smppangerandiponegoro@gmail.com" class="text-slate-700 font-medium mt-0.5 hover:text-[#0B4F6C] hover:underline break-all block">
+                smppangerandiponegoro@gmail.com
               </a>
             </div>
           </div>
@@ -1015,6 +1039,49 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       }
     }
 
+    // === DOWNLOAD ===
+    async function muatDownload() {
+      const container = document.getElementById('list-download');
+      if (!container) return;
+      container.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">Memuat daftar file...</div>`;
+      try {
+        const res = await fetch(`${API_URL}?action=getDownload`);
+        const json = await res.json();
+        const rows = (json.status === 'success' && json.data) ? json.data : [];
+        if (rows.length === 0) {
+          container.innerHTML = `<div class="bg-white rounded-xl border border-[#E5D9C5] p-8 text-center text-sm text-slate-500">Belum ada file yang tersedia untuk diunduh.</div>`;
+          return;
+        }
+        container.innerHTML = rows.map(item => `
+          <div class="bg-white p-4 rounded-xl border border-[#E5D9C5] shadow-sm hover:shadow transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-[#0B4F6C] text-white flex items-center justify-center text-[11px] font-bold shrink-0">
+                ${escapeHtml(item.format || 'FILE')}
+              </div>
+              <div class="min-w-0">
+                <h4 class="text-sm md:text-base font-bold text-[#063347] truncate">${escapeHtml(item.judul)}</h4>
+                <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.kategori)} • ${escapeHtml(item.tanggal)}</p>
+              </div>
+            </div>
+            <a
+              href="${escapeHtml(item.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 bg-[#14749E] hover:bg-[#0B4F6C] text-white text-xs font-semibold px-5 py-2.5 rounded-lg text-center transition"
+            >
+              ⬇ Download
+            </a>
+          </div>
+        `).join('');
+      } catch (err) {
+        container.innerHTML = `
+          <div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-lg text-sm flex items-center justify-between">
+            <span>Gagal memuat daftar file download.</span>
+            <button onclick="muatDownload()" class="bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-md">Coba Lagi</button>
+          </div>`;
+      }
+    }
+
     // === KONTAK ===
     async function postApi(payload) {
       const res = await fetch(API_URL, {
@@ -1126,7 +1193,7 @@ Mengembangkan potensi akademik dan non-akademik peserta didik secara optimal.`,
       // Gelombang 1: konten utama beranda
       await Promise.allSettled([muatSlideshow(), muatPostingan(), muatKepsek()]);
       // Gelombang 2: data pendukung agar GAS tidak overload
-      await Promise.allSettled([muatGaleri(), muatProfil(), muatPengumuman(), muatPengunjung()]);
+      await Promise.allSettled([muatGaleri(), muatProfil(), muatPengumuman(), muatPengunjung(), muatDownload()]);
     });
   </script>
 </body>
