@@ -227,3 +227,720 @@
         <div class="grid md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Sejarah Singkat</label>
+            <textarea id="input-sejarah" rows="6" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Visi Sekolah</label>
+            <textarea id="input-visi" rows="2" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none mb-2"></textarea>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Misi Sekolah (pisahkan per baris)</label>
+            <textarea id="input-misi" rows="4" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Struktur Organisasi (format: Jabatan | Nama per baris)</label>
+            <textarea id="input-struktur" rows="5" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Guru &amp; Mapel (format: Nama Guru | Mapel per baris)</label>
+            <textarea id="input-guru" rows="5" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none"></textarea>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="submit" id="btn-simpan-profil" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-5 py-2 rounded-lg transition">
+            Simpan Perubahan Profil
+          </button>
+          <span id="status-profil" class="text-xs font-medium hidden"></span>
+        </div>
+      </form>
+
+      <!-- 7. Edit Foto Slideshow Beranda -->
+      <form id="form-edit-slideshow" class="bg-white p-5 rounded-xl border border-[#E5D9C5] shadow-sm space-y-3">
+        <h3 class="text-sm font-bold text-[#063347]">Edit Foto Slideshow Beranda</h3>
+        <p class="text-[11px] text-slate-500">Daftar URL foto yang tampil bergantian di banner Selamat Datang (satu URL per baris).</p>
+        <textarea id="input-slideshow-urls" rows="3" class="w-full px-3 py-2 border border-[#E5D9C5] rounded-lg text-xs focus:ring-2 focus:ring-[#0B4F6C] focus:outline-none" placeholder="https://..."></textarea>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tambah Foto Baru dari HP/Laptop (otomatis masuk Drive)</label>
+          <input type="file" id="slide-foto-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#0B4F6C] file:text-white file:font-semibold hover:file:bg-[#063347]">
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="submit" id="btn-simpan-slideshow" class="bg-[#0B4F6C] hover:bg-[#063347] text-white text-xs font-semibold px-5 py-2 rounded-lg transition">
+            Simpan Foto Slideshow
+          </button>
+          <span id="status-slideshow" class="text-xs font-medium hidden"></span>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxBnEPqY76olHnjE1pkE5Rm97mF4iXjn_M3E-9HDhcgC8IiMJdepFFkXb9KhizHhKL4/exec";
+    let adminCreds = JSON.parse(sessionStorage.getItem('spandigo_admin') || 'null');
+    let fotoPostBase64 = '';
+    let slideFotoBase64 = '';
+    let kepsekFotoBase64 = '';
+    let galeriFotoBase64 = '';
+    let dlFileBase64 = '';
+    let dlFileName = '';
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    function kompresGambar(file, maxW, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function postApi(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function cekStatusAdmin() {
+      const secLogin = document.getElementById('section-login');
+      const secDash = document.getElementById('section-dashboard');
+      const btnLogout = document.getElementById('btn-logout-top');
+
+      if (adminCreds) {
+        secLogin.classList.add('hidden');
+        secDash.classList.remove('hidden');
+        btnLogout.classList.remove('hidden');
+        muatPostinganAdmin();
+        muatKepsekAdmin();
+        muatGaleriAdmin();
+        muatDownloadAdmin();
+        muatPengumumanAdmin();
+        muatPesanAdmin();
+        muatProfilAdmin();
+        muatSlideshowAdmin();
+      } else {
+        secLogin.classList.remove('hidden');
+        secDash.classList.add('hidden');
+        btnLogout.classList.add('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      adminCreds = null;
+      sessionStorage.removeItem('spandigo_admin');
+      cekStatusAdmin();
+    }
+
+    document.getElementById('form-login-admin').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-login');
+      const errEl = document.getElementById('error-login');
+      const username = document.getElementById('login-user').value.trim();
+      const password = document.getElementById('login-pass').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      errEl.classList.add('hidden');
+
+      try {
+        const json = await postApi({ action: 'loginAdmin', username, password });
+        if (json.status === 'success') {
+          adminCreds = { username, password };
+          sessionStorage.setItem('spandigo_admin', JSON.stringify(adminCreds));
+          document.getElementById('form-login-admin').reset();
+          cekStatusAdmin();
+        } else {
+          errEl.textContent = json.message || 'Username atau password salah.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.textContent = 'Gagal terhubung ke server Apps Script.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk ke Panel Admin';
+      }
+    });
+
+    // === POSTINGAN ===
+    document.getElementById('post-foto-file').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      const preview = document.getElementById('preview-post-foto');
+      if (!file) { fotoPostBase64 = ''; preview.classList.add('hidden'); return; }
+      kompresGambar(file, 1000, 0.78, (dataUrl) => {
+        fotoPostBase64 = dataUrl;
+        preview.src = dataUrl;
+        preview.classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('form-tambah-postingan').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+      const btn = document.getElementById('btn-simpan-postingan');
+      const status = document.getElementById('status-postingan');
+      btn.disabled = true;
+      btn.textContent = 'Mengupload & Menyimpan...';
+      status.classList.add('hidden');
+
+      try {
+        const json = await postApi({
+          action: 'tambahPostingan',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          judul: document.getElementById('post-judul').value.trim(),
+          penulis: document.getElementById('post-penulis').value.trim() || 'Admin Sekolah',
+          fotoBase64: fotoPostBase64,
+          fotoNama: 'spandigo-' + Date.now() + '.jpg',
+          fotoUrl: document.getElementById('post-foto-url').value.trim(),
+          isi: document.getElementById('post-isi').value.trim()
+        });
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message;
+        if (json.status === 'success') {
+          document.getElementById('form-tambah-postingan').reset();
+          fotoPostBase64 = '';
+          document.getElementById('preview-post-foto').classList.add('hidden');
+          muatPostinganAdmin();
+        }
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal mempublikasikan postingan.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publikasikan Postingan';
+      }
+    });
+
+    async function muatPostinganAdmin() {
+      const box = document.getElementById('list-kelola-postingan');
+      box.innerHTML = 'Memuat daftar postingan...';
+      try {
+        const res = await fetch(`${API_URL}?action=getPostingan`);
+        const json = await res.json();
+        const rows = (json.status === 'success' && json.data) ? json.data : [];
+        if (rows.length === 0) {
+          box.innerHTML = '<p class="text-slate-500 italic">Belum ada postingan di Google Sheets.</p>';
+          return;
+        }
+        box.innerHTML = rows.map(p => `
+          <div class="p-2.5 bg-[#FAF6F0] rounded-lg border border-[#E5D9C5] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-[#063347] truncate">${escapeHtml(p.judul)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(p.penulis)} • ${escapeHtml(p.tanggal)}</p>
+            </div>
+            <button type="button" onclick="hapusPostingan('${escapeHtml(p.id)}')" class="shrink-0 bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold px-3 py-1.5 rounded-md transition">
+              Hapus
+            </button>
+          </div>
+        `).join('');
+      } catch (err) {
+        box.innerHTML = 'Gagal memuat postingan.';
+      }
+    }
+
+    async function hapusPostingan(id) {
+      if (!adminCreds || !confirm('Yakin ingin menghapus postingan ini?')) return;
+      try {
+        const json = await postApi({
+          action: 'hapusPostingan',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          id
+        });
+        if (json.status === 'success') muatPostinganAdmin();
+        else alert(json.message);
+      } catch (err) {
+        alert('Gagal menghapus postingan.');
+      }
+    }
+
+    // === KEPALA SEKOLAH ===
+    async function muatKepsekAdmin() {
+      try {
+        const res = await fetch(`${API_URL}?action=getKepsek`);
+        const json = await res.json();
+        if (json.status === 'success' && json.data) {
+          document.getElementById('kepsek-nama').value = json.data.nama || '';
+          const prev = document.getElementById('preview-kepsek-foto');
+          if (json.data.foto) {
+            prev.src = json.data.foto;
+            prev.classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        console.warn('Gagal memuat kepsek:', err);
+      }
+    }
+
+    document.getElementById('kepsek-foto-file').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) { kepsekFotoBase64 = ''; return; }
+      kompresGambar(file, 600, 0.78, (dataUrl) => {
+        kepsekFotoBase64 = dataUrl;
+        const prev = document.getElementById('preview-kepsek-foto');
+        prev.src = dataUrl;
+        prev.classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('form-edit-kepsek').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+      const btn = document.getElementById('btn-simpan-kepsek');
+      const status = document.getElementById('status-kepsek');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      status.classList.add('hidden');
+      try {
+        const json = await postApi({
+          action: 'simpanKepsek',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          nama: document.getElementById('kepsek-nama').value.trim(),
+          fotoBase64: kepsekFotoBase64,
+          fotoNama: 'kepsek-' + Date.now() + '.jpg'
+        });
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message;
+        if (json.status === 'success') {
+          kepsekFotoBase64 = '';
+          document.getElementById('kepsek-foto-file').value = '';
+        }
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal menyimpan data Kepala Sekolah.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Kepala Sekolah';
+      }
+    });
+
+    // === GALERI KHUSUS ===
+    document.getElementById('galeri-foto-file').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) { galeriFotoBase64 = ''; return; }
+      kompresGambar(file, 900, 0.78, (dataUrl) => {
+        galeriFotoBase64 = dataUrl;
+        const prev = document.getElementById('preview-galeri-foto');
+        prev.src = dataUrl;
+        prev.classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('form-tambah-galeri').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+      const btn = document.getElementById('btn-simpan-galeri');
+      const status = document.getElementById('status-galeri');
+      btn.disabled = true;
+      btn.textContent = 'Mengupload...';
+      status.classList.add('hidden');
+      try {
+        const json = await postApi({
+          action: 'tambahGaleri',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          judul: document.getElementById('galeri-judul').value.trim(),
+          fotoBase64: galeriFotoBase64,
+          fotoNama: 'galeri-' + Date.now() + '.jpg'
+        });
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message;
+        if (json.status === 'success') {
+          document.getElementById('form-tambah-galeri').reset();
+          galeriFotoBase64 = '';
+          document.getElementById('preview-galeri-foto').classList.add('hidden');
+          muatGaleriAdmin();
+        }
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal mengupload foto galeri.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tambahkan ke Galeri';
+      }
+    });
+
+    async function muatGaleriAdmin() {
+      const box = document.getElementById('list-kelola-galeri');
+      box.innerHTML = '<p class="text-slate-500 col-span-full">Memuat galeri...</p>';
+      try {
+        const res = await fetch(`${API_URL}?action=getGaleri`);
+        const json = await res.json();
+        const rows = (json.status === 'success' && json.data) ? json.data : [];
+        if (rows.length === 0) {
+          box.innerHTML = '<p class="text-slate-500 italic col-span-full">Belum ada foto galeri.</p>';
+          return;
+        }
+        box.innerHTML = rows.map(g => `
+          <div class="bg-[#FAF6F0] rounded-lg border border-[#E5D9C5] overflow-hidden flex flex-col">
+            <img src="${escapeHtml(g.gambar)}" alt="${escapeHtml(g.judul)}" class="w-full h-24 object-cover">
+            <div class="p-2 flex items-center justify-between gap-2">
+              <p class="font-semibold text-[#063347] truncate">${escapeHtml(g.judul)}</p>
+              <button type="button" onclick="hapusGaleri('${escapeHtml(g.id)}')" class="text-red-600 hover:underline font-bold shrink-0">Hapus</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        box.innerHTML = '<p class="text-red-600 col-span-full">Gagal memuat galeri.</p>';
+      }
+    }
+
+    async function hapusGaleri(id) {
+      if (!adminCreds || !confirm('Yakin ingin menghapus foto galeri ini?')) return;
+      try {
+        const json = await postApi({
+          action: 'hapusGaleri',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          id
+        });
+        if (json.status === 'success') muatGaleriAdmin();
+        else alert(json.message);
+      } catch (err) {
+        alert('Gagal menghapus foto galeri.');
+      }
+    }
+
+    // === DOWNLOAD (PDF, JPEG, DOCX, XLSX, ZIP, dll.) ===
+    document.getElementById('dl-file-input').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) { dlFileBase64 = ''; dlFileName = ''; return; }
+      dlFileName = file.name;
+      const reader = new FileReader();
+      reader.onload = function(ev) { dlFileBase64 = ev.target.result; };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('form-tambah-download').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+      const btn = document.getElementById('btn-simpan-download');
+      const status = document.getElementById('status-download');
+      const urlInput = document.getElementById('dl-file-url').value.trim();
+
+      if (!dlFileBase64 && !urlInput) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Pilih file atau tempel link terlebih dahulu.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Mengupload...';
+      status.classList.add('hidden');
+      try {
+        const json = await postApi({
+          action: 'tambahDownload',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          judul: document.getElementById('dl-judul').value.trim(),
+          kategori: document.getElementById('dl-kategori').value.trim() || 'Umum',
+          fileBase64: dlFileBase64,
+          fileName: dlFileName,
+          fileUrl: urlInput
+        });
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message;
+        if (json.status === 'success') {
+          document.getElementById('form-tambah-download').reset();
+          dlFileBase64 = '';
+          dlFileName = '';
+          muatDownloadAdmin();
+        }
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal mengupload file.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Upload & Simpan File';
+      }
+    });
+
+    async function muatDownloadAdmin() {
+      const box = document.getElementById('list-kelola-download');
+      if (!box) return;
+      box.innerHTML = 'Memuat daftar file...';
+      try {
+        const res = await fetch(`${API_URL}?action=getDownload`);
+        const json = await res.json();
+        const rows = (json.status === 'success' && json.data) ? json.data : [];
+        if (rows.length === 0) {
+          box.innerHTML = '<p class="text-slate-500 italic">Belum ada file download.</p>';
+          return;
+        }
+        box.innerHTML = rows.map(f => `
+          <div class="p-2.5 bg-[#FAF6F0] rounded-lg border border-[#E5D9C5] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-bold text-[#063347] truncate">${escapeHtml(f.judul)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(f.format)} • ${escapeHtml(f.kategori)} • ${escapeHtml(f.tanggal)}</p>
+            </div>
+            <button type="button" onclick="hapusDownload('${escapeHtml(f.id)}')" class="shrink-0 bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold px-3 py-1.5 rounded-md transition">
+              Hapus
+            </button>
+          </div>
+        `).join('');
+      } catch (err) {
+        box.innerHTML = 'Gagal memuat daftar file.';
+      }
+    }
+
+    async function hapusDownload(id) {
+      if (!adminCreds || !confirm('Yakin ingin menghapus file ini?')) return;
+      try {
+        const json = await postApi({
+          action: 'hapusDownload',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          id
+        });
+        if (json.status === 'success') muatDownloadAdmin();
+        else alert(json.message);
+      } catch (err) {
+        alert('Gagal menghapus file.');
+      }
+    }
+
+    // === PENGUMUMAN ===
+    document.getElementById('form-tambah-pengumuman').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+      const btn = document.getElementById('btn-simpan-pengumuman');
+      const status = document.getElementById('status-admin');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      status.classList.add('hidden');
+      try {
+        const json = await postApi({
+          action: 'tambahPengumuman',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          judul: document.getElementById('judul-pengumuman').value,
+          isi: document.getElementById('isi-pengumuman').value
+        });
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message;
+        if (json.status === 'success') {
+          document.getElementById('form-tambah-pengumuman').reset();
+          muatPengumumanAdmin();
+        }
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal menyimpan pengumuman.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publikasikan Pengumuman';
+      }
+    });
+
+    async function muatPengumumanAdmin() {
+      const box = document.getElementById('list-pengumuman-admin');
+      try {
+        const res = await fetch(`${API_URL}?action=getPengumuman`);
+        const json = await res.json();
+        const rows = (json.status === 'success' && json.data) ? json.data : [];
+        if (rows.length === 0) {
+          box.innerHTML = '<p class="text-slate-500 italic">Belum ada pengumuman.</p>';
+          return;
+        }
+        box.innerHTML = rows.map(item => `
+          <div class="p-2 bg-[#FAF6F0] rounded border border-[#E5D9C5] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-semibold text-[#063347] truncate">${escapeHtml(item.judul)}</p>
+              <p class="text-[10px] text-slate-500">${escapeHtml(item.tanggal)}</p>
+            </div>
+            <button onclick="hapusPengumuman('${escapeHtml(item.id)}')" class="text-red-600 hover:underline font-semibold shrink-0">Hapus</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        box.innerHTML = 'Gagal memuat pengumuman.';
+      }
+    }
+
+    async function hapusPengumuman(id) {
+      if (!adminCreds || !confirm('Yakin ingin menghapus pengumuman ini?')) return;
+      try {
+        const json = await postApi({
+          action: 'hapusPengumuman',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          id
+        });
+        if (json.status === 'success') muatPengumumanAdmin();
+        else alert(json.message);
+      } catch (err) {
+        alert('Gagal menghapus pengumuman.');
+      }
+    }
+
+    // === PESAN MASUK ===
+    async function muatPesanAdmin() {
+      if (!adminCreds) return;
+      const box = document.getElementById('list-pesan-admin');
+      box.innerHTML = 'Memuat pesan...';
+      try {
+        const json = await postApi({
+          action: 'getPesan',
+          username: adminCreds.username,
+          password: adminCreds.password
+        });
+        if (json.status === 'success' && json.data.length > 0) {
+          box.innerHTML = json.data.map(p => `
+            <div class="p-2.5 bg-[#FAF6F0] rounded border border-[#E5D9C5]">
+              <div class="flex justify-between font-semibold text-[#063347]">
+                <span>${escapeHtml(p.nama)}</span>
+                <span class="text-[10px] text-slate-500">${escapeHtml(p.waktu)}</span>
+              </div>
+              <div class="text-[11px] text-[#0B4F6C] mb-1">${escapeHtml(p.kontak)}</div>
+              <p class="text-slate-600">${escapeHtml(p.pesan)}</p>
+            </div>
+          `).join('');
+        } else {
+          box.innerHTML = 'Belum ada pesan masuk.';
+        }
+      } catch (err) {
+        box.innerHTML = 'Gagal memuat pesan.';
+      }
+    }
+
+    // === PROFIL ===
+    async function muatProfilAdmin() {
+      try {
+        const res = await fetch(`${API_URL}?action=getProfil`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          document.getElementById('input-sejarah').value = json.data.sejarah || '';
+          document.getElementById('input-visi').value = json.data.visi || '';
+          document.getElementById('input-misi').value = json.data.misi || '';
+          document.getElementById('input-struktur').value = json.data.struktur || '';
+          document.getElementById('input-guru').value = json.data.guru || '';
+        }
+      } catch (err) {
+        console.warn('Gagal memuat profil:', err);
+      }
+    }
+
+    document.getElementById('form-edit-profil').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+      const btn = document.getElementById('btn-simpan-profil');
+      const status = document.getElementById('status-profil');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      status.classList.add('hidden');
+      try {
+        const json = await postApi({
+          action: 'simpanProfil',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          sejarah: document.getElementById('input-sejarah').value,
+          visi: document.getElementById('input-visi').value,
+          misi: document.getElementById('input-misi').value,
+          struktur: document.getElementById('input-struktur').value,
+          guru: document.getElementById('input-guru').value
+        });
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message;
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal menyimpan profil.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Perubahan Profil';
+      }
+    });
+
+    // === SLIDESHOW ===
+    async function muatSlideshowAdmin() {
+      try {
+        const res = await fetch(`${API_URL}?action=getSlideshow`);
+        const json = await res.json();
+        if (json.status === 'success' && json.data.length > 0) {
+          document.getElementById('input-slideshow-urls').value = json.data.join('\n');
+        }
+      } catch (err) {
+        console.warn('Gagal memuat slideshow:', err);
+      }
+    }
+
+    document.getElementById('slide-foto-file').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) { slideFotoBase64 = ''; return; }
+      kompresGambar(file, 1400, 0.8, (dataUrl) => {
+        slideFotoBase64 = dataUrl;
+      });
+    });
+
+    document.getElementById('form-edit-slideshow').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!adminCreds) return;
+      const btn = document.getElementById('btn-simpan-slideshow');
+      const status = document.getElementById('status-slideshow');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      status.classList.add('hidden');
+
+      const urls = document.getElementById('input-slideshow-urls').value
+        .split('\n').map(u => u.trim()).filter(Boolean);
+
+      try {
+        const json = await postApi({
+          action: 'simpanSlideshow',
+          username: adminCreds.username,
+          password: adminCreds.password,
+          urls,
+          fotoBase64: slideFotoBase64,
+          fotoNama: 'slide-' + Date.now() + '.jpg'
+        });
+        status.classList.remove('hidden', 'text-red-600', 'text-[#0B4F6C]');
+        status.classList.add(json.status === 'success' ? 'text-[#0B4F6C]' : 'text-red-600');
+        status.textContent = json.message;
+        if (json.status === 'success') {
+          slideFotoBase64 = '';
+          document.getElementById('slide-foto-file').value = '';
+          document.getElementById('input-slideshow-urls').value = json.data.join('\n');
+        }
+      } catch (err) {
+        status.classList.remove('hidden', 'text-[#0B4F6C]');
+        status.classList.add('text-red-600');
+        status.textContent = 'Gagal menyimpan slideshow.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Foto Slideshow';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', cekStatusAdmin);
+  </script>
+</body>
+</html>
